@@ -123,6 +123,7 @@ body { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
   overflow: hidden;
   box-shadow: var(--shadow);
 }
+/* contain so garments/dolls NEVER get cropped */
 .photo-stage {
   position: relative;
   width: 100%;
@@ -135,8 +136,17 @@ body { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
   cursor: pointer;
   overflow: hidden;
   border-bottom: 1px solid var(--line);
+  padding: 8px;
 }
-.photo-stage img { width: 100%; height: 100%; object-fit: cover; display: none; }
+.photo-stage img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: none;
+  border-radius: 6px;
+}
 .photo-stage.has-img img { display: block; }
 .photo-stage.has-img .photo-empty { display: none; }
 .photo-empty { text-align: center; padding: 20px; color: var(--ink-muted); }
@@ -192,7 +202,12 @@ body { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
 .pitch-body { padding: 16px 18px 18px; }
 .pitch-creator { font-size: 12px; color: var(--gold); font-weight: 700; margin-bottom: 4px; }
 .pitch-title { font-size: 20px; line-height: 1.32; font-weight: 700; margin: 0 0 6px; word-break: keep-all; }
-.pitch-desc { font-size: 13.5px; color: var(--ink-muted); margin: 0 0 14px; word-break: keep-all; }
+.pitch-desc { font-size: 13.5px; color: var(--ink-muted); margin: 0 0 12px; word-break: keep-all; }
+.pv-fabric-line {
+  font-size: 12.5px; color: var(--ink); background: var(--surface-alt);
+  padding: 7px 10px; border-radius: 8px; margin-bottom: 12px;
+}
+.pv-fabric-line strong { color: var(--gold); }
 .funding-bar-wrap { width: 100%; height: 6px; background: var(--surface-alt); border-radius: 999px; overflow: hidden; margin-bottom: 10px; }
 .funding-bar-fill { height: 100%; background: var(--accent); border-radius: 999px; width: 100%; }
 .funding-stats { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
@@ -200,7 +215,7 @@ body { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
 .funding-goal small { font-family: var(--font-body); font-size: 12px; font-weight: 600; color: var(--ink-muted); margin-left: 4px; }
 .funding-meta { font-family: var(--font-mono); font-size: 12px; color: var(--ink-muted); }
 .pitch-factory-row {
-  margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line);
+  margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line);
   display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12.5px;
 }
 .factory-label { color: var(--ink-soft); }
@@ -217,6 +232,7 @@ body { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
 .field { margin-bottom: 15px; }
 .field:last-child { margin-bottom: 0; }
 .field label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+.req { color: var(--accent); font-size: 12px; margin-left: 4px; }
 .field input[type="text"], .field textarea {
   width: 100%; min-height: 46px; padding: 10px 12px;
   border: 1px solid var(--line); border-radius: 10px;
@@ -234,23 +250,69 @@ body { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
 }
 .chip.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 
+.fabric-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.f-chip {
+  padding: 6px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+  border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer;
+}
+.f-chip.active { background: var(--gold); color: #fff; border-color: var(--gold); }
+
 .range-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
 .range-val { font-family: var(--font-mono); font-size: 17px; font-weight: 700; color: var(--accent); }
 input[type="range"] { width: 100%; height: 36px; accent-color: var(--accent); cursor: pointer; }
 .range-ticks { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 11px; color: var(--ink-soft); }
 
-.metrics { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 14px; }
-.metric { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
-.metric .m-label { font-size: 12px; color: var(--ink-muted); margin-bottom: 4px; }
-.metric .m-val { font-family: var(--font-mono); font-size: 17px; font-weight: 700; }
-.metric.highlight { background: var(--accent-soft); border-color: rgba(217,78,59,0.35); }
-.metric.highlight .m-val { color: var(--accent); }
-.metric.ok .m-val { color: var(--ok); }
-.calc-note { margin: 10px 0 0; font-size: 12px; color: var(--ink-soft); line-height: 1.45; }
+/* Realistic Breakdown Ledger */
+.ledger {
+  margin-top: 14px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.ledger-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 9px 13px; font-size: 13.5px;
+  border-bottom: 1px solid var(--line);
+}
+.ledger-row:last-child { border-bottom: none; }
+.ledger-row .l-name { color: var(--ink-muted); }
+.ledger-row .l-val { font-family: var(--font-mono); font-weight: 600; }
+.ledger-row.total {
+  background: var(--accent-soft); font-weight: 700; padding: 11px 13px;
+}
+.ledger-row.total .l-name { color: var(--ink); }
+.ledger-row.total .l-val { color: var(--accent); font-size: 16px; font-weight: 700; }
+.ledger-row.profit {
+  background: var(--surface-alt); font-weight: 700; padding: 12px 13px;
+}
+.ledger-row.profit .l-name { color: var(--ink); }
+.ledger-row.profit .l-val { color: var(--ok); font-size: 16.5px; font-weight: 700; }
+.ledger-row.profit.minus .l-val { color: var(--accent); }
+.calc-note { margin: 10px 0 0; font-size: 12px; color: var(--ink-soft); line-height: 1.48; }
+
+.sample-fee-box {
+  margin-top: 12px;
+  background: var(--gold-soft);
+  border: 1.5px solid rgba(169,134,75,0.55);
+  border-radius: 11px;
+  padding: 12px 14px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.sample-fee-box strong { color: var(--ink); }
+.sample-fee-val {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--accent);
+  font-size: 14.5px;
+  margin-left: 4px;
+}
 
 .notice-scope {
   background: var(--gold-soft); border: 1px solid rgba(169,134,75,0.4);
-  border-radius: 10px; padding: 11px 13px; font-size: 13px; margin-bottom: 14px;
+  border-radius: 10px; padding: 11px 13px; font-size: 13px; margin-bottom: 14px; line-height: 1.5;
 }
 .steps { display: grid; grid-template-columns: 1fr; gap: 10px; }
 @media (min-width: 560px) { .steps { grid-template-columns: repeat(2, 1fr); } }
@@ -308,7 +370,7 @@ input[type="range"] { width: 100%; height: 36px; accent-color: var(--accent); cu
   <div class="topbar-inner">
     <div>
       <h1 class="brand">스타일 어썸 · 텀블벅 펀딩 스튜디오</h1>
-      <div class="brand-sub">고화질 HEIC·JPG 사진 한 장으로 200장 소량 생산 · 펀딩 기획안 시뮬레이션</div>
+      <div class="brand-sub">고화질 HEIC·JPG 사진과 원단 선택으로 200장 소량 생산 · 펀딩 기획안 시뮬레이션</div>
     </div>
     <span class="moq-pill">MOQ 200+</span>
   </div>
@@ -318,7 +380,7 @@ input[type="range"] { width: 100%; height: 36px; accent-color: var(--accent); cu
   <section class="preview-col" aria-label="텀블벅 미리보기">
     <h2 class="section-title">
       실시간 텀블벅 카드 미리보기
-      <span class="section-note">HEIC 고화질 자동 변환</span>
+      <span class="section-note">잘림 없이 전체 표시</span>
     </h2>
 
     <div class="pitch-card">
@@ -344,6 +406,7 @@ input[type="range"] { width: 100%; height: 36px; accent-color: var(--accent); cu
         <div class="pitch-creator" id="pvBrand">내 브랜드 × 스타일 어썸</div>
         <h3 class="pitch-title" id="pvTitle">나만의 시그니처 아우터 텀블벅 프로젝트</h3>
         <p class="pitch-desc" id="pvDesc">기획부터 200장 소량 생산, 텀블벅 오픈·발송까지 한 번에 준비하는 첫 프로젝트입니다.</p>
+        <div class="pv-fabric-line"><strong>희망 원단·소재:</strong> <span id="pvFabric">미입력 (아래에서 필수 선택/입력)</span></div>
         <div class="funding-bar-wrap"><div class="funding-bar-fill"></div></div>
         <div class="funding-stats">
           <div class="funding-goal"><span id="pvGoal">23,800,000원</span><small>목표</small></div>
@@ -373,13 +436,28 @@ input[type="range"] { width: 100%; height: 36px; accent-color: var(--accent); cu
 
   <section class="ctrl-col">
     <div class="panel">
-      <h2 class="section-title">1. 내 사진 · 프로젝트 정보 입력</h2>
+      <h2 class="section-title">1. 내 사진 · 원단 · 프로젝트 정보</h2>
       <div class="field">
         <div class="upload-wrap">
           <span class="upload-btn">사진 파일 선택하기 (HEIC · JPG · PNG 모두 지원)</span>
           <input type="file" id="photoInput" class="file-overlay" accept="image/*,.heic,.heif" aria-label="사진 파일 선택하기">
         </div>
-        <div id="uploadStatus" style="font-size:12px;color:var(--ink-soft);margin-top:6px;">찍으신 고화질 원본을 그대로 올리셔도 자동으로 변환됩니다.</div>
+        <div id="uploadStatus" style="font-size:12px;color:var(--ink-soft);margin-top:6px;">찍으신 고화질 원본을 그대로 올리셔도 잘림 없이 전체 표시됩니다.</div>
+      </div>
+
+      <div class="field">
+        <label for="inFabric">희망 원단 · 소재 종류<span class="req">*필수</span></label>
+        <div class="fabric-chips" id="fabricChips">
+          <button type="button" class="f-chip" data-f="울 / 캐시미어 혼방">울/캐시미어</button>
+          <button type="button" class="f-chip" data-f="리얼 / 비건 가죽 (PU)">가죽/무스탕</button>
+          <button type="button" class="f-chip" data-f="나일론 / 립스탑">나일론/립스탑</button>
+          <button type="button" class="f-chip" data-f="코튼 / 면 트윌">코튼/면</button>
+          <button type="button" class="f-chip" data-f="니트 (면·아크릴·울 혼방)">니트</button>
+          <button type="button" class="f-chip" data-f="폴리 / 플리스">폴리/플리스</button>
+          <button type="button" class="f-chip" data-f="봉제 인형 원단 (단모/벨보아)">인형 원단</button>
+        </div>
+        <input type="text" id="inFabric" placeholder="예: 헤비 나일론 립스탑 / 양면 울 90% / 소가죽 워싱 등 직접 입력">
+        <div class="calc-note">※ 사진만으로는 정확한 단가와 샘플 제작이 불가합니다. 원하시는 <strong>원단·소재·혼용률</strong>을 반드시 적어 주세요.</div>
       </div>
 
       <div class="field">
@@ -407,10 +485,15 @@ input[type="range"] { width: 100%; height: 36px; accent-color: var(--accent); cu
         <button type="button" class="chip" data-cat="doll">인형 · 양말 굿즈</button>
       </div>
       <p class="calc-note" id="factoryDesc" style="margin-top:10px;"></p>
+
+      <div class="sample-fee-box" id="sampleFeeBox">
+        <strong>초기 샘플비(선입금 필수):</strong><span class="sample-fee-val" id="pvSampleFee">200,000원</span><br>
+        사전 샘플비 입금 확인 후 1차 샘플 제작에 착수합니다. (단순 문의·무료 샘플 제작 불가 / <strong>본생산 200장 이상 확정 시</strong> 일부 차감 협의 가능)
+      </div>
     </div>
 
     <div class="panel">
-      <h2 class="section-title">3. 수량 · 목표 금액 시뮬레이터 <span class="section-note">참고용 자동 추정</span></h2>
+      <h2 class="section-title">3. 현실 정산 · 목표 금액 시뮬레이터 <span class="section-note">세전 참고치</span></h2>
       <div class="field">
         <div class="range-head">
           <label for="inQty" style="margin:0;">제작 수량 (최소 200장)</label>
@@ -427,24 +510,29 @@ input[type="range"] { width: 100%; height: 36px; accent-color: var(--accent); cu
         <input type="range" id="inPrice" min="15000" max="350000" step="1000" value="119000">
         <div class="range-ticks"><span>15,000</span><span>180,000</span><span>350,000</span></div>
       </div>
-      <div class="metrics">
-        <div class="metric highlight"><div class="m-label">총 예상 후원 목표액</div><div class="m-val" id="mTotal">0원</div></div>
-        <div class="metric"><div class="m-label">예상 개당 제작·물류 원가</div><div class="m-val" id="mUnit">0원</div></div>
-        <div class="metric"><div class="m-label">플랫폼 수수료 (약 9.5%)</div><div class="m-val" id="mFee">0원</div></div>
-        <div class="metric ok"><div class="m-label">예상 정산 여유액</div><div class="m-val" id="mProfit">0원</div></div>
+
+      <div class="ledger">
+        <div class="ledger-row total"><span class="l-name">총 예상 후원 목표액</span><span class="l-val" id="lTotal">0원</span></div>
+        <div class="ledger-row"><span class="l-name" id="lUnitLabel">제품 본생산 원가</span><span class="l-val" id="lProd">0원</span></div>
+        <div class="ledger-row"><span class="l-name">부가가치세 (VAT 10% 포함분)</span><span class="l-val" id="lVat">0원</span></div>
+        <div class="ledger-row"><span class="l-name">텀블벅·결제 수수료 (약 10%)</span><span class="l-val" id="lFee">0원</span></div>
+        <div class="ledger-row"><span class="l-name" id="lShipLabel">해외 물류·통관·국내 택배·포장</span><span class="l-val" id="lShip">0원</span></div>
+        <div class="ledger-row"><span class="l-name">상세페이지·촬영·광고 예비 (약 10%)</span><span class="l-val" id="lMkt">0원</span></div>
+        <div class="ledger-row"><span class="l-name">초기 샘플비 (선입금 기준)</span><span class="l-val" id="lSample">0원</span></div>
+        <div class="ledger-row profit" id="lProfitRow"><span class="l-name">예상 현실 순수익 (세전·참고)</span><span class="l-val" id="lProfit">0원</span></div>
       </div>
-      <p class="calc-note">※ 원단·자수·부자재·패키지에 따라 실제 단가는 변동되며, 정확한 견적은 샘플 확인 후 확정됩니다.</p>
+      <p class="calc-note">※ 본 수치는 원단·부자재·환율·광고비에 따라 크게 달라지는 현실 참고용 추정치입니다. 정확한 단가와 납기는 <strong>원단 확정 + 샘플비 입금 후 샘플 확인</strong> 단계에서 최종 확정됩니다.</p>
     </div>
 
     <div class="panel">
       <h2 class="section-title">4. 원스톱 펀딩 프로세스</h2>
       <div class="notice-scope">
-        <strong>진행 범위 안내:</strong> 스타일 어썸은 <strong>펀딩·제작 기획</strong>을 함께 진행하며, 별도 <strong>디자인 제안은 포함되지 않습니다.</strong> 보내 주신 사진·도안을 기준으로 <strong>200장 소량 생산</strong>부터 텀블벅 오픈·발송까지 연결합니다.
+        <strong>진행 원칙:</strong> 스타일 어썸은 <strong>펀딩·제작 기획</strong>을 함께 진행하며, 별도 <strong>디자인 제안은 포함되지 않습니다.</strong> <strong>사진 + 희망 원단 + 샘플비 입금</strong> 확인 후 1차 샘플과 <strong>200장 소량 생산</strong>에 착수합니다.
       </div>
       <div class="steps">
-        <div class="step"><div class="step-num">STEP 01</div><div class="step-title">펀딩 · 제작 기획</div><div class="step-desc">고객 사진·도안 기반 품목 구성, 예상 원가·후원가, 일정·MOQ(200장~) 기획</div></div>
-        <div class="step"><div class="step-num">STEP 02</div><div class="step-title">실물 샘플 확인</div><div class="step-desc">전문 직공장 1차 샘플 제작, 핏·원단·봉제 퀄리티 최종 컨펌</div></div>
-        <div class="step"><div class="step-num">STEP 03</div><div class="step-title">200장 소량 본생산</div><div class="step-desc">품목별 직공장 생산, 중간·출고 QC, 한국 입고·검수 진행</div></div>
+        <div class="step"><div class="step-num">STEP 01</div><div class="step-title">기획 · 원단 협의 · 샘플비 입금</div><div class="step-desc">고객 사진·원단·MOQ(200장~) 확인, 목표가·일정 기획 및 초기 샘플비 입금</div></div>
+        <div class="step"><div class="step-num">STEP 02</div><div class="step-title">1차 샘플 제작 · 컨펌</div><div class="step-desc">입금 확인 후 직공장 샘플 제작, 핏·원단·부자재 최종 확정</div></div>
+        <div class="step"><div class="step-num">STEP 03</div><div class="step-title">200장 소량 본생산</div><div class="step-desc">품목별 직공장 생산, 중간·출고 QC, 통관·한국 입고 검수</div></div>
         <div class="step"><div class="step-num">STEP 04</div><div class="step-title">텀블벅 오픈 · 발송</div><div class="step-desc">2회 성공 노하우 기반 상세 흐름·리워드 구성 가이드, 포장·배송 연계</div></div>
       </div>
     </div>
@@ -452,8 +540,8 @@ input[type="range"] { width: 100%; height: 36px; accent-color: var(--accent); cu
     <div class="panel">
       <h2 class="section-title">5. 기획안 저장 · 상담 문의</h2>
       <div class="field" style="margin-bottom:10px;">
-        <label for="summaryBox">상담용 요약 문구</label>
-        <textarea id="summaryBox" readonly style="min-height:140px;font-size:13px;line-height:1.5;"></textarea>
+        <label for="summaryBox">상담용 요약 문구 (사진·원단·샘플비 안내 포함)</label>
+        <textarea id="summaryBox" readonly style="min-height:175px;font-size:13px;line-height:1.5;"></textarea>
       </div>
       <div class="actions-row">
         <button type="button" class="btn btn-primary" id="exportBtn">기획안 카드 이미지 저장</button>
@@ -479,12 +567,12 @@ input[type="range"] { width: 100%; height: 36px; accent-color: var(--accent); cu
 <script>
 (function() {
   const CATS = {
-    coat:    { label: "고급 코트·핸드메이드", factory: "다롄 · 단둥 직공장", desc: "핸드메이드 · 고급 코트 · 울 아우터 전문 라인 (200장 소량 생산 대응)", defaultPrice: 189000, unitBase: 78000, discountPer100: 1800 },
-    jacket:  { label: "자켓 · 점퍼",         factory: "다롄 · 단둥 직공장", desc: "자켓 · 점퍼 · 패딩 · 다운 전문 라인 (200장 소량 생산 대응)",          defaultPrice: 119000, unitBase: 48000, discountPer100: 1200 },
-    leather: { label: "특종 가죽·무스탕",     factory: "청도 · 다롄 특종 라인", desc: "리얼가죽 워싱 · 무스탕 · 퍼 특종 전문 라인 (200장 소량 생산 대응)", defaultPrice: 249000, unitBase: 108000, discountPer100: 2500 },
-    knit:    { label: "니트 · 가디건",       factory: "광저우 · 항저우 직공장", desc: "니트 · 가디건 · 풀오버 · 베스트 전문 라인 (200장 소량 생산 대응)",  defaultPrice: 69000, unitBase: 27000, discountPer100: 800 },
-    woven:   { label: "바지 · 셔츠",         factory: "광저우 · 항저우 직공장", desc: "팬츠 · 슬랙스 · 셔츠 · 셔켓 전문 라인 (200장 소량 생산 대응)",     defaultPrice: 65000, unitBase: 24000, discountPer100: 700 },
-    doll:    { label: "인형 · 양말 굿즈",     factory: "웨이팡 · 청도 인형 공장", desc: "캐릭터 봉제 인형 · 키링 · 립 니트 양말 패키지 (소량 제작 가능)",   defaultPrice: 28000, unitBase: 11000, discountPer100: 350 }
+    coat:    { label: "고급 코트·핸드메이드", factory: "다롄 · 단둥 직공장",    desc: "핸드메이드 · 고급 코트 · 울 아우터 전문 라인 (200장 소량 생산 대응)", defaultPrice: 219000, unitBase: 88000, shipUnit: 7000, sampleFee: 250000, discountPer100: 2000 },
+    jacket:  { label: "자켓 · 점퍼",         factory: "다롄 · 단둥 직공장",    desc: "자켓 · 점퍼 · 패딩 · 다운 전문 라인 (200장 소량 생산 대응)",          defaultPrice: 129000, unitBase: 52000, shipUnit: 6000, sampleFee: 200000, discountPer100: 1300 },
+    leather: { label: "특종 가죽·무스탕",     factory: "청도 · 다롄 특종 라인", desc: "리얼가죽 워싱 · 무스탕 · 퍼 특종 전문 라인 (200장 소량 생산 대응)", defaultPrice: 269000, unitBase: 118000, shipUnit: 7500, sampleFee: 300000, discountPer100: 2800 },
+    knit:    { label: "니트 · 가디건",       factory: "광저우 · 항저우 직공장", desc: "니트 · 가디건 · 풀오버 · 베스트 전문 라인 (200장 소량 생산 대응)",  defaultPrice: 79000, unitBase: 30000, shipUnit: 5000, sampleFee: 150000, discountPer100: 900 },
+    woven:   { label: "바지 · 셔츠",         factory: "광저우 · 항저우 직공장", desc: "팬츠 · 슬랙스 · 셔츠 · 셔켓 전문 라인 (200장 소량 생산 대응)",     defaultPrice: 69000, unitBase: 26000, shipUnit: 4500, sampleFee: 150000, discountPer100: 800 },
+    doll:    { label: "인형 · 양말 굿즈",     factory: "웨이팡 · 청도 인형 공장", desc: "캐릭터 봉제 인형 · 키링 · 립 니트 양말 패키지 (소량 제작 가능)",   defaultPrice: 29000, unitBase: 11500, shipUnit: 3500, sampleFee: 200000, discountPer100: 350 }
   };
 
   const el = id => document.getElementById(id);
@@ -507,49 +595,69 @@ input[type="range"] { width: 100%; height: 36px; accent-color: var(--accent); cu
     const qty = Number(el("inQty").value) || 200;
     const price = Number(el("inPrice").value) || info.defaultPrice;
     const steps = Math.max(0, (qty - 200) / 100);
-    const unit = Math.max(Math.round(info.unitBase * 0.72), Math.round(info.unitBase - steps * info.discountPer100));
+    const unit = Math.max(Math.round(info.unitBase * 0.74), Math.round(info.unitBase - steps * info.discountPer100));
     const total = qty * price;
-    const fee = Math.round(total * 0.095);
-    const profit = total - qty * unit - fee;
-    return { info, qty, price, unit, total, fee, profit };
+    const prod = qty * unit;
+    const vat = Math.round(total / 11);                 // VAT included portion (~9.1%)
+    const fee = Math.round(total * 0.10);               // Tumblbug + PG + VAT (~10%)
+    const ship = qty * info.shipUnit;                   // freight + customs + local box/parcel
+    const mkt = Math.round(total * 0.10);               // photo/detail page/ads reserve
+    const sample = info.sampleFee;                      // upfront sample fee
+    const profit = total - prod - vat - fee - ship - mkt - sample;
+    return { info, qty, price, unit, total, prod, vat, fee, ship, mkt, sample, profit };
   }
 
   function buildSummaryText() {
-    const { info, qty, price, unit, total, profit } = getCalc();
+    const { info, qty, price, unit, total, vat, fee, ship, mkt, sample, profit } = getCalc();
+    const fabric = (el("inFabric").value || "").trim() || "(미입력 — 반드시 작성해 주세요)";
     return [
       "[스타일 어썸 · 텀블벅 펀딩 기획안 요약]",
       "• 브랜드: " + (el("inBrand").value || "내 브랜드").trim(),
       "• 프로젝트명: " + (el("inTitle").value || "프로젝트").trim(),
-      "• 소개: " + (el("inDesc").value || "").trim(),
-      "• 품목: " + info.label,
-      "• 추천 생산 거점: " + info.factory,
+      "• 희망 원단·소재: " + fabric,
+      "• 품목 / 거점: " + info.label + " / " + info.factory,
       "• 제작 수량: " + qty.toLocaleString("ko-KR") + "장 (MOQ 200장 기준)",
-      "• 예상 후원가: " + fmt(price),
-      "• 예상 목표액: " + fmt(total),
-      "• 예상 개당 원가(참고): " + fmt(unit),
-      "• 예상 정산 여유액(참고): " + (profit >= 0 ? "" : "-") + fmt(Math.abs(profit)),
-      "• 진행 범위: 기획·샘플·200장 소량 생산·텀블벅 오픈 지원 (디자인 제안 제외)",
+      "• 예상 후원가: " + fmt(price) + " / 목표액: " + fmt(total),
+      "• 예상 원가(참고): 개당 " + fmt(unit) + " (총 " + fmt(qty * unit) + ")",
+      "• 예상 부가세/수수료/물류/마케팅: " + fmt(vat) + " / " + fmt(fee) + " / " + fmt(ship) + " / " + fmt(mkt),
+      "• 초기 샘플비(선입금 필수): " + fmt(sample) + " (본생산 200장 확정 시 차감 협의)",
+      "• 예상 현실 순수익(세전·참고): " + (profit >= 0 ? "" : "-") + fmt(Math.abs(profit)),
+      "• 진행 원칙: 기획·샘플·200장 소량 생산·펀딩 지원 (디자인 제안 제외 / 샘플비 입금 후 착수)",
       "• 문의: 스타일 어썸 대표 김성수 / 010-3346-2142 / ssuk625@gmail.com"
     ].join("\n");
   }
 
   function render() {
-    const { info, qty, price, unit, total, fee, profit } = getCalc();
+    const { info, qty, price, unit, total, prod, vat, fee, ship, mkt, sample, profit } = getCalc();
+    const fabric = (el("inFabric").value || "").trim();
+
     document.querySelectorAll("#catChips .chip").forEach(b => b.classList.toggle("active", b.dataset.cat === currentCat));
+    document.querySelectorAll("#fabricChips .f-chip").forEach(b => b.classList.toggle("active", b.dataset.f === fabric));
+
     el("pvCat").textContent = info.label;
     el("pvBrand").textContent = (el("inBrand").value || "내 브랜드").trim() + " × 스타일 어썸";
     el("pvTitle").textContent = (el("inTitle").value || "나만의 텀블벅 프로젝트").trim();
     el("pvDesc").textContent = (el("inDesc").value || "").trim();
+    el("pvFabric").textContent = fabric || "미입력 (아래에서 필수 선택/입력)";
     el("pvGoal").textContent = fmt(total);
     el("pvQtyMeta").textContent = qty.toLocaleString("ko-KR") + "장 · 개당 " + fmt(price);
     el("pvFactory").textContent = info.factory;
     el("factoryDesc").innerHTML = "<strong>" + info.factory + "</strong> 매칭 — " + info.desc;
+    el("pvSampleFee").textContent = fmt(sample);
+
     el("qtyText").textContent = qty.toLocaleString("ko-KR") + "장";
     el("priceText").textContent = fmt(price);
-    el("mTotal").textContent = fmt(total);
-    el("mUnit").textContent = fmt(unit);
-    el("mFee").textContent = fmt(fee);
-    el("mProfit").textContent = (profit >= 0 ? "" : "-") + fmt(Math.abs(profit));
+    el("lTotal").textContent = fmt(total);
+    el("lUnitLabel").textContent = "제품 본생산 원가 (개당 " + fmt(unit) + ")";
+    el("lProd").textContent = "-" + fmt(prod);
+    el("lVat").textContent = "-" + fmt(vat);
+    el("lFee").textContent = "-" + fmt(fee);
+    el("lShipLabel").textContent = "물류·통관·국내 택배·포장 (개당 " + fmt(info.shipUnit) + ")";
+    el("lShip").textContent = "-" + fmt(ship);
+    el("lMkt").textContent = "-" + fmt(mkt);
+    el("lSample").textContent = "-" + fmt(sample);
+    el("lProfit").textContent = (profit >= 0 ? "" : "-") + fmt(Math.abs(profit));
+    el("lProfitRow").classList.toggle("minus", profit < 0);
     el("summaryBox").value = buildSummaryText();
   }
 
@@ -563,7 +671,6 @@ input[type="range"] { width: 100%; height: 36px; accent-color: var(--accent); cu
   function displayBlobOrUrl(blob, fileName) {
     const url = URL.createObjectURL(blob);
     pvImg.onload = function() {
-      // Resize onto canvas for smooth PNG export
       const maxSide = 1600;
       let w = pvImg.naturalWidth, h = pvImg.naturalHeight;
       if (w > maxSide || h > maxSide) {
@@ -580,8 +687,8 @@ input[type="range"] { width: 100%; height: 36px; accent-color: var(--accent); cu
       photoStage.classList.add("has-img");
       loadingBar.classList.remove("show");
       hideAlert();
-      el("uploadStatus").textContent = "반영 완료: " + fileName + " (" + pvImg.naturalWidth + "×" + pvImg.naturalHeight + ")";
-      showToast("미리보기에 사진을 반영했어요!");
+      el("uploadStatus").textContent = "반영 완료 (전체 표시): " + fileName + " (" + pvImg.naturalWidth + "×" + pvImg.naturalHeight + ")";
+      showToast("미리보기에 사진 전체를 반영했어요!");
     };
     pvImg.onerror = function() {
       URL.revokeObjectURL(url);
@@ -621,7 +728,17 @@ input[type="range"] { width: 100%; height: 36px; accent-color: var(--accent); cu
     }
   }
 
+  function ensureFabricWarn() {
+    if (!(el("inFabric").value || "").trim()) {
+      el("inFabric").focus();
+      showToast("희망 원단·소재를 먼저 입력해 주세요!");
+      return false;
+    }
+    return true;
+  }
+
   function copySummary() {
+    ensureFabricWarn();
     const text = buildSummaryText();
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(() => showToast("요약 문구를 복사했어요!")).catch(() => {
@@ -651,7 +768,8 @@ input[type="range"] { width: 100%; height: 36px; accent-color: var(--accent); cu
   }
 
   function exportCard() {
-    const W = 900, H = 1220;
+    ensureFabricWarn();
+    const W = 900, H = 1320;
     const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
     const ctx = cv.getContext("2d");
     ctx.fillStyle = "#F7F4EE"; ctx.fillRect(0, 0, W, H);
@@ -660,50 +778,60 @@ input[type="range"] { width: 100%; height: 36px; accent-color: var(--accent); cu
     ctx.fillStyle = "#F7F4EE"; ctx.font = "700 32px Pretendard, sans-serif";
     ctx.fillText("스타일 어썸 · 텀블벅 펀딩 기획안", 48, 56);
     ctx.fillStyle = "#C8C2B8"; ctx.font = "500 20px Pretendard, sans-serif";
-    ctx.fillText("200장 소량 생산 · 기획 · 샘플 · 펀딩 원스톱", 48, 90);
+    ctx.fillText("200장 소량 생산 · 기획 · 샘플(선입금) · 펀딩 원스톱", 48, 90);
 
-    drawRoundRect(ctx, 48, 152, W - 96, 864, 24);
+    drawRoundRect(ctx, 48, 150, W - 96, 910, 24);
     ctx.fillStyle = "#FFFFFF"; ctx.fill(); ctx.strokeStyle = "#DED7CA"; ctx.lineWidth = 2; ctx.stroke();
 
-    const px = 48, py = 152, pw = W - 96, ph = 500;
+    // Draw image with CONTAIN (never cropped)
+    const px = 48, py = 150, pw = W - 96, ph = 520;
     ctx.save(); drawRoundRect(ctx, px, py, pw, ph, 24); ctx.clip();
     ctx.fillStyle = "#EFEAE1"; ctx.fillRect(px, py, pw, ph);
     if (uploadedImgObj) {
-      const ir = uploadedImgObj.width / uploadedImgObj.height; const br = pw / ph;
-      let sw, sh, sx, sy;
-      if (ir > br) { sh = uploadedImgObj.height; sw = sh * br; sx = (uploadedImgObj.width - sw) / 2; sy = 0; }
-      else { sw = uploadedImgObj.width; sh = sw / br; sx = 0; sy = (uploadedImgObj.height - sh) / 2; }
-      ctx.drawImage(uploadedImgObj, sx, sy, sw, sh, px, py, pw, ph);
+      const pad = 16;
+      const maxW = pw - pad * 2, maxH = ph - pad * 2;
+      const ir = uploadedImgObj.width / uploadedImgObj.height;
+      let dw, dh;
+      if (ir > maxW / maxH) { dw = maxW; dh = maxW / ir; }
+      else { dh = maxH; dw = maxH * ir; }
+      const dx = px + (pw - dw) / 2;
+      const dy = py + (ph - dh) / 2;
+      ctx.drawImage(uploadedImgObj, dx, dy, dw, dh);
     } else {
       ctx.fillStyle = "#8C8A90"; ctx.font = "600 26px Pretendard, sans-serif"; ctx.textAlign = "center";
       ctx.fillText("제품 사진 미첨부", W / 2, py + ph / 2); ctx.textAlign = "left";
     }
     ctx.restore();
 
-    const { info, qty, price, unit, total, fee, profit } = getCalc();
-    drawRoundRect(ctx, 76, 180, 148, 42, 21); ctx.fillStyle = "#D94E3B"; ctx.fill();
-    ctx.fillStyle = "#FFFFFF"; ctx.font = "700 20px Pretendard, sans-serif"; ctx.fillText("펀딩 기획안", 98, 208);
+    const { info, qty, price, unit, total, vat, fee, ship, mkt, sample, profit } = getCalc();
+    const fabric = (el("inFabric").value || "").trim() || "미입력";
+    drawRoundRect(ctx, 76, 178, 148, 42, 21); ctx.fillStyle = "#D94E3B"; ctx.fill();
+    ctx.fillStyle = "#FFFFFF"; ctx.font = "700 20px Pretendard, sans-serif"; ctx.fillText("펀딩 기획안", 98, 206);
 
     ctx.fillStyle = "#A9864B"; ctx.font = "700 22px Pretendard, sans-serif";
-    ctx.fillText((el("inBrand").value || "내 브랜드").trim() + " × 스타일 어썸  |  " + info.label, 84, 704);
-    ctx.fillStyle = "#1B1B1E"; ctx.font = "700 36px Pretendard, sans-serif";
+    ctx.fillText((el("inBrand").value || "내 브랜드").trim() + " × 스타일 어썸  |  " + info.label, 84, 718);
+    ctx.fillStyle = "#1B1B1E"; ctx.font = "700 34px Pretendard, sans-serif";
     const tLines = wrapCanvasText(ctx, (el("inTitle").value || "").trim(), W - 168, 2);
-    tLines.forEach((l, i) => ctx.fillText(l, 84, 756 + i * 46));
-    ctx.fillStyle = "#5C5B60"; ctx.font = "400 22px Pretendard, sans-serif";
-    const dLines = wrapCanvasText(ctx, (el("inDesc").value || "").trim(), W - 168, 2);
-    dLines.forEach((l, i) => ctx.fillText(l, 84, 756 + tLines.length * 46 + 10 + i * 32));
+    tLines.forEach((l, i) => ctx.fillText(l, 84, 766 + i * 44));
+    ctx.fillStyle = "#5C5B60"; ctx.font = "600 21px Pretendard, sans-serif";
+    const fY = 766 + tLines.length * 44 + 8;
+    ctx.fillText("희망 원단·소재: " + fabric, 84, fY);
 
-    drawRoundRect(ctx, 84, 876, W - 168, 108, 14); ctx.fillStyle = "#F7F4EE"; ctx.fill();
-    ctx.fillStyle = "#D94E3B"; ctx.font = "700 34px monospace"; ctx.fillText(fmt(total), 108, 926);
-    ctx.fillStyle = "#5C5B60"; ctx.font = "600 20px Pretendard, sans-serif";
-    ctx.fillText("목표액  ·  " + qty + "장  ·  후원가 " + fmt(price) + "  ·  " + info.factory, 108, 962);
+    drawRoundRect(ctx, 84, fY + 26, W - 168, 152, 14); ctx.fillStyle = "#F7F4EE"; ctx.fill();
+    ctx.fillStyle = "#D94E3B"; ctx.font = "700 32px monospace"; ctx.fillText(fmt(total), 108, fY + 74);
+    ctx.fillStyle = "#5C5B60"; ctx.font = "600 19px Pretendard, sans-serif";
+    ctx.fillText("목표액 · " + qty + "장 · 후원가 " + fmt(price) + " · " + info.factory, 108, fY + 108);
+    ctx.fillStyle = "#1F6E52"; ctx.font = "700 20px Pretendard, sans-serif";
+    ctx.fillText("예상 현실 순수익(세전): " + (profit >= 0 ? "" : "-") + fmt(Math.abs(profit)) + "  (초기 샘플비 " + fmt(sample) + " 포함)", 108, fY + 144);
 
-    ctx.fillStyle = "#1B1B1E"; ctx.font = "700 22px Pretendard, sans-serif";
-    ctx.fillText("진행 범위: 기획 · 샘플 · 200장 소량 생산 · 펀딩 지원 (디자인 제안 제외)", 48, 1068);
-    ctx.fillStyle = "#5C5B60"; ctx.font = "500 20px Pretendard, sans-serif";
-    ctx.fillText("예상 원가(참고) " + fmt(unit) + "  |  수수료(9.5%) " + fmt(fee) + "  |  여유액 " + fmt(profit), 48, 1106);
+    ctx.fillStyle = "#1B1B1E"; ctx.font = "700 20px Pretendard, sans-serif";
+    ctx.fillText("차감 내역(참고): 원가 " + fmt(qty * unit) + " · 부가세 " + fmt(vat) + " · 수수료 " + fmt(fee), 48, 1112);
+    ctx.fillStyle = "#5C5B60"; ctx.font = "500 19px Pretendard, sans-serif";
+    ctx.fillText("물류/포장 " + fmt(ship) + " · 마케팅 예비 " + fmt(mkt) + " · 샘플비(선입금) " + fmt(sample), 48, 1148);
+    ctx.fillStyle = "#1B1B1E"; ctx.font = "700 20px Pretendard, sans-serif";
+    ctx.fillText("원칙: 기획·샘플·200장 소량 생산 (디자인 제안 제외 / 샘플비 입금 후 착수)", 48, 1200);
     ctx.fillStyle = "#A9864B"; ctx.font = "700 20px Pretendard, sans-serif";
-    ctx.fillText("문의: 스타일 어썸 대표 김성수  ·  010-3346-2142  ·  ssuk625@gmail.com", 48, 1166);
+    ctx.fillText("문의: 스타일 어썸 대표 김성수  ·  010-3346-2142  ·  ssuk625@gmail.com", 48, 1256);
 
     const a = document.createElement("a");
     a.href = cv.toDataURL("image/png");
@@ -718,11 +846,17 @@ input[type="range"] { width: 100%; height: 36px; accent-color: var(--accent); cu
       e.target.value = "";
     });
   });
-  ["inBrand", "inTitle", "inDesc", "inQty", "inPrice"].forEach(id => el(id).addEventListener("input", render));
+  ["inBrand", "inTitle", "inDesc", "inFabric", "inQty", "inPrice"].forEach(id => el(id).addEventListener("input", render));
   document.querySelectorAll("#catChips .chip").forEach(btn => {
     btn.addEventListener("click", () => {
       currentCat = btn.dataset.cat;
       el("inPrice").value = CATS[currentCat].defaultPrice;
+      render();
+    });
+  });
+  document.querySelectorAll("#fabricChips .f-chip").forEach(btn => {
+    btn.addEventListener("click", () => {
+      el("inFabric").value = btn.dataset.f;
       render();
     });
   });
