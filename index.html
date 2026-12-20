@@ -569,7 +569,7 @@ input[type="range"] { width: 100%; height: 36px; accent-color: var(--accent); cu
   const CATS = {
     coat:    { label: "고급 코트·핸드메이드", factory: "다롄 · 단둥 직공장",    desc: "핸드메이드 · 고급 코트 · 울 아우터 전문 라인 (200장 소량 생산 대응)", defaultPrice: 219000, unitBase: 88000, shipUnit: 7000, sampleFee: 400000, samplePlus: "~", discountPer100: 2000 },
     jacket:  { label: "자켓 · 점퍼",         factory: "다롄 · 단둥 직공장",    desc: "자켓 · 점퍼 · 패딩 · 다운 전문 라인 (200장 소량 생산 대응)",          defaultPrice: 129000, unitBase: 52000, shipUnit: 6000, sampleFee: 300000, samplePlus: "~", discountPer100: 1300 },
-    leather: { label: "특종 가죽·무스탕",     factory: "청도 · 다롄 특종 라인", desc: "리얼가죽 워싱 · 무스탕 · 퍼 특종 (무신사 시세: 리얼가죽 35~50만 / 리얼 무스탕 60~80만 원대)", defaultPrice: 399000, unitBase: 165000, shipUnit: 7500, sampleFee: 500000, samplePlus: " 이상", discountPer100: 3500 },
+    leather: { label: "특종 가죽·무스탕",     factory: "청도 · 다롄 특종 라인", desc: "리얼가죽 워싱 · 무스탕 · 퍼 특종 (무신사 시세: 리얼가죽 35~50만 / 리얼 무스탕 60~80만 원대)", defaultPrice: 399000, unitBase: 250000, costRatio: 0.42, shipUnit: 7500, sampleFee: 500000, samplePlus: " 이상", discountPer100: 4000 },
     knit:    { label: "니트 · 가디건",       factory: "광저우 · 항저우 직공장", desc: "니트 · 가디건 · 풀오버 · 베스트 전문 라인 (200장 소량 생산 대응)",  defaultPrice: 79000, unitBase: 30000, shipUnit: 5000, sampleFee: 250000, samplePlus: "~", discountPer100: 900 },
     woven:   { label: "바지 · 셔츠",         factory: "광저우 · 항저우 직공장", desc: "팬츠 · 슬랙스 · 셔츠 · 셔켓 전문 라인 (200장 소량 생산 대응)",     defaultPrice: 69000, unitBase: 26000, shipUnit: 4500, sampleFee: 300000, samplePlus: "~", discountPer100: 800 },
     doll:    { label: "인형 · 양말 굿즈",     factory: "웨이팡 · 청도 인형 공장", desc: "캐릭터 봉제 인형 · 키링 · 립 니트 양말 패키지 (소량 제작 가능)",   defaultPrice: 29000, unitBase: 11500, shipUnit: 3500, sampleFee: 500000, samplePlus: "~", discountPer100: 350 }
@@ -595,7 +595,9 @@ input[type="range"] { width: 100%; height: 36px; accent-color: var(--accent); cu
     const qty = Number(el("inQty").value) || 200;
     const price = Number(el("inPrice").value) || info.defaultPrice;
     const steps = Math.max(0, (qty - 200) / 100);
-    const unit = Math.max(Math.round(info.unitBase * 0.74), Math.round(info.unitBase - steps * info.discountPer100));
+    const ratioFloor = info.costRatio ? Math.round(price * info.costRatio) : 0;
+    const baseUnit = Math.max(info.unitBase, ratioFloor);
+    const unit = Math.max(Math.round(baseUnit * 0.78), Math.round(baseUnit - steps * info.discountPer100));
     const total = qty * price;
     const prod = qty * unit;
     const vat = Math.round(total / 11);                 // VAT included portion (~9.1%)
