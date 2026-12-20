@@ -360,6 +360,45 @@ input[type="range"] { width: 100%; height: 36px; accent-color: var(--accent); cu
 .contact-meta { font-size: 13px; color: var(--ink-muted); margin: 12px 0 0; line-height: 1.6; }
 .contact-meta strong { color: var(--ink); }
 
+.model-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+@media (min-width: 520px) { .model-grid { grid-template-columns: repeat(4, 1fr); } }
+.model-card {
+  position: relative;
+  padding: 0;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--surface-alt);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s ease, transform 0.12s ease;
+}
+.model-card:active { transform: scale(0.97); }
+.model-card.active { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+.model-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  background: var(--surface-alt);
+}
+.model-card span {
+  display: block;
+  padding: 5px 6px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ink);
+  background: var(--surface);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .bottom-bar {
   position: fixed; left: 0; right: 0; bottom: 0;
   background: var(--surface); border-top: 1px solid var(--line);
@@ -462,6 +501,12 @@ input[type="range"] { width: 100%; height: 36px; accent-color: var(--accent); cu
           <input type="file" id="photoInput" class="file-overlay" accept="image/*,.heic,.heif" aria-label="사진 파일 선택하기">
         </div>
         <div id="uploadStatus" style="font-size:12px;color:var(--ink-soft);margin-top:6px;">찍으신 고화질 원본을 그대로 올리셔도 잘림 없이 전체 표시됩니다.</div>
+      </div>
+
+      <div class="field">
+        <label>사진이 없으신가요? 대표 모델 12종에서 바로 고르기</label>
+        <div class="model-grid" id="modelGrid"></div>
+        <div class="calc-note" style="margin-top:6px;">원하시는 모델을 한 번만 누르면 <strong>사진 · 품목 · 희망 원단 · 초기 샘플비 · 예상 후원가</strong>가 자동으로 맞춰집니다.</div>
       </div>
 
       <div class="field">
@@ -599,12 +644,62 @@ input[type="range"] { width: 100%; height: 36px; accent-color: var(--accent); cu
     doll:    { label: "인형 · 양말 굿즈",     factory: "웨이팡 · 청도 인형 공장", desc: "캐릭터 봉제 인형 · 키링 · 립 니트 양말 패키지 (소량 제작 가능)",   defaultPrice: 29000, unitBase: 11500, shipUnit: 3500, sampleFee: 500000, samplePlus: "~", discountPer100: 350 }
   };
 
+  const MODELS = [
+    { key: "washed_black",    name: "워싱 레더 보머",   cat: "leather", fabric: "리얼 소가죽 워싱",           price: 399000, title: "워시드 차콜 리얼 레더 보머 자켓" },
+    { key: "cognac_leather",  name: "꼬냑 가죽 블루종", cat: "leather", fabric: "빈티지 카우하이드 리얼가죽",  price: 449000, title: "빈티지 꼬냑 워싱 가죽 블루종" },
+    { key: "blazer",          name: "이지 양복 자켓",   cat: "jacket",  fabric: "TR / 울 혼방 수트지",        price: 159000, title: "에스프레소 오버핏 이지 캐주얼 블레이져" },
+    { key: "coat",            name: "건플랩 울 롱코트", cat: "coat",    fabric: "울 / 캐시미어 혼방",         price: 239000, title: "슬레이트 차콜 건플랩 더블 울 롱코트" },
+    { key: "shortdown",       name: "올리브 숏다운",    cat: "jacket",  fabric: "매트 나일론 + 덕다운",       price: 189000, title: "애쉬 올리브 비대칭 플랩 숏다운" },
+    { key: "lightdown",       name: "물결 경량 다운",   cat: "jacket",  fabric: "초경량 시어 나일론",         price: 129000, title: "아이스 그레이 물결 퀼팅 경량 다운" },
+    { key: "padvest",         name: "카고 패딩 조끼",   cat: "jacket",  fabric: "나일론 립스탑 투톤",         price: 99000,  title: "세이지 카키 투톤 요크 카고 패딩 조끼" },
+    { key: "knitvest",        name: "지퍼 니트 조끼",   cat: "knit",    fabric: "니트 (울·아크릴·면 혼방)",   price: 79000,  title: "워시드 차콜 비대칭 지퍼 하이넥 니트 조끼" },
+    { key: "cardigan",        name: "스웨이드 가디건",  cat: "knit",    fabric: "니트 + 스웨이드 배색",       price: 95000,  title: "딥 네이비 스웨이드 칼라 블루종 가디건" },
+    { key: "gonryongpo",      name: "용 스웨이드 점퍼", cat: "leather", fabric: "스웨이드 / 골드 자수",       price: 399000, title: "성수드래곤 시그니처 스웨이드 점퍼" },
+    { key: "gonryongpo_wind", name: "용 배색 바람막이", cat: "jacket",  fabric: "나일론 / 실버 프린트",       price: 119000, title: "성수드래곤 시그니처 배색 바람막이" },
+    { key: "nunu_socks",      name: "누누 립 니트양말", cat: "doll",    fabric: "면 / 폴리에스터 골지 니트",  price: 19000,  title: "누누 시그니처 립 니트 양말 패키지" }
+  ];
+
   const el = id => document.getElementById(id);
   const pvImg = el("pvImg");
   const photoStage = el("photoStage");
   const loadingBar = el("loadingBar");
   let currentCat = "jacket";
   let uploadedImgObj = null;
+  let selectedModelKey = "";
+
+  function selectModel(m) {
+    selectedModelKey = m.key;
+    currentCat = m.cat;
+    el("inFabric").value = m.fabric;
+    el("inPrice").value = m.price;
+    el("inTitle").value = m.title;
+    document.querySelectorAll(".model-card").forEach(c => c.classList.toggle("active", c.dataset.key === m.key));
+
+    const src = "models/" + m.key + ".jpg";
+    pvImg.onload = function() {
+      uploadedImgObj = pvImg;
+      photoStage.classList.add("has-img");
+      hideAlert();
+      el("uploadStatus").textContent = "선택된 모델: " + m.name + " (품목·원단·단가 자동 매칭 완료)";
+      showToast("「" + m.name + "」 모델로 자동 매칭했어요!");
+    };
+    pvImg.src = src;
+    render();
+  }
+
+  function initModelGallery() {
+    const grid = el("modelGrid");
+    if (!grid) return;
+    MODELS.forEach(m => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "model-card";
+      btn.dataset.key = m.key;
+      btn.innerHTML = '<img src="models/' + m.key + '.jpg" alt="' + m.name + '" loading="lazy"><span>' + m.name + '</span>';
+      btn.addEventListener("click", () => selectModel(m));
+      grid.appendChild(btn);
+    });
+  }
 
   function fmt(n) { return Math.round(n).toLocaleString("ko-KR") + "원"; }
   function showToast(msg) {
@@ -896,6 +991,7 @@ input[type="range"] { width: 100%; height: 36px; accent-color: var(--accent); cu
   el("mExportBtn").addEventListener("click", exportCard);
   el("copyBtn").addEventListener("click", copySummary);
   el("mCopyBtn").addEventListener("click", copySummary);
+  initModelGallery();
   render();
 })();
 </script>
