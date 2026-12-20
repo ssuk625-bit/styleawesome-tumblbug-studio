@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>스타일 어썸 · 텀블벅 펀딩 스튜디오</title>
+<meta name="description" content="내 사진 한 장(HEIC·고화질 포함)으로 200장 소량 생산 · 텀블벅 펀딩 기획안을 미리 만들어 보는 스튜디오">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js" defer></script>
+<style>
+:root {
+  --bg: #F7F4EE;
+  --surface: #FFFFFF;
+  --surface-alt: #EFEAE1;
+  --ink: #1B1B1E;
+  --ink-muted: #5C5B60;
+  --ink-soft: #8C8A90;
+  --line: #DED7CA;
+  --accent: #D94E3B;
+  --accent-soft: #FCECE9;
+  --gold: #A9864B;
+  --gold-soft: #F3ECE0;
+  --ok: #1F6E52;
+  --radius: 14px;
+  --shadow: 0 10px 28px rgba(27,27,30,0.07);
+  --font-display: Georgia, "Pretendard", serif;
+  --font-body: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141416;
+    --surface: #1E1E22;
+    --surface-alt: #27272C;
+    --ink: #F2EFE9;
+    --ink-muted: #B6B2AA;
+    --ink-soft: #7E7B75;
+    --line: #343339;
+    --accent: #F06753;
+    --accent-soft: rgba(240,103,83,0.16);
+    --gold: #CBA769;
+    --gold-soft: rgba(203,167,105,0.14);
+    --ok: #59C096;
+    --shadow: 0 12px 32px rgba(0,0,0,0.38);
+  }
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0; padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+body { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
+
+.topbar {
+  background: #1B1B1E;
+  color: #F7F4EE;
+  padding: 18px 20px 16px;
+  border-bottom: 2px solid var(--gold);
+}
+.topbar-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.brand { font-family: var(--font-display); font-size: 19px; font-weight: 700; margin: 0; }
+.brand-sub { font-size: 12px; color: #C8C2B8; margin-top: 2px; }
+.moq-pill {
+  flex-shrink: 0;
+  border: 1px solid rgba(203,167,105,0.55);
+  color: #E7CE9C;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 5px 10px;
+  border-radius: 999px;
+}
+
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 18px 16px 24px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+@media (min-width: 860px) {
+  .wrap {
+    grid-template-columns: minmax(340px, 430px) minmax(0, 1fr);
+    align-items: start;
+    padding: 26px 24px 36px;
+    gap: 28px;
+  }
+  .preview-col { position: sticky; top: 20px; }
+}
+
+.section-title {
+  font-size: 17px;
+  font-weight: 700;
+  margin: 0 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.section-note { font-size: 12px; font-weight: 500; color: var(--ink-soft); }
+
+.pitch-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.photo-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: var(--surface-alt);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+}
+.photo-stage img { width: 100%; height: 100%; object-fit: cover; display: none; }
+.photo-stage.has-img img { display: block; }
+.photo-stage.has-img .photo-empty { display: none; }
+.photo-empty { text-align: center; padding: 20px; color: var(--ink-muted); }
+.photo-empty svg { width: 44px; height: 44px; stroke: var(--gold); fill: none; margin-bottom: 8px; }
+.photo-empty strong { display: block; font-size: 15px; color: var(--ink); margin-bottom: 4px; }
+.photo-empty span { font-size: 12.5px; color: var(--ink-soft); }
+.photo-reupload {
+  display: none;
+  position: absolute; right: 12px; bottom: 12px;
+  background: rgba(27,27,30,0.78); color: #fff;
+  font-size: 12px; font-weight: 600;
+  padding: 7px 12px; border-radius: 999px;
+  z-index: 4; pointer-events: none;
+}
+.photo-stage.has-img .photo-reupload { display: inline-flex; }
+.badge-live {
+  position: absolute; left: 12px; top: 12px;
+  background: var(--accent); color: #fff;
+  font-size: 11px; font-weight: 700;
+  padding: 4px 10px; border-radius: 999px;
+  z-index: 4; pointer-events: none;
+}
+.badge-cat {
+  position: absolute; right: 12px; top: 12px;
+  background: rgba(27,27,30,0.72); color: #F7F4EE;
+  font-size: 11px; font-weight: 600;
+  padding: 4px 10px; border-radius: 999px;
+  z-index: 4; pointer-events: none;
+}
+.file-overlay {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  opacity: 0; cursor: pointer; z-index: 5; font-size: 100px;
+}
+.upload-wrap { position: relative; display: block; width: 100%; overflow: hidden; border-radius: 10px; }
+.upload-btn {
+  width: 100%; min-height: 48px;
+  border: 1.5px dashed var(--gold);
+  background: var(--gold-soft); color: var(--ink);
+  border-radius: 10px; font-size: 14px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  pointer-events: none;
+}
+.loading-bar {
+  display: none;
+  position: absolute; inset: 0;
+  background: rgba(27,27,30,0.72); color: #fff;
+  z-index: 6; font-size: 14px; font-weight: 600;
+  align-items: center; justify-content: center; text-align: center; padding: 16px;
+}
+.loading-bar.show { display: flex; }
+
+.pitch-body { padding: 16px 18px 18px; }
+.pitch-creator { font-size: 12px; color: var(--gold); font-weight: 700; margin-bottom: 4px; }
+.pitch-title { font-size: 20px; line-height: 1.32; font-weight: 700; margin: 0 0 6px; word-break: keep-all; }
+.pitch-desc { font-size: 13.5px; color: var(--ink-muted); margin: 0 0 14px; word-break: keep-all; }
+.funding-bar-wrap { width: 100%; height: 6px; background: var(--surface-alt); border-radius: 999px; overflow: hidden; margin-bottom: 10px; }
+.funding-bar-fill { height: 100%; background: var(--accent); border-radius: 999px; width: 100%; }
+.funding-stats { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.funding-goal { font-family: var(--font-mono); font-size: 18px; font-weight: 700; color: var(--accent); }
+.funding-goal small { font-family: var(--font-body); font-size: 12px; font-weight: 600; color: var(--ink-muted); margin-left: 4px; }
+.funding-meta { font-family: var(--font-mono); font-size: 12px; color: var(--ink-muted); }
+.pitch-factory-row {
+  margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line);
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12.5px;
+}
+.factory-label { color: var(--ink-soft); }
+.factory-value { font-weight: 700; color: var(--ink); text-align: right; }
+
+.alert-box {
+  display: none; margin-top: 12px; padding: 12px 14px; border-radius: 12px;
+  background: var(--accent-soft); border: 1px solid rgba(217,78,59,0.4);
+  font-size: 13px; line-height: 1.5; color: var(--ink);
+}
+
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+.panel + .panel { margin-top: 16px; }
+.field { margin-bottom: 15px; }
+.field:last-child { margin-bottom: 0; }
+.field label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+.field input[type="text"], .field textarea {
+  width: 100%; min-height: 46px; padding: 10px 12px;
+  border: 1px solid var(--line); border-radius: 10px;
+  background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; outline: none;
+}
+.field input[type="text"]:focus, .field textarea:focus { border-color: var(--accent); }
+.field textarea { min-height: 68px; resize: vertical; }
+
+.chip-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+@media (min-width: 520px) { .chip-grid { grid-template-columns: repeat(3, 1fr); } }
+.chip {
+  min-height: 44px; padding: 9px 10px; border-radius: 10px;
+  border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+  font-size: 13.5px; font-weight: 600; cursor: pointer; text-align: center;
+}
+.chip.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+.range-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+.range-val { font-family: var(--font-mono); font-size: 17px; font-weight: 700; color: var(--accent); }
+input[type="range"] { width: 100%; height: 36px; accent-color: var(--accent); cursor: pointer; }
+.range-ticks { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 11px; color: var(--ink-soft); }
+
+.metrics { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 14px; }
+.metric { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+.metric .m-label { font-size: 12px; color: var(--ink-muted); margin-bottom: 4px; }
+.metric .m-val { font-family: var(--font-mono); font-size: 17px; font-weight: 700; }
+.metric.highlight { background: var(--accent-soft); border-color: rgba(217,78,59,0.35); }
+.metric.highlight .m-val { color: var(--accent); }
+.metric.ok .m-val { color: var(--ok); }
+.calc-note { margin: 10px 0 0; font-size: 12px; color: var(--ink-soft); line-height: 1.45; }
+
+.notice-scope {
+  background: var(--gold-soft); border: 1px solid rgba(169,134,75,0.4);
+  border-radius: 10px; padding: 11px 13px; font-size: 13px; margin-bottom: 14px;
+}
+.steps { display: grid; grid-template-columns: 1fr; gap: 10px; }
+@media (min-width: 560px) { .steps { grid-template-columns: repeat(2, 1fr); } }
+.step { border: 1px solid var(--line); border-radius: 10px; padding: 12px 13px; background: var(--bg); }
+.step-num { font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; color: var(--gold); margin-bottom: 3px; }
+.step-title { font-weight: 700; font-size: 14.5px; margin-bottom: 3px; }
+.step-desc { font-size: 12.5px; color: var(--ink-muted); line-height: 1.42; }
+
+.proof-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+.proof-box { background: var(--surface-alt); border-radius: 10px; padding: 11px 8px; text-align: center; }
+.proof-box strong { display: block; font-family: var(--font-mono); font-size: 15px; }
+.proof-box span { font-size: 11px; color: var(--ink-muted); }
+
+.actions-row { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 14px; }
+@media (min-width: 520px) { .actions-row { grid-template-columns: 1fr 1fr; } }
+.btn {
+  min-height: 48px; padding: 12px 16px; border-radius: 11px; border: none;
+  font-size: 14.5px; font-weight: 700; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+  text-decoration: none; gap: 7px;
+}
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-dark { background: var(--ink); color: var(--bg); }
+.btn-outline { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+
+.contact-meta { font-size: 13px; color: var(--ink-muted); margin: 12px 0 0; line-height: 1.6; }
+.contact-meta strong { color: var(--ink); }
+
+.bottom-bar {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  background: var(--surface); border-top: 1px solid var(--line);
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+  display: flex; gap: 8px; z-index: 40;
+}
+.bottom-bar .btn { flex: 1; min-height: 46px; font-size: 14px; }
+@media (min-width: 860px) {
+  .bottom-bar { display: none; }
+  body { padding-bottom: 40px; }
+}
+
+.toast {
+  position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom));
+  transform: translateX(-50%) translateY(20px);
+  background: rgba(27,27,30,0.92); color: #fff;
+  padding: 11px 18px; border-radius: 999px;
+  font-size: 13.5px; font-weight: 600;
+  opacity: 0; pointer-events: none; transition: all 0.22s ease; z-index: 99;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div>
+      <h1 class="brand">스타일 어썸 · 텀블벅 펀딩 스튜디오</h1>
+      <div class="brand-sub">고화질 HEIC·JPG 사진 한 장으로 200장 소량 생산 · 펀딩 기획안 시뮬레이션</div>
+    </div>
+    <span class="moq-pill">MOQ 200+</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="preview-col" aria-label="텀블벅 미리보기">
+    <h2 class="section-title">
+      실시간 텀블벅 카드 미리보기
+      <span class="section-note">HEIC 고화질 자동 변환</span>
+    </h2>
+
+    <div class="pitch-card">
+      <div class="photo-stage" id="photoStage">
+        <span class="badge-live">펀딩 기획안</span>
+        <span class="badge-cat" id="pvCat">자켓 · 점퍼</span>
+        <img id="pvImg" alt="업로드된 제품 미리보기">
+        <div class="photo-empty">
+          <svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+            <path d="M21 15l-5-5L5 21"></path>
+          </svg>
+          <strong>원하시는 옷 · 인형 사진을 올려주세요</strong>
+          <span>아이폰·갤럭시 고화질 사진(HEIC 포함) 그대로 지원됩니다</span>
+        </div>
+        <span class="photo-reupload">사진 바꾸기</span>
+        <div class="loading-bar" id="loadingBar">고화질 사진 변환 중…<br>잠시만 기다려 주세요</div>
+        <input type="file" id="photoStageInput" class="file-overlay" accept="image/*,.heic,.heif" aria-label="제품 사진 업로드">
+      </div>
+
+      <div class="pitch-body">
+        <div class="pitch-creator" id="pvBrand">내 브랜드 × 스타일 어썸</div>
+        <h3 class="pitch-title" id="pvTitle">나만의 시그니처 아우터 텀블벅 프로젝트</h3>
+        <p class="pitch-desc" id="pvDesc">기획부터 200장 소량 생산, 텀블벅 오픈·발송까지 한 번에 준비하는 첫 프로젝트입니다.</p>
+        <div class="funding-bar-wrap"><div class="funding-bar-fill"></div></div>
+        <div class="funding-stats">
+          <div class="funding-goal"><span id="pvGoal">23,800,000원</span><small>목표</small></div>
+          <div class="funding-meta" id="pvQtyMeta">200장 · 개당 119,000원</div>
+        </div>
+        <div class="pitch-factory-row">
+          <span class="factory-label">추천 생산 거점</span>
+          <span class="factory-value" id="pvFactory">다롄 · 단둥 직공장</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert-box" id="photoAlert"></div>
+
+    <div class="panel" style="margin-top:16px;">
+      <h2 class="section-title" style="margin-bottom:4px;">
+        실제 텀블벅 2회 성공 실적
+        <span class="section-note">성수드래곤 기준</span>
+      </h2>
+      <div class="proof-grid">
+        <div class="proof-box"><strong>3,154만</strong><span>누적 31,547,000원</span></div>
+        <div class="proof-box"><strong>3,011%</strong><span>2차 달성률</span></div>
+        <div class="proof-box"><strong>214명 · 100%</strong><span>후원자 · 재후원</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ctrl-col">
+    <div class="panel">
+      <h2 class="section-title">1. 내 사진 · 프로젝트 정보 입력</h2>
+      <div class="field">
+        <div class="upload-wrap">
+          <span class="upload-btn">사진 파일 선택하기 (HEIC · JPG · PNG 모두 지원)</span>
+          <input type="file" id="photoInput" class="file-overlay" accept="image/*,.heic,.heif" aria-label="사진 파일 선택하기">
+        </div>
+        <div id="uploadStatus" style="font-size:12px;color:var(--ink-soft);margin-top:6px;">찍으신 고화질 원본을 그대로 올리셔도 자동으로 변환됩니다.</div>
+      </div>
+
+      <div class="field">
+        <label for="inBrand">브랜드 / 창작자 이름</label>
+        <input type="text" id="inBrand" value="내 브랜드">
+      </div>
+      <div class="field">
+        <label for="inTitle">텀블벅 프로젝트 제목</label>
+        <input type="text" id="inTitle" value="나만의 시그니처 아우터 텀블벅 프로젝트">
+      </div>
+      <div class="field">
+        <label for="inDesc">한 줄 소개</label>
+        <textarea id="inDesc">기획부터 200장 소량 생산, 텀블벅 오픈·발송까지 한 번에 준비하는 첫 프로젝트입니다.</textarea>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2 class="section-title">2. 품목 선택 · 생산 거점 자동 매칭</h2>
+      <div class="chip-grid" id="catChips">
+        <button type="button" class="chip" data-cat="coat">고급 코트·핸드메이드</button>
+        <button type="button" class="chip active" data-cat="jacket">자켓 · 점퍼</button>
+        <button type="button" class="chip" data-cat="leather">특종 가죽·무스탕</button>
+        <button type="button" class="chip" data-cat="knit">니트 · 가디건</button>
+        <button type="button" class="chip" data-cat="woven">바지 · 셔츠</button>
+        <button type="button" class="chip" data-cat="doll">인형 · 양말 굿즈</button>
+      </div>
+      <p class="calc-note" id="factoryDesc" style="margin-top:10px;"></p>
+    </div>
+
+    <div class="panel">
+      <h2 class="section-title">3. 수량 · 목표 금액 시뮬레이터 <span class="section-note">참고용 자동 추정</span></h2>
+      <div class="field">
+        <div class="range-head">
+          <label for="inQty" style="margin:0;">제작 수량 (최소 200장)</label>
+          <span class="range-val" id="qtyText">200장</span>
+        </div>
+        <input type="range" id="inQty" min="200" max="1000" step="50" value="200">
+        <div class="range-ticks"><span>200</span><span>400</span><span>600</span><span>800</span><span>1,000</span></div>
+      </div>
+      <div class="field">
+        <div class="range-head">
+          <label for="inPrice" style="margin:0;">예상 후원가 (판매가)</label>
+          <span class="range-val" id="priceText">119,000원</span>
+        </div>
+        <input type="range" id="inPrice" min="15000" max="350000" step="1000" value="119000">
+        <div class="range-ticks"><span>15,000</span><span>180,000</span><span>350,000</span></div>
+      </div>
+      <div class="metrics">
+        <div class="metric highlight"><div class="m-label">총 예상 후원 목표액</div><div class="m-val" id="mTotal">0원</div></div>
+        <div class="metric"><div class="m-label">예상 개당 제작·물류 원가</div><div class="m-val" id="mUnit">0원</div></div>
+        <div class="metric"><div class="m-label">플랫폼 수수료 (약 9.5%)</div><div class="m-val" id="mFee">0원</div></div>
+        <div class="metric ok"><div class="m-label">예상 정산 여유액</div><div class="m-val" id="mProfit">0원</div></div>
+      </div>
+      <p class="calc-note">※ 원단·자수·부자재·패키지에 따라 실제 단가는 변동되며, 정확한 견적은 샘플 확인 후 확정됩니다.</p>
+    </div>
+
+    <div class="panel">
+      <h2 class="section-title">4. 원스톱 펀딩 프로세스</h2>
+      <div class="notice-scope">
+        <strong>진행 범위 안내:</strong> 스타일 어썸은 <strong>펀딩·제작 기획</strong>을 함께 진행하며, 별도 <strong>디자인 제안은 포함되지 않습니다.</strong> 보내 주신 사진·도안을 기준으로 <strong>200장 소량 생산</strong>부터 텀블벅 오픈·발송까지 연결합니다.
+      </div>
+      <div class="steps">
+        <div class="step"><div class="step-num">STEP 01</div><div class="step-title">펀딩 · 제작 기획</div><div class="step-desc">고객 사진·도안 기반 품목 구성, 예상 원가·후원가, 일정·MOQ(200장~) 기획</div></div>
+        <div class="step"><div class="step-num">STEP 02</div><div class="step-title">실물 샘플 확인</div><div class="step-desc">전문 직공장 1차 샘플 제작, 핏·원단·봉제 퀄리티 최종 컨펌</div></div>
+        <div class="step"><div class="step-num">STEP 03</div><div class="step-title">200장 소량 본생산</div><div class="step-desc">품목별 직공장 생산, 중간·출고 QC, 한국 입고·검수 진행</div></div>
+        <div class="step"><div class="step-num">STEP 04</div><div class="step-title">텀블벅 오픈 · 발송</div><div class="step-desc">2회 성공 노하우 기반 상세 흐름·리워드 구성 가이드, 포장·배송 연계</div></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2 class="section-title">5. 기획안 저장 · 상담 문의</h2>
+      <div class="field" style="margin-bottom:10px;">
+        <label for="summaryBox">상담용 요약 문구</label>
+        <textarea id="summaryBox" readonly style="min-height:140px;font-size:13px;line-height:1.5;"></textarea>
+      </div>
+      <div class="actions-row">
+        <button type="button" class="btn btn-primary" id="exportBtn">기획안 카드 이미지 저장</button>
+        <button type="button" class="btn btn-dark" id="copyBtn">요약 문구 복사하기</button>
+        <a class="btn btn-outline" href="tel:01033462142">대표 김성수 전화 연결</a>
+        <a class="btn btn-outline" href="https://tumblbug.com/u/erfqsvnnidgbitmp" target="_blank" rel="noopener">성수드래곤 텀블벅 실적 보기</a>
+      </div>
+      <p class="contact-meta">
+        <strong>스타일 어썸 (STYLE AWESOME) · 모엘리 (MOELLI)</strong><br>
+        대표 김성수 · T. 010-3346-2142 · E. ssuk625@gmail.com<br>
+        경기도 남양주시 다산지금로 202 다산현대프리미어캠퍼스몰 C동 A열 2층 28호
+      </p>
+    </div>
+  </section>
+</main>
+
+<div class="bottom-bar">
+  <button type="button" class="btn btn-primary" id="mExportBtn">이미지 저장</button>
+  <button type="button" class="btn btn-dark" id="mCopyBtn">요약 복사</button>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function() {
+  const CATS = {
+    coat:    { label: "고급 코트·핸드메이드", factory: "다롄 · 단둥 직공장", desc: "핸드메이드 · 고급 코트 · 울 아우터 전문 라인 (200장 소량 생산 대응)", defaultPrice: 189000, unitBase: 78000, discountPer100: 1800 },
+    jacket:  { label: "자켓 · 점퍼",         factory: "다롄 · 단둥 직공장", desc: "자켓 · 점퍼 · 패딩 · 다운 전문 라인 (200장 소량 생산 대응)",          defaultPrice: 119000, unitBase: 48000, discountPer100: 1200 },
+    leather: { label: "특종 가죽·무스탕",     factory: "청도 · 다롄 특종 라인", desc: "리얼가죽 워싱 · 무스탕 · 퍼 특종 전문 라인 (200장 소량 생산 대응)", defaultPrice: 249000, unitBase: 108000, discountPer100: 2500 },
+    knit:    { label: "니트 · 가디건",       factory: "광저우 · 항저우 직공장", desc: "니트 · 가디건 · 풀오버 · 베스트 전문 라인 (200장 소량 생산 대응)",  defaultPrice: 69000, unitBase: 27000, discountPer100: 800 },
+    woven:   { label: "바지 · 셔츠",         factory: "광저우 · 항저우 직공장", desc: "팬츠 · 슬랙스 · 셔츠 · 셔켓 전문 라인 (200장 소량 생산 대응)",     defaultPrice: 65000, unitBase: 24000, discountPer100: 700 },
+    doll:    { label: "인형 · 양말 굿즈",     factory: "웨이팡 · 청도 인형 공장", desc: "캐릭터 봉제 인형 · 키링 · 립 니트 양말 패키지 (소량 제작 가능)",   defaultPrice: 28000, unitBase: 11000, discountPer100: 350 }
+  };
+
+  const el = id => document.getElementById(id);
+  const pvImg = el("pvImg");
+  const photoStage = el("photoStage");
+  const loadingBar = el("loadingBar");
+  let currentCat = "jacket";
+  let uploadedImgObj = null;
+
+  function fmt(n) { return Math.round(n).toLocaleString("ko-KR") + "원"; }
+  function showToast(msg) {
+    const t = el("toast");
+    t.textContent = msg; t.classList.add("show");
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => t.classList.remove("show"), 2300);
+  }
+
+  function getCalc() {
+    const info = CATS[currentCat];
+    const qty = Number(el("inQty").value) || 200;
+    const price = Number(el("inPrice").value) || info.defaultPrice;
+    const steps = Math.max(0, (qty - 200) / 100);
+    const unit = Math.max(Math.round(info.unitBase * 0.72), Math.round(info.unitBase - steps * info.discountPer100));
+    const total = qty * price;
+    const fee = Math.round(total * 0.095);
+    const profit = total - qty * unit - fee;
+    return { info, qty, price, unit, total, fee, profit };
+  }
+
+  function buildSummaryText() {
+    const { info, qty, price, unit, total, profit } = getCalc();
+    return [
+      "[스타일 어썸 · 텀블벅 펀딩 기획안 요약]",
+      "• 브랜드: " + (el("inBrand").value || "내 브랜드").trim(),
+      "• 프로젝트명: " + (el("inTitle").value || "프로젝트").trim(),
+      "• 소개: " + (el("inDesc").value || "").trim(),
+      "• 품목: " + info.label,
+      "• 추천 생산 거점: " + info.factory,
+      "• 제작 수량: " + qty.toLocaleString("ko-KR") + "장 (MOQ 200장 기준)",
+      "• 예상 후원가: " + fmt(price),
+      "• 예상 목표액: " + fmt(total),
+      "• 예상 개당 원가(참고): " + fmt(unit),
+      "• 예상 정산 여유액(참고): " + (profit >= 0 ? "" : "-") + fmt(Math.abs(profit)),
+      "• 진행 범위: 기획·샘플·200장 소량 생산·텀블벅 오픈 지원 (디자인 제안 제외)",
+      "• 문의: 스타일 어썸 대표 김성수 / 010-3346-2142 / ssuk625@gmail.com"
+    ].join("\n");
+  }
+
+  function render() {
+    const { info, qty, price, unit, total, fee, profit } = getCalc();
+    document.querySelectorAll("#catChips .chip").forEach(b => b.classList.toggle("active", b.dataset.cat === currentCat));
+    el("pvCat").textContent = info.label;
+    el("pvBrand").textContent = (el("inBrand").value || "내 브랜드").trim() + " × 스타일 어썸";
+    el("pvTitle").textContent = (el("inTitle").value || "나만의 텀블벅 프로젝트").trim();
+    el("pvDesc").textContent = (el("inDesc").value || "").trim();
+    el("pvGoal").textContent = fmt(total);
+    el("pvQtyMeta").textContent = qty.toLocaleString("ko-KR") + "장 · 개당 " + fmt(price);
+    el("pvFactory").textContent = info.factory;
+    el("factoryDesc").innerHTML = "<strong>" + info.factory + "</strong> 매칭 — " + info.desc;
+    el("qtyText").textContent = qty.toLocaleString("ko-KR") + "장";
+    el("priceText").textContent = fmt(price);
+    el("mTotal").textContent = fmt(total);
+    el("mUnit").textContent = fmt(unit);
+    el("mFee").textContent = fmt(fee);
+    el("mProfit").textContent = (profit >= 0 ? "" : "-") + fmt(Math.abs(profit));
+    el("summaryBox").value = buildSummaryText();
+  }
+
+  function showAlert(msg) {
+    const box = el("photoAlert");
+    box.innerHTML = msg;
+    box.style.display = "block";
+  }
+  function hideAlert() { el("photoAlert").style.display = "none"; }
+
+  function displayBlobOrUrl(blob, fileName) {
+    const url = URL.createObjectURL(blob);
+    pvImg.onload = function() {
+      // Resize onto canvas for smooth PNG export
+      const maxSide = 1600;
+      let w = pvImg.naturalWidth, h = pvImg.naturalHeight;
+      if (w > maxSide || h > maxSide) {
+        const s = maxSide / Math.max(w, h);
+        w = Math.round(w * s); h = Math.round(h * s);
+      }
+      const cv = document.createElement("canvas");
+      cv.width = w; cv.height = h;
+      cv.getContext("2d").drawImage(pvImg, 0, 0, w, h);
+      const resized = new Image();
+      resized.onload = function() { uploadedImgObj = resized; };
+      resized.src = cv.toDataURL("image/jpeg", 0.9);
+
+      photoStage.classList.add("has-img");
+      loadingBar.classList.remove("show");
+      hideAlert();
+      el("uploadStatus").textContent = "반영 완료: " + fileName + " (" + pvImg.naturalWidth + "×" + pvImg.naturalHeight + ")";
+      showToast("미리보기에 사진을 반영했어요!");
+    };
+    pvImg.onerror = function() {
+      URL.revokeObjectURL(url);
+      loadingBar.classList.remove("show");
+      showAlert("이 사진 형식을 변환하지 못했습니다. 다른 사진으로 다시 시도해 주세요.");
+      el("uploadStatus").textContent = "표시 실패: " + fileName;
+    };
+    pvImg.src = url;
+  }
+
+  async function handleFile(file) {
+    if (!file) return;
+    const fName = file.name || "사진";
+    const fType = (file.type || "").toLowerCase();
+    const isHeic = /heic|heif/.test(fType) || /\.hei[cf]$/i.test(fName);
+
+    hideAlert();
+    loadingBar.classList.add("show");
+    el("uploadStatus").textContent = "불러오는 중: " + fName;
+
+    try {
+      if (isHeic) {
+        if (typeof window.heic2any !== "function") {
+          throw new Error("HEIC 변환 모듈을 불러오는 중입니다. 잠시 후 다시 시도해 주세요.");
+        }
+        el("uploadStatus").textContent = "HEIC 고화질 사진 자동 변환 중…";
+        const converted = await window.heic2any({ blob: file, toType: "image/jpeg", quality: 0.9 });
+        const outBlob = Array.isArray(converted) ? converted[0] : converted;
+        displayBlobOrUrl(outBlob, fName + " (자동 변환됨)");
+        return;
+      }
+      displayBlobOrUrl(file, fName);
+    } catch (err) {
+      loadingBar.classList.remove("show");
+      showAlert("사진 변환 중 오류가 발생했어요: " + (err && err.message ? err.message : "잠시 후 다시 시도해 주세요."));
+      el("uploadStatus").textContent = "변환 실패: " + fName;
+    }
+  }
+
+  function copySummary() {
+    const text = buildSummaryText();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => showToast("요약 문구를 복사했어요!")).catch(() => {
+        el("summaryBox").select(); showToast("전체 선택됐어요! 길게 눌러 복사해 주세요.");
+      });
+    } else {
+      el("summaryBox").select(); showToast("전체 선택됐어요! 길게 눌러 복사해 주세요.");
+    }
+  }
+
+  function drawRoundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+  }
+  function wrapCanvasText(ctx, text, maxW, maxLines) {
+    const chars = text.split(""); const lines = []; let line = "";
+    for (let i = 0; i < chars.length; i++) {
+      if (ctx.measureText(line + chars[i]).width > maxW && line) {
+        lines.push(line); line = chars[i];
+        if (lines.length === maxLines - 1) break;
+      } else line += chars[i];
+    }
+    if (line) lines.push(line);
+    return lines;
+  }
+
+  function exportCard() {
+    const W = 900, H = 1220;
+    const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+    const ctx = cv.getContext("2d");
+    ctx.fillStyle = "#F7F4EE"; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = "#1B1B1E"; ctx.fillRect(0, 0, W, 118);
+    ctx.fillStyle = "#A9864B"; ctx.fillRect(0, 116, W, 4);
+    ctx.fillStyle = "#F7F4EE"; ctx.font = "700 32px Pretendard, sans-serif";
+    ctx.fillText("스타일 어썸 · 텀블벅 펀딩 기획안", 48, 56);
+    ctx.fillStyle = "#C8C2B8"; ctx.font = "500 20px Pretendard, sans-serif";
+    ctx.fillText("200장 소량 생산 · 기획 · 샘플 · 펀딩 원스톱", 48, 90);
+
+    drawRoundRect(ctx, 48, 152, W - 96, 864, 24);
+    ctx.fillStyle = "#FFFFFF"; ctx.fill(); ctx.strokeStyle = "#DED7CA"; ctx.lineWidth = 2; ctx.stroke();
+
+    const px = 48, py = 152, pw = W - 96, ph = 500;
+    ctx.save(); drawRoundRect(ctx, px, py, pw, ph, 24); ctx.clip();
+    ctx.fillStyle = "#EFEAE1"; ctx.fillRect(px, py, pw, ph);
+    if (uploadedImgObj) {
+      const ir = uploadedImgObj.width / uploadedImgObj.height; const br = pw / ph;
+      let sw, sh, sx, sy;
+      if (ir > br) { sh = uploadedImgObj.height; sw = sh * br; sx = (uploadedImgObj.width - sw) / 2; sy = 0; }
+      else { sw = uploadedImgObj.width; sh = sw / br; sx = 0; sy = (uploadedImgObj.height - sh) / 2; }
+      ctx.drawImage(uploadedImgObj, sx, sy, sw, sh, px, py, pw, ph);
+    } else {
+      ctx.fillStyle = "#8C8A90"; ctx.font = "600 26px Pretendard, sans-serif"; ctx.textAlign = "center";
+      ctx.fillText("제품 사진 미첨부", W / 2, py + ph / 2); ctx.textAlign = "left";
+    }
+    ctx.restore();
+
+    const { info, qty, price, unit, total, fee, profit } = getCalc();
+    drawRoundRect(ctx, 76, 180, 148, 42, 21); ctx.fillStyle = "#D94E3B"; ctx.fill();
+    ctx.fillStyle = "#FFFFFF"; ctx.font = "700 20px Pretendard, sans-serif"; ctx.fillText("펀딩 기획안", 98, 208);
+
+    ctx.fillStyle = "#A9864B"; ctx.font = "700 22px Pretendard, sans-serif";
+    ctx.fillText((el("inBrand").value || "내 브랜드").trim() + " × 스타일 어썸  |  " + info.label, 84, 704);
+    ctx.fillStyle = "#1B1B1E"; ctx.font = "700 36px Pretendard, sans-serif";
+    const tLines = wrapCanvasText(ctx, (el("inTitle").value || "").trim(), W - 168, 2);
+    tLines.forEach((l, i) => ctx.fillText(l, 84, 756 + i * 46));
+    ctx.fillStyle = "#5C5B60"; ctx.font = "400 22px Pretendard, sans-serif";
+    const dLines = wrapCanvasText(ctx, (el("inDesc").value || "").trim(), W - 168, 2);
+    dLines.forEach((l, i) => ctx.fillText(l, 84, 756 + tLines.length * 46 + 10 + i * 32));
+
+    drawRoundRect(ctx, 84, 876, W - 168, 108, 14); ctx.fillStyle = "#F7F4EE"; ctx.fill();
+    ctx.fillStyle = "#D94E3B"; ctx.font = "700 34px monospace"; ctx.fillText(fmt(total), 108, 926);
+    ctx.fillStyle = "#5C5B60"; ctx.font = "600 20px Pretendard, sans-serif";
+    ctx.fillText("목표액  ·  " + qty + "장  ·  후원가 " + fmt(price) + "  ·  " + info.factory, 108, 962);
+
+    ctx.fillStyle = "#1B1B1E"; ctx.font = "700 22px Pretendard, sans-serif";
+    ctx.fillText("진행 범위: 기획 · 샘플 · 200장 소량 생산 · 펀딩 지원 (디자인 제안 제외)", 48, 1068);
+    ctx.fillStyle = "#5C5B60"; ctx.font = "500 20px Pretendard, sans-serif";
+    ctx.fillText("예상 원가(참고) " + fmt(unit) + "  |  수수료(9.5%) " + fmt(fee) + "  |  여유액 " + fmt(profit), 48, 1106);
+    ctx.fillStyle = "#A9864B"; ctx.font = "700 20px Pretendard, sans-serif";
+    ctx.fillText("문의: 스타일 어썸 대표 김성수  ·  010-3346-2142  ·  ssuk625@gmail.com", 48, 1166);
+
+    const a = document.createElement("a");
+    a.href = cv.toDataURL("image/png");
+    a.download = "스타일어썸_텀블벅_기획안.png";
+    document.body.appendChild(a); a.click(); a.remove();
+    showToast("기획안 카드 이미지를 저장했어요!");
+  }
+
+  ["photoStageInput", "photoInput"].forEach(id => {
+    el(id).addEventListener("change", e => {
+      handleFile(e.target.files && e.target.files[0]);
+      e.target.value = "";
+    });
+  });
+  ["inBrand", "inTitle", "inDesc", "inQty", "inPrice"].forEach(id => el(id).addEventListener("input", render));
+  document.querySelectorAll("#catChips .chip").forEach(btn => {
+    btn.addEventListener("click", () => {
+      currentCat = btn.dataset.cat;
+      el("inPrice").value = CATS[currentCat].defaultPrice;
+      render();
+    });
+  });
+  el("exportBtn").addEventListener("click", exportCard);
+  el("mExportBtn").addEventListener("click", exportCard);
+  el("copyBtn").addEventListener("click", copySummary);
+  el("mCopyBtn").addEventListener("click", copySummary);
+  render();
+})();
+</script>
+</body>
+</html>
