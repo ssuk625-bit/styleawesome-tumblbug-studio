@@ -507,8 +507,8 @@ input[type="range"] { width: 100%; height: 36px; accent-color: var(--accent); cu
           <label for="inPrice" style="margin:0;">예상 후원가 (판매가)</label>
           <span class="range-val" id="priceText">119,000원</span>
         </div>
-        <input type="range" id="inPrice" min="15000" max="350000" step="1000" value="119000">
-        <div class="range-ticks"><span>15,000</span><span>180,000</span><span>350,000</span></div>
+        <input type="range" id="inPrice" min="15000" max="800000" step="1000" value="129000">
+        <div class="range-ticks"><span>15,000</span><span>400,000</span><span>800,000</span></div>
       </div>
 
       <div class="ledger">
@@ -569,7 +569,7 @@ input[type="range"] { width: 100%; height: 36px; accent-color: var(--accent); cu
   const CATS = {
     coat:    { label: "고급 코트·핸드메이드", factory: "다롄 · 단둥 직공장",    desc: "핸드메이드 · 고급 코트 · 울 아우터 전문 라인 (200장 소량 생산 대응)", defaultPrice: 219000, unitBase: 88000, shipUnit: 7000, sampleFee: 400000, samplePlus: "~", discountPer100: 2000 },
     jacket:  { label: "자켓 · 점퍼",         factory: "다롄 · 단둥 직공장",    desc: "자켓 · 점퍼 · 패딩 · 다운 전문 라인 (200장 소량 생산 대응)",          defaultPrice: 129000, unitBase: 52000, shipUnit: 6000, sampleFee: 300000, samplePlus: "~", discountPer100: 1300 },
-    leather: { label: "특종 가죽·무스탕",     factory: "청도 · 다롄 특종 라인", desc: "리얼가죽 워싱 · 무스탕 · 퍼 특종 전문 라인 (200장 소량 생산 대응)", defaultPrice: 269000, unitBase: 118000, shipUnit: 7500, sampleFee: 500000, samplePlus: " 이상", discountPer100: 2800 },
+    leather: { label: "특종 가죽·무스탕",     factory: "청도 · 다롄 특종 라인", desc: "리얼가죽 워싱 · 무스탕 · 퍼 특종 (무신사 시세: 리얼가죽 35~50만 / 리얼 무스탕 60~80만 원대)", defaultPrice: 399000, unitBase: 165000, shipUnit: 7500, sampleFee: 500000, samplePlus: " 이상", discountPer100: 3500 },
     knit:    { label: "니트 · 가디건",       factory: "광저우 · 항저우 직공장", desc: "니트 · 가디건 · 풀오버 · 베스트 전문 라인 (200장 소량 생산 대응)",  defaultPrice: 79000, unitBase: 30000, shipUnit: 5000, sampleFee: 250000, samplePlus: "~", discountPer100: 900 },
     woven:   { label: "바지 · 셔츠",         factory: "광저우 · 항저우 직공장", desc: "팬츠 · 슬랙스 · 셔츠 · 셔켓 전문 라인 (200장 소량 생산 대응)",     defaultPrice: 69000, unitBase: 26000, shipUnit: 4500, sampleFee: 300000, samplePlus: "~", discountPer100: 800 },
     doll:    { label: "인형 · 양말 굿즈",     factory: "웨이팡 · 청도 인형 공장", desc: "캐릭터 봉제 인형 · 키링 · 립 니트 양말 패키지 (소량 제작 가능)",   defaultPrice: 29000, unitBase: 11500, shipUnit: 3500, sampleFee: 500000, samplePlus: "~", discountPer100: 350 }
