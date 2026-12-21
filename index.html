@@ -62,10 +62,11 @@ html, body {
 body { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
 
 .topbar {
-  background: #1B1B1E;
-  color: #F7F4EE;
+  background: linear-gradient(135deg, #D94E3B 0%, #E86F3A 55%, #C98A2E 100%);
+  color: #FFFFFF;
   padding: 18px 20px 16px;
-  border-bottom: 2px solid var(--gold);
+  border-bottom: 3px solid #F6D89B;
+  box-shadow: 0 4px 16px rgba(217,78,59,0.22);
 }
 .topbar-inner {
   max-width: 1120px;
@@ -75,14 +76,16 @@ body { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
   justify-content: space-between;
   gap: 12px;
 }
-.brand { font-family: var(--font-display); font-size: 19px; font-weight: 700; margin: 0; }
-.brand-sub { font-size: 12px; color: #C8C2B8; margin-top: 2px; }
+.brand { font-family: var(--font-display); font-size: 19px; font-weight: 700; margin: 0; color: #FFFFFF; text-shadow: 0 1px 2px rgba(0,0,0,0.16); }
+.brand-sub { font-size: 12px; color: rgba(255,255,255,0.92); margin-top: 2px; }
 .moq-pill {
   flex-shrink: 0;
-  border: 1px solid rgba(203,167,105,0.55);
-  color: #E7CE9C;
+  background: rgba(255,255,255,0.20);
+  border: 1px solid rgba(255,255,255,0.68);
+  color: #FFFFFF;
   font-family: var(--font-mono);
   font-size: 11px;
+  font-weight: 700;
   padding: 5px 10px;
   border-radius: 999px;
 }
@@ -904,11 +907,15 @@ input[type="range"] { width: 100%; height: 36px; accent-color: var(--accent); cu
     const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
     const ctx = cv.getContext("2d");
     ctx.fillStyle = "#F7F4EE"; ctx.fillRect(0, 0, W, H);
-    ctx.fillStyle = "#1B1B1E"; ctx.fillRect(0, 0, W, 118);
-    ctx.fillStyle = "#A9864B"; ctx.fillRect(0, 116, W, 4);
-    ctx.fillStyle = "#F7F4EE"; ctx.font = "700 32px Pretendard, sans-serif";
+    const hGrad = ctx.createLinearGradient(0, 0, W, 118);
+    hGrad.addColorStop(0, "#D94E3B");
+    hGrad.addColorStop(0.55, "#E86F3A");
+    hGrad.addColorStop(1, "#C98A2E");
+    ctx.fillStyle = hGrad; ctx.fillRect(0, 0, W, 118);
+    ctx.fillStyle = "#F6D89B"; ctx.fillRect(0, 116, W, 4);
+    ctx.fillStyle = "#FFFFFF"; ctx.font = "700 32px Pretendard, sans-serif";
     ctx.fillText("스타일 어썸 · 텀블벅 펀딩 기획안", 48, 56);
-    ctx.fillStyle = "#C8C2B8"; ctx.font = "500 20px Pretendard, sans-serif";
+    ctx.fillStyle = "rgba(255,255,255,0.92)"; ctx.font = "500 20px Pretendard, sans-serif";
     ctx.fillText("100장~ 소량 생산(+10~20% 할증) · 기획 · 샘플(선입금) · 펀딩", 48, 90);
 
     drawRoundRect(ctx, 48, 150, W - 96, 910, 24);
