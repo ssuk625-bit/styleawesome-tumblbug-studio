@@ -546,7 +546,8 @@ input[type="range"] { width: 100%; height: 36px; accent-color: var(--accent); cu
       <div class="chip-grid" id="catChips">
         <button type="button" class="chip" data-cat="coat">고급 코트·핸드메이드</button>
         <button type="button" class="chip active" data-cat="jacket">자켓 · 점퍼</button>
-        <button type="button" class="chip" data-cat="leather">특종 가죽·무스탕</button>
+        <button type="button" class="chip" data-cat="faux_mustang">인조무스탕</button>
+        <button type="button" class="chip" data-cat="leather">리얼 가죽 (200장~)</button>
         <button type="button" class="chip" data-cat="knit">니트 · 가디건</button>
         <button type="button" class="chip" data-cat="woven">바지 · 셔츠</button>
         <button type="button" class="chip" data-cat="doll">인형 · 양말 굿즈</button>
@@ -563,11 +564,11 @@ input[type="range"] { width: 100%; height: 36px; accent-color: var(--accent); cu
       <h2 class="section-title">3. 현실 정산 · 목표 금액 시뮬레이터 <span class="section-note">세전 참고치</span></h2>
       <div class="field">
         <div class="range-head">
-          <label for="inQty" style="margin:0;">제작 수량 (최소 100장 · 100~199장 +10~20% 할증)</label>
+          <label for="inQty" id="qtyLabel" style="margin:0;">제작 수량 (최소 100장 · 100~199장 +10~20% 할증)</label>
           <span class="range-val" id="qtyText">100장</span>
         </div>
         <input type="range" id="inQty" min="100" max="1000" step="50" value="100">
-        <div class="range-ticks"><span>100</span><span>300</span><span>500</span><span>750</span><span>1,000</span></div>
+        <div class="range-ticks" id="qtyTicks"><span>100</span><span>300</span><span>500</span><span>750</span><span>1,000</span></div>
       </div>
       <div class="field">
         <div class="range-head">
@@ -589,8 +590,8 @@ input[type="range"] { width: 100%; height: 36px; accent-color: var(--accent); cu
         <div class="ledger-row profit" id="lProfitRow"><span class="l-name">예상 현실 순수익 (세전·참고)</span><span class="l-val" id="lProfit">0원</span></div>
       </div>
       <div class="strong-disclaimer">
-        <span class="d-head">※ 반드시 확인해 주세요 (참고용 추정치)</span>
-        본 수치는 <strong>원단·부자재·환율·광고비</strong>에 따라 크게 달라지는 현실 참고용 추정치이며 확정 견적이 아닙니다.<br>
+        <span class="d-head">※ 반드시 확인해 주세요 (이해를 돕기 위한 임의 예시 가격)</span>
+        이 단가는 이해를 돕기 위해 <strong>임의로 책정한 예시 가격</strong>입니다. 실제 단가는 <strong>원단·수량·퀄리티(봉제·부자재)·환율·광고비</strong>에 따라 <strong>전혀 달라질 수 있으며</strong> 확정 견적이 아닙니다.<br>
         <strong>정확한 단가와 납기는 「원단 확정 + 샘플비 입금 후 샘플 확인」 단계에서 최종 확정됩니다.</strong>
       </div>
     </div>
@@ -639,12 +640,13 @@ input[type="range"] { width: 100%; height: 36px; accent-color: var(--accent); cu
 <script>
 (function() {
   const CATS = {
-    coat:    { label: "고급 코트·핸드메이드", factory: "다롄 · 단둥 직공장",    desc: "핸드메이드 · 고급 코트 · 울 아우터 전문 라인 (최소 100장~ 소량 생산 대응)", defaultPrice: 219000, unitBase: 88000, shipUnit: 7000, sampleFee: 400000, samplePlus: "~", discountPer100: 2000 },
-    jacket:  { label: "자켓 · 점퍼",         factory: "다롄 · 단둥 직공장",    desc: "자켓 · 점퍼 · 패딩 · 다운 전문 라인 (최소 100장~ 소량 생산 대응)",          defaultPrice: 129000, unitBase: 52000, shipUnit: 6000, sampleFee: 300000, samplePlus: "~", discountPer100: 1300 },
-    leather: { label: "특종 가죽·무스탕",     factory: "청도 · 다롄 특종 라인", desc: "리얼가죽 워싱 · 무스탕 · 퍼 특종 (무신사 시세: 리얼가죽 35~50만 / 리얼 무스탕 60~80만 원대)", defaultPrice: 399000, unitMin: 180000, unitBase: 250000, costRatio: 0.42, shipUnit: 7500, sampleFee: 500000, samplePlus: " 이상", discountPer100: 4000 },
-    knit:    { label: "니트 · 가디건",       factory: "광저우 · 항저우 직공장", desc: "니트 · 가디건 · 풀오버 · 베스트 전문 라인 (최소 100장~ 소량 생산 대응)",  defaultPrice: 79000, unitBase: 30000, shipUnit: 5000, sampleFee: 250000, samplePlus: "~", discountPer100: 900 },
-    woven:   { label: "바지 · 셔츠",         factory: "광저우 · 항저우 직공장", desc: "팬츠 · 슬랙스 · 셔츠 · 셔켓 전문 라인 (최소 100장~ 소량 생산 대응)",     defaultPrice: 69000, unitBase: 26000, shipUnit: 4500, sampleFee: 300000, samplePlus: "~", discountPer100: 800 },
-    doll:    { label: "인형 · 양말 굿즈",     factory: "웨이팡 · 청도 인형 공장", desc: "캐릭터 봉제 인형 · 키링 · 립 니트 양말 패키지 (최소 100장~ 소량 제작 가능)",   defaultPrice: 29000, unitBase: 11500, shipUnit: 3500, sampleFee: 500000, samplePlus: "~", discountPer100: 350 }
+    coat:         { label: "고급 코트·핸드메이드", factory: "다롄 · 단둥 직공장",    desc: "핸드메이드 · 고급 코트 · 울 아우터 전문 라인 (최소 100장~ 소량 생산 대응)", moq: 100, defaultPrice: 219000, unitBase: 88000, shipUnit: 7000, sampleFee: 400000, samplePlus: "~", discountPer100: 2000 },
+    jacket:       { label: "자켓 · 점퍼",         factory: "다롄 · 단둥 직공장",    desc: "자켓 · 점퍼 · 패딩 · 다운 전문 라인 (최소 100장~ 소량 생산 대응)",          moq: 100, defaultPrice: 129000, unitBase: 52000, shipUnit: 6000, sampleFee: 300000, samplePlus: "~", discountPer100: 1300 },
+    faux_mustang: { label: "인조무스탕",          factory: "청도 · 다롄 특종 라인", desc: "인조무스탕 · 에코퍼 아우터 라인 (최소 100장~ · 200장 기준 원가 70,000원)",  moq: 100, defaultPrice: 179000, unitBase: 70000, shipUnit: 7000, sampleFee: 400000, samplePlus: "~", discountPer100: 1600 },
+    leather:      { label: "리얼 가죽 (MOQ 200)", factory: "청도 · 다롄 특종 라인", desc: "리얼가죽 워싱 특종 (※ 리얼 가죽은 200장 이하 제작 불가 · 최소 200장~ / 무신사 시세 35~50만 원대)", moq: 200, defaultPrice: 399000, unitMin: 180000, unitBase: 250000, costRatio: 0.42, shipUnit: 7500, sampleFee: 500000, samplePlus: " 이상", discountPer100: 4000 },
+    knit:         { label: "니트 · 가디건",       factory: "광저우 · 항저우 직공장", desc: "니트 · 가디건 · 풀오버 · 베스트 전문 라인 (최소 100장~ · 200장 기준 원가 35,000원)", moq: 100, defaultPrice: 99000, unitBase: 35000, shipUnit: 5000, sampleFee: 250000, samplePlus: "~", discountPer100: 900 },
+    woven:        { label: "바지 · 셔츠",         factory: "광저우 · 항저우 직공장", desc: "팬츠 · 슬랙스 · 셔츠 · 셔켓 전문 라인 (최소 100장~ 소량 생산 대응)",     moq: 100, defaultPrice: 69000, unitBase: 26000, shipUnit: 4500, sampleFee: 300000, samplePlus: "~", discountPer100: 800 },
+    doll:         { label: "인형 · 양말 굿즈",     factory: "웨이팡 · 청도 인형 공장", desc: "캐릭터 봉제 인형 · 키링 · 립 니트 양말 패키지 (최소 100장~ 소량 제작 가능)", moq: 100, defaultPrice: 29000, unitBase: 11500, shipUnit: 3500, sampleFee: 500000, samplePlus: "~", discountPer100: 350 }
   };
 
   const MODELS = [
@@ -655,8 +657,8 @@ input[type="range"] { width: 100%; height: 36px; accent-color: var(--accent); cu
     { key: "shortdown",       name: "올리브 숏다운",    cat: "jacket",  fabric: "매트 나일론 + 덕다운",       price: 189000, title: "애쉬 올리브 비대칭 플랩 숏다운" },
     { key: "lightdown",       name: "물결 경량 다운",   cat: "jacket",  fabric: "초경량 시어 나일론",         price: 129000, title: "아이스 그레이 물결 퀼팅 경량 다운" },
     { key: "padvest",         name: "카고 패딩 조끼",   cat: "jacket",  fabric: "나일론 립스탑 투톤",         price: 99000,  title: "세이지 카키 투톤 요크 카고 패딩 조끼" },
-    { key: "knitvest",        name: "지퍼 니트 조끼",   cat: "knit",    fabric: "니트 (울·아크릴·면 혼방)",   price: 79000,  title: "워시드 차콜 비대칭 지퍼 하이넥 니트 조끼" },
-    { key: "cardigan",        name: "스웨이드 가디건",  cat: "knit",    fabric: "니트 + 스웨이드 배색",       price: 95000,  title: "딥 네이비 스웨이드 칼라 블루종 가디건" },
+    { key: "knitvest",        name: "지퍼 니트 조끼",   cat: "knit",    fabric: "니트 (울·아크릴·면 혼방)",   price: 99000,  title: "워시드 차콜 비대칭 지퍼 하이넥 니트 조끼" },
+    { key: "cardigan",        name: "스웨이드 가디건",  cat: "knit",    fabric: "니트 + 스웨이드 배색",       price: 109000, title: "딥 네이비 스웨이드 칼라 블루종 가디건" },
     { key: "nunu_doll",       name: "누누 캐릭터 인형", cat: "doll",    fabric: "봉제 인형 원단 (단모/벨보아)", price: 29000, title: "누누(Nunu) 캐릭터 봉제 인형" },
     { key: "gonryongpo_wind", name: "용 배색 바람막이", cat: "jacket",  fabric: "나일론 / 실버 프린트",       price: 119000, title: "성수드래곤 시그니처 배색 바람막이" },
     { key: "nunu_socks",      name: "누누 립 니트양말", cat: "doll",    fabric: "면 / 폴리에스터 골지 니트",  price: 19000,  title: "누누 시그니처 립 니트 양말 패키지" }
@@ -670,9 +672,29 @@ input[type="range"] { width: 100%; height: 36px; accent-color: var(--accent); cu
   let uploadedImgObj = null;
   let selectedModelKey = "";
 
+  function syncQtyBounds() {
+    const moq = CATS[currentCat].moq || 100;
+    const qtyEl = el("inQty");
+    qtyEl.min = String(moq);
+    if (Number(qtyEl.value) < moq) qtyEl.value = String(moq);
+    const lbl = el("qtyLabel");
+    if (lbl) {
+      lbl.textContent = moq >= 200
+        ? "제작 수량 (리얼 가죽은 최소 200장 · 이하 불가)"
+        : "제작 수량 (최소 100장 · 100~199장 +10~20% 할증)";
+    }
+    const ticks = el("qtyTicks");
+    if (ticks) {
+      ticks.innerHTML = moq >= 200
+        ? "<span>200</span><span>400</span><span>600</span><span>800</span><span>1,000</span>"
+        : "<span>100</span><span>300</span><span>500</span><span>750</span><span>1,000</span>";
+    }
+  }
+
   function selectModel(m) {
     selectedModelKey = m.key;
     currentCat = m.cat;
+    syncQtyBounds();
     el("inFabric").value = m.fabric;
     el("inPrice").value = m.price;
     el("inTitle").value = m.title;
@@ -714,9 +736,11 @@ input[type="range"] { width: 100%; height: 36px; accent-color: var(--accent); cu
 
   function getCalc() {
     const info = CATS[currentCat];
-    const qty = Number(el("inQty").value) || 100;
+    const moq = info.moq || 100;
+    const rawQty = Number(el("inQty").value) || moq;
+    const qty = Math.max(moq, rawQty);
     const price = Number(el("inPrice").value) || info.defaultPrice;
-    const isSmall = qty < 200;
+    const isSmall = qty < 200 && moq < 200;
     const smallMult = isSmall ? 1.20 : 1.0; // 보수적으로 +20% 할증 적용 (100~199장: +10~20%)
     const steps = Math.max(0, (qty - 200) / 100);
     const ratioFloor = info.costRatio ? Math.round(price * info.costRatio) : 0;
@@ -739,19 +763,21 @@ input[type="range"] { width: 100%; height: 36px; accent-color: var(--accent); cu
     const { info, qty, isSmall, price, unit, unitLow, total, vat, fee, ship, mkt, sample, sampleVat, profit } = getCalc();
     const fabric = (el("inFabric").value || "").trim() || "(미입력 — 반드시 작성해 주세요)";
     const unitTxt = info.unitMin ? (fmt(unitLow) + "~" + fmt(unit)) : fmt(unit);
-    const smallNote = isSmall ? " · 소량 +10~20% 할증(계산 +20%)" : " · 정규 단가";
+    const moq = info.moq || 100;
+    const smallNote = moq >= 200 ? " · 리얼 가죽 200장 이하 불가" : (isSmall ? " · 소량 +10~20% 할증(계산 +20%)" : " · 정규 단가");
     return [
       "[스타일 어썸 · 텀블벅 펀딩 기획안 요약]",
       "• 브랜드: " + (el("inBrand").value || "내 브랜드").trim(),
       "• 프로젝트명: " + (el("inTitle").value || "프로젝트").trim(),
       "• 희망 원단·소재: " + fabric,
       "• 품목 / 거점: " + info.label + " / " + info.factory,
-      "• 제작 수량: " + qty.toLocaleString("ko-KR") + "장 (MOQ 100장~" + smallNote + ")",
+      "• 제작 수량: " + qty.toLocaleString("ko-KR") + "장 (MOQ " + moq + "장~" + smallNote + ")",
       "• 예상 후원가: " + fmt(price) + " / 목표액: " + fmt(total),
       "• 예상 원가(참고·유동): 개당 " + unitTxt + " (상한 기준 총 " + fmt(qty * unit) + ")",
       "• 예상 부가세/수수료/물류/마케팅: " + fmt(vat) + " / " + fmt(fee) + " / " + fmt(ship) + " / " + fmt(mkt),
       "• 초기 샘플비(선입금 필수): " + fmt(sample) + info.samplePlus + " (부가세 별도 / 포함 " + fmt(sampleVat) + ", 본생산 확정 시 차감 협의)",
       "• 예상 현실 순수익(세전·참고): " + (profit >= 0 ? "" : "-") + fmt(Math.abs(profit)),
+      "※ 이 단가는 이해를 돕기 위해 임의로 책정한 예시 가격이며, 실제 단가는 원단·수량·퀄리티에 따라 전혀 달라집니다.",
       "※ 정확한 단가·납기는 원단 확정 + 샘플비 입금 후 샘플 확인 단계에서 최종 확정됩니다.",
       "• 진행 원칙: 기획·샘플·100장~ 소량 생산·펀딩 지원 (디자인 제안 제외 / 샘플비 입금 후 착수)",
       "• 문의: 스타일 어썸 대표 김성수 / 010-3346-2142 / ssuk625@gmail.com"
@@ -962,8 +988,10 @@ input[type="range"] { width: 100%; height: 36px; accent-color: var(--accent); cu
     ctx.fillText("차감 내역(참고): 원가 " + fmt(qty * unit) + " · 부가세 " + fmt(vat) + " · 수수료 " + fmt(fee), 48, 1112);
     ctx.fillStyle = "#5C5B60"; ctx.font = "500 19px Pretendard, sans-serif";
     ctx.fillText("물류/포장 " + fmt(ship) + " · 마케팅 예비 " + fmt(mkt) + " · 샘플비(VAT포함) " + fmt(sampleVat), 48, 1148);
+    ctx.fillStyle = "#B42318"; ctx.font = "700 18px Pretendard, sans-serif";
+    ctx.fillText("※ 임의 예시 가격: 실제 단가는 원단·수량·퀄리티에 따라 전혀 달라집니다.", 48, 1178);
     ctx.fillStyle = "#1B1B1E"; ctx.font = "700 20px Pretendard, sans-serif";
-    ctx.fillText("원칙: 기획·샘플·100장~ 소량 생산 (100~199장 +10~20% / 디자인 제안 제외)", 48, 1200);
+    ctx.fillText("원칙: 기획·샘플·100장~ 소량 생산 (100~199장 +10~20% / 리얼 가죽 200장~)", 48, 1212);
     ctx.fillStyle = "#A9864B"; ctx.font = "700 20px Pretendard, sans-serif";
     ctx.fillText("문의: 스타일 어썸 대표 김성수  ·  010-3346-2142  ·  ssuk625@gmail.com", 48, 1256);
 
@@ -984,6 +1012,7 @@ input[type="range"] { width: 100%; height: 36px; accent-color: var(--accent); cu
   document.querySelectorAll("#catChips .chip").forEach(btn => {
     btn.addEventListener("click", () => {
       currentCat = btn.dataset.cat;
+      syncQtyBounds();
       el("inPrice").value = CATS[currentCat].defaultPrice;
       render();
     });
@@ -999,6 +1028,7 @@ input[type="range"] { width: 100%; height: 36px; accent-color: var(--accent); cu
   el("copyBtn").addEventListener("click", copySummary);
   el("mCopyBtn").addEventListener("click", copySummary);
   initModelGallery();
+  syncQtyBounds();
   render();
 })();
 </script>
