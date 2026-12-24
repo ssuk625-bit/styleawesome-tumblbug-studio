@@ -550,7 +550,8 @@ input[type="range"] { width: 100%; height: 36px; accent-color: var(--accent); cu
         <button type="button" class="chip" data-cat="leather">리얼 가죽 (200장~)</button>
         <button type="button" class="chip" data-cat="knit">니트 · 가디건</button>
         <button type="button" class="chip" data-cat="woven">바지 · 셔츠</button>
-        <button type="button" class="chip" data-cat="doll">인형 · 양말 굿즈</button>
+        <button type="button" class="chip" data-cat="doll">봉제 인형 · 키링</button>
+        <button type="button" class="chip" data-cat="socks">양말 (300켤레~)</button>
       </div>
       <p class="calc-note" id="factoryDesc" style="margin-top:10px;"></p>
 
@@ -575,8 +576,8 @@ input[type="range"] { width: 100%; height: 36px; accent-color: var(--accent); cu
           <label for="inPrice" style="margin:0;">예상 후원가 (판매가)</label>
           <span class="range-val" id="priceText">119,000원</span>
         </div>
-        <input type="range" id="inPrice" min="15000" max="800000" step="1000" value="129000">
-        <div class="range-ticks"><span>15,000</span><span>400,000</span><span>800,000</span></div>
+        <input type="range" id="inPrice" min="5000" max="800000" step="1000" value="129000">
+        <div class="range-ticks"><span>5,000</span><span>400,000</span><span>800,000</span></div>
       </div>
 
       <div class="ledger">
@@ -646,7 +647,8 @@ input[type="range"] { width: 100%; height: 36px; accent-color: var(--accent); cu
     leather:      { label: "리얼 가죽 (MOQ 200)", factory: "청도 · 다롄 특종 라인", desc: "리얼가죽 워싱 특종 (※ 리얼 가죽은 200장 이하 제작 불가 · 최소 200장~ / 무신사 시세 35~50만 원대)", moq: 200, defaultPrice: 399000, unitMin: 180000, unitBase: 250000, costRatio: 0.42, shipUnit: 7500, sampleFee: 500000, samplePlus: " 이상", discountPer100: 4000 },
     knit:         { label: "니트 · 가디건",       factory: "광저우 · 항저우 직공장", desc: "니트 · 가디건 · 풀오버 · 베스트 전문 라인 (최소 100장~ · 200장 기준 원가 35,000원)", moq: 100, defaultPrice: 99000, unitBase: 35000, shipUnit: 5000, sampleFee: 250000, samplePlus: "~", discountPer100: 900 },
     woven:        { label: "바지 · 셔츠",         factory: "광저우 · 항저우 직공장", desc: "팬츠 · 슬랙스 · 셔츠 · 셔켓 전문 라인 (최소 100장~ 소량 생산 대응)",     moq: 100, defaultPrice: 69000, unitBase: 26000, shipUnit: 4500, sampleFee: 300000, samplePlus: "~", discountPer100: 800 },
-    doll:         { label: "인형 · 양말 굿즈",     factory: "웨이팡 · 청도 인형 공장", desc: "캐릭터 봉제 인형 · 키링 · 립 니트 양말 패키지 (최소 100장~ 소량 제작 가능)", moq: 100, defaultPrice: 29000, unitBase: 11500, shipUnit: 3500, sampleFee: 500000, samplePlus: "~", discountPer100: 350 }
+    doll:         { label: "봉제 인형 · 키링",     factory: "웨이팡 · 청도 인형 공장", desc: "캐릭터 봉제 인형 · 키링 전문 라인 (최소 100개~ 소량 제작 가능)", moq: 100, defaultPrice: 29000, unitBase: 11500, shipUnit: 3500, sampleFee: 500000, samplePlus: "~", discountPer100: 350 },
+    socks:        { label: "양말 (OEM 300켤레~)", factory: "국내 · 중국 양말 전문 공장", desc: "코마사 중목 · 자카드 로고 · 립 니트 양말 라인 (시중 OEM 평균 참고치 · 통상 디자인별 300켤레~ / 샘플비 10~15만 원)", moq: 300, defaultPrice: 12000, unitBase: 3000, shipUnit: 500, sampleFee: 150000, samplePlus: "~", discountPer100: 70 }
   };
 
   const MODELS = [
@@ -661,7 +663,7 @@ input[type="range"] { width: 100%; height: 36px; accent-color: var(--accent); cu
     { key: "cardigan",        name: "스웨이드 가디건",  cat: "knit",    fabric: "니트 + 스웨이드 배색",       price: 109000, title: "딥 네이비 스웨이드 칼라 블루종 가디건" },
     { key: "nunu_doll",       name: "누누 캐릭터 인형", cat: "doll",    fabric: "봉제 인형 원단 (단모/벨보아)", price: 29000, title: "누누(Nunu) 캐릭터 봉제 인형" },
     { key: "gonryongpo_wind", name: "용 배색 바람막이", cat: "jacket",  fabric: "나일론 / 실버 프린트",       price: 119000, title: "성수드래곤 시그니처 배색 바람막이" },
-    { key: "nunu_socks",      name: "누누 립 니트양말", cat: "doll",    fabric: "면 / 폴리에스터 골지 니트",  price: 19000,  title: "누누 시그니처 립 니트 양말 패키지" }
+    { key: "nunu_socks",      name: "누누 립 니트양말", cat: "socks",   fabric: "면 / 폴리에스터 골지 니트",  price: 15000,  title: "누누 시그니처 립 니트 양말 패키지" }
   ];
 
   const el = id => document.getElementById(id);
@@ -679,15 +681,23 @@ input[type="range"] { width: 100%; height: 36px; accent-color: var(--accent); cu
     if (Number(qtyEl.value) < moq) qtyEl.value = String(moq);
     const lbl = el("qtyLabel");
     if (lbl) {
-      lbl.textContent = moq >= 200
-        ? "제작 수량 (리얼 가죽은 최소 200장 · 이하 불가)"
-        : "제작 수량 (최소 100장 · 100~199장 +10~20% 할증)";
+      if (currentCat === "socks") {
+        lbl.textContent = "제작 수량 (양말 통상 최소 300켤레 · 디자인/색상별)";
+      } else if (moq >= 200) {
+        lbl.textContent = "제작 수량 (리얼 가죽은 최소 200장 · 이하 불가)";
+      } else {
+        lbl.textContent = "제작 수량 (최소 100장 · 100~199장 +10~20% 할증)";
+      }
     }
     const ticks = el("qtyTicks");
     if (ticks) {
-      ticks.innerHTML = moq >= 200
-        ? "<span>200</span><span>400</span><span>600</span><span>800</span><span>1,000</span>"
-        : "<span>100</span><span>300</span><span>500</span><span>750</span><span>1,000</span>";
+      if (currentCat === "socks") {
+        ticks.innerHTML = "<span>300</span><span>450</span><span>600</span><span>800</span><span>1,000</span>";
+      } else if (moq >= 200) {
+        ticks.innerHTML = "<span>200</span><span>400</span><span>600</span><span>800</span><span>1,000</span>";
+      } else {
+        ticks.innerHTML = "<span>100</span><span>300</span><span>500</span><span>750</span><span>1,000</span>";
+      }
     }
   }
 
@@ -764,7 +774,9 @@ input[type="range"] { width: 100%; height: 36px; accent-color: var(--accent); cu
     const fabric = (el("inFabric").value || "").trim() || "(미입력 — 반드시 작성해 주세요)";
     const unitTxt = info.unitMin ? (fmt(unitLow) + "~" + fmt(unit)) : fmt(unit);
     const moq = info.moq || 100;
-    const smallNote = moq >= 200 ? " · 리얼 가죽 200장 이하 불가" : (isSmall ? " · 소량 +10~20% 할증(계산 +20%)" : " · 정규 단가");
+    const smallNote = currentCat === "socks"
+      ? " · 디자인/색상별 통상 300켤레~"
+      : (moq >= 200 ? " · 리얼 가죽 200장 이하 불가" : (isSmall ? " · 소량 +10~20% 할증(계산 +20%)" : " · 정규 단가"));
     return [
       "[스타일 어썸 · 텀블벅 펀딩 기획안 요약]",
       "• 브랜드: " + (el("inBrand").value || "내 브랜드").trim(),
