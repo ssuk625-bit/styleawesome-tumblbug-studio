@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>스타일 어썸 · 텀블벅 펀딩 스튜디오</title>
-<meta name="description" content="냉혹한 비평가 · 역설계 전략가 · 상위 1% 전문가 · 의사결정 설계자 4대 엔진이 실시간 숫자에 연동되는 텀블벅 펀딩 판독 스튜디오">
+<meta name="description" content="내 제품으로 텀블벅을 열면 실제로 남는지, 언제 시작해야 하는지, 무엇을 고쳐야 하는지 바로 확인하는 스튜디오">
 <style>
 :root {
   --bg: #F5F5F2;
@@ -718,9 +718,9 @@ table.dm-table {
   <div class="topbar-inner">
     <div>
       <h1 class="brand">스타일 어썸 · 텀블벅 펀딩 스튜디오</h1>
-      <div class="brand-sub">비평가 · 역설계 · 전문가 · 의사결정 4대 엔진 실시간 판독기</div>
+      <div class="brand-sub">내 제품으로 텀블벅을 열면 남는지, 언제 시작해야 하는지 미리 확인해 보세요</div>
     </div>
-    <span class="moq-badge">PRE-FLIGHT</span>
+    <span class="moq-badge">MOQ 100+</span>
   </div>
 </header>
 
@@ -732,7 +732,7 @@ table.dm-table {
         <div class="verdict-top">
           <div>
             <div class="verdict-label" id="verdictLabel">보완 필요</div>
-            <div style="font-size:11px;color:var(--ink-muted);margin-top:2px;">펀딩 발사 준비도</div>
+            <div style="font-size:11px;color:var(--ink-muted);margin-top:2px;">오픈 준비 점수</div>
           </div>
           <div class="verdict-score"><span id="verdictScore">62</span><small>/100</small></div>
         </div>
@@ -798,8 +798,8 @@ table.dm-table {
     <div class="card">
       <div class="card-head" style="margin-bottom:8px;">
         <div>
-          <h2 class="card-title">판독 조건 입력</h2>
-          <div class="card-sub">숫자 하나를 움직이면 아래 4가지 판독 엔진이 동시에 재계산됩니다.</div>
+          <h2 class="card-title">내 프로젝트 조건</h2>
+          <div class="card-sub">숫자 하나를 움직이면 아래 약점 · 일정표 · 비교 결과가 동시에 바뀝니다.</div>
         </div>
         <span class="pill neutral mono" id="unitCostPill">개당 0원</span>
       </div>
@@ -834,7 +834,7 @@ table.dm-table {
           <input type="text" id="inFabric" placeholder="예: 면 59·폴리 31·나일론 10 / 소가죽 워싱">
         </div>
         <div class="field">
-          <label for="inOpenDate"><span>희망 텀블벅 오픈일 (역설계 기준)</span></label>
+          <label for="inOpenDate"><span>희망 텀블벅 오픈일 (일정 자동 계산)</span></label>
           <input type="date" id="inOpenDate">
         </div>
       </div>
@@ -861,51 +861,51 @@ table.dm-table {
     </div>
 
     <!-- Filter Navigation -->
-    <div class="engine-nav" style="margin:14px 0 12px;" aria-label="엔진 보기 필터">
-      <button type="button" class="enav-btn active" data-view="all">4대 엔진 한눈에</button>
-      <button type="button" class="enav-btn" data-view="critic">1. 냉혹한 비평가</button>
-      <button type="button" class="enav-btn" data-view="roadmap">2. 역설계 로드맵</button>
-      <button type="button" class="enav-btn" data-view="pro">3. 상위 1% 전문가</button>
-      <button type="button" class="enav-btn" data-view="decision">4. 의사결정 표</button>
+    <div class="engine-nav" style="margin:14px 0 12px;" aria-label="항목 보기 필터">
+      <button type="button" class="enav-btn active" data-view="all">전체 보기</button>
+      <button type="button" class="enav-btn" data-view="critic">1. 놓치기 쉬운 약점</button>
+      <button type="button" class="enav-btn" data-view="roadmap">2. 오픈 일정표</button>
+      <button type="button" class="enav-btn" data-view="pro">3. 실수 vs 노하우</button>
+      <button type="button" class="enav-btn" data-view="decision">4. 선택 비교</button>
     </div>
 
-    <!-- ENGINE 1: Red Team Critic -->
+    <!-- SECTION 1: Weak points -->
     <article class="card engine-panel" data-engine="critic">
       <div class="card-head">
         <div>
-          <h2 class="card-title">1. 냉혹한 비평가</h2>
-          <div class="card-sub">칭찬 없이 현재 조건의 치명적 약점 5가지와 실패 시나리오를 숫자로 짚습니다.</div>
+          <h2 class="card-title">1. 이대로 열면 놓치기 쉬운 약점</h2>
+          <div class="card-sub">무조건 괜찮다고 하지 않고, 적자 · 할증 · 지연 구간을 미리 짚어 드립니다.</div>
         </div>
         <span class="pill danger" id="criticPill">위험 0건</span>
       </div>
       <div class="critic-list" id="criticList"></div>
     </article>
 
-    <!-- ENGINE 2: Reverse Roadmap -->
+    <!-- SECTION 2: Schedule -->
     <article class="card engine-panel" data-engine="roadmap">
       <div class="card-head">
         <div>
-          <h2 class="card-title">2. 역설계 전략가</h2>
-          <div class="card-sub">오픈일에서 거꾸로 역산한 실제 공장 일정표입니다. 각 단계를 눌러 완료 표시하세요.</div>
+          <h2 class="card-title">2. 오픈일에서 거꾸로 잡는 일정표</h2>
+          <div class="card-sub">원하는 오픈일만 고르면 샘플 착수일부터 마감까지 자동으로 계산됩니다. 눌러서 체크하세요.</div>
         </div>
         <span class="pill neutral mono" id="roadmapPill">0/7 완료</span>
       </div>
       <div class="roadmap" id="roadmapList"></div>
     </article>
 
-    <!-- ENGINE 3: Top 1% Expert Simulator -->
+    <!-- SECTION 3: Field Know-how -->
     <article class="card engine-panel" data-engine="pro">
       <div class="card-head">
         <div>
-          <h2 class="card-title">3. 상위 1% 전문가 시뮬레이터</h2>
-          <div class="card-sub">30년 생산·펀딩 현장에서 갈리는 '초보의 실수' vs '프로의 한 수'.</div>
+          <h2 class="card-title">3. 흔한 실수 vs 현장 노하우</h2>
+          <div class="card-sub">처음 진행할 때 가장 많이 막히는 부분과, 실전에서 바로 통하는 해법입니다.</div>
         </div>
-        <span class="pill ok" id="proPill">원스톱 적용</span>
+        <span class="pill ok" id="proPill">핵심 팁</span>
       </div>
 
       <div class="one-move" id="oneMoveBox">
         <div class="one-move-text">
-          <div class="one-move-k">지금 점수를 가장 크게 올리는 단 한 수</div>
+          <div class="one-move-k">지금 바로 바꾸면 제일 유리한 한 가지</div>
           <div class="one-move-v" id="omTitle">수량을 200장으로 맞추기</div>
           <div class="one-move-d" id="omDesc"></div>
         </div>
@@ -914,22 +914,22 @@ table.dm-table {
 
       <div class="duel-grid">
         <div class="duel-box">
-          <div class="duel-tag">초보 창작자의 흔한 실수</div>
+          <div class="duel-tag">처음 진행할 때 흔한 실수</div>
           <div id="amateurList"></div>
         </div>
         <div class="duel-box pro">
-          <div class="duel-tag">상위 1% 프로의 해결법</div>
+          <div class="duel-tag">현장 전문가의 해법</div>
           <div id="proList"></div>
         </div>
       </div>
     </article>
 
-    <!-- ENGINE 4: Decision Architect -->
+    <!-- SECTION 4: Option Comparison -->
     <article class="card engine-panel" data-engine="decision">
       <div class="card-head">
         <div>
-          <h2 class="card-title">4. 의사결정 설계자 (A vs B)</h2>
-          <div class="card-sub">우선순위 · 리스크 · 기회비용 · 장기 결과 4대 기준으로 바로 결론을 냅니다.</div>
+          <h2 class="card-title">4. 고민되는 선택, 한눈에 비교하기</h2>
+          <div class="card-sub">수량 · 가격 · 샘플 진행 방식 중 무엇이 유리한지 숫자로 바로 결론 냅니다.</div>
         </div>
       </div>
 
@@ -973,8 +973,8 @@ table.dm-table {
       </div>
 
       <div class="actions">
-        <button type="button" class="btn btn-ink" id="exportBtn">판독 리포트 이미지 저장 (PNG)</button>
-        <button type="button" class="btn" id="copyBtn">진단 요약 문구 복사</button>
+        <button type="button" class="btn btn-ink" id="exportBtn">진단 결과 이미지 저장</button>
+        <button type="button" class="btn" id="copyBtn">요약 문구 복사</button>
         <a class="btn" href="tel:01033462142">대표 김성수 전화 연결</a>
         <a class="btn" href="https://ssuk625-bit.github.io/styleawesome-tumblbug-studio/portfolio.pdf" target="_blank" rel="noopener">포트폴리오 PDF 보기</a>
       </div>
@@ -991,7 +991,7 @@ table.dm-table {
 </main>
 
 <div class="bottom-bar">
-  <button type="button" class="btn btn-ink" id="mExportBtn">리포트 저장</button>
+  <button type="button" class="btn btn-ink" id="mExportBtn">결과 저장</button>
   <button type="button" class="btn" id="mCopyBtn">요약 복사</button>
 </div>
 <div class="toast" id="toast"></div>
@@ -1360,7 +1360,7 @@ table.dm-table {
       items.push({
         sev: "danger", scorePenalty: 28,
         title: "희망 오픈일이 이미 지났습니다",
-        body: "오픈일을 현실 일정으로 다시 잡지 않으면 역설계 로드맵이 무너집니다.",
+        body: "오픈일을 현실 일정으로 다시 잡지 않으면 샘플·제작 일정이 맞지 않습니다.",
         impact: `최소 권장 리드타임: ${c.info.leadDays}일 이상`
       });
     } else if (lateCount >= 2) {
@@ -1520,12 +1520,12 @@ table.dm-table {
     const fabric = (el("inFabric").value || "").trim() || "(미입력)";
     const topWeak = cr.items.find(i => i.sev === "danger") || cr.items.find(i => i.sev === "warn");
     return [
-      `[스타일 어썸 · 텀블벅 펀딩 판독 리포트]`,
+      `[스타일 어썸 · 텀블벅 사전 진단 결과]`,
       `• 프로젝트: ${(el("inTitle").value || "").trim()} (${(el("inBrand").value || "내 브랜드").trim()})`,
       `• 품목 / 거점: ${c.info.label} / ${c.info.factory}`,
       `• 희망 원단: ${fabric}`,
       `• 조건: ${c.qty.toLocaleString("ko-KR")}${c.info.unit} · 후원가 ${fmt(c.price)} · 목표액 ${fmt(c.total)}`,
-      `• 판독 점수: ${cr.score}/100 (위험 ${cr.dangerCount}건 · 주의 ${cr.warnCount}건)`,
+      `• 준비 점수: ${cr.score}/100 (위험 ${cr.dangerCount}건 · 주의 ${cr.warnCount}건)`,
       `• 예상 현실 순수익: ${fmtSigned(c.profit)} (${c.margin.toFixed(1)}%) / BEP ${c.bep.toLocaleString("ko-KR")}${c.info.unit}`,
       `• 오픈 예정일: ${rm.openStr} (D-${rm.daysLeft})`,
       topWeak ? `• 최우선 보완: ${topWeak.title}` : `• 최우선 보완: 현재 주요 리스크 없음`,
@@ -1548,16 +1548,16 @@ table.dm-table {
     // Left rail verdict
     const vb = el("verdictBox");
     vb.className = "verdict-box " + (cr.score >= 78 ? "ok" : cr.score >= 52 ? "warn" : "danger");
-    el("verdictLabel").textContent = cr.score >= 78 ? "발사 가능" : cr.score >= 52 ? "보완 필요" : "위험 · 재설계";
+    el("verdictLabel").textContent = cr.score >= 78 ? "오픈 가능" : cr.score >= 52 ? "보완 필요" : "조건 재조정";
     el("verdictScore").textContent = String(cr.score);
     const meter = el("verdictMeter");
     meter.style.width = cr.score + "%";
     meter.style.background = cr.score >= 78 ? "var(--ok)" : cr.score >= 52 ? "var(--warn)" : "var(--danger)";
     el("verdictMsg").textContent = cr.dangerCount > 0
-      ? `치명적 경고 ${cr.dangerCount}건이 있습니다. 오른쪽 '냉혹한 비평가'부터 해결하세요.`
+      ? `먼저 손봐야 할 위험 요소가 ${cr.dangerCount}건 있습니다. 아래 1번 항목부터 확인해 보세요.`
       : cr.warnCount > 0
-      ? `진행 가능하지만 주의 ${cr.warnCount}건을 다듬으면 순수익·일정이 더 단단해집니다.`
-      : "수익 구조 · 수량 · 일정 모두 안전권입니다. 샘플비 입금 후 바로 착수하세요.";
+      ? `진행 가능하지만 주의 ${cr.warnCount}건을 다듬으면 순수익·일정이 더 여유로워집니다.`
+      : "수익 구조 · 수량 · 일정 모두 안정권입니다. 샘플비 입금 후 바로 착수할 수 있어요.";
 
     // KPIs
     const kp = el("kProfit");
@@ -1739,7 +1739,7 @@ table.dm-table {
     ctx.fillStyle = "#E2E0DA"; ctx.fillRect(0, 117, W, 1);
 
     ctx.fillStyle = "#141413"; ctx.font = "800 30px Pretendard, sans-serif";
-    ctx.fillText("스타일 어썸 · 텀블벅 펀딩 판독 리포트", 48, 56);
+    ctx.fillText("스타일 어썸 · 텀블벅 사전 진단 결과", 48, 56);
     ctx.fillStyle = "#5A5852"; ctx.font = "500 18px Pretendard, sans-serif";
     ctx.fillText(`${(el("inTitle").value || "").trim()}  |  ${c.info.label}  |  ${c.info.factory}`, 48, 88);
 
@@ -1751,7 +1751,7 @@ table.dm-table {
     ctx.fillStyle = scoreColor; ctx.font = "800 58px monospace";
     ctx.fillText(`${cr.score}/100`, 80, 232);
     ctx.fillStyle = "#141413"; ctx.font = "800 24px Pretendard, sans-serif";
-    ctx.fillText(cr.score >= 78 ? "판정: 발사 가능" : cr.score >= 52 ? "판정: 보완 필요" : "판정: 위험 · 재설계", 340, 206);
+    ctx.fillText(cr.score >= 78 ? "결과: 오픈 가능" : cr.score >= 52 ? "결과: 보완 필요" : "결과: 조건 재조정", 340, 206);
     ctx.fillStyle = "#5A5852"; ctx.font = "600 19px Pretendard, sans-serif";
     ctx.fillText(`수량 ${c.qty}${c.info.unit} · 후원가 ${fmt(c.price)} · 목표액 ${fmt(c.total)}`, 340, 240);
     ctx.fillText(`순수익 ${fmtSigned(c.profit)} (${c.margin.toFixed(1)}%) · BEP ${c.bep}${c.info.unit} · 오픈 D-${rm.daysLeft}`, 340, 270);
@@ -1773,7 +1773,7 @@ table.dm-table {
     ctx.fillStyle = "#FFFFFF"; ctx.fillRect(412, 324, 500, 340);
     ctx.strokeRect(412, 324, 500, 340);
     ctx.fillStyle = "#141413"; ctx.font = "800 21px Pretendard, sans-serif";
-    ctx.fillText("1. 냉혹한 비평가 진단", 436, 364);
+    ctx.fillText("1. 이대로 열면 놓치기 쉬운 약점", 436, 364);
     cr.items.forEach((it, idx) => {
       const y = 408 + idx * 50;
       ctx.fillStyle = it.sev === "danger" ? "#B93222" : it.sev === "warn" ? "#8A5D00" : "#176346";
@@ -1789,7 +1789,7 @@ table.dm-table {
     ctx.fillStyle = "#FFFFFF"; ctx.fillRect(48, 690, W - 96, 310);
     ctx.strokeRect(48, 690, W - 96, 310);
     ctx.fillStyle = "#141413"; ctx.font = "800 21px Pretendard, sans-serif";
-    ctx.fillText(`2. 역설계 로드맵 (오픈 목표: ${rm.openStr})`, 72, 730);
+    ctx.fillText(`2. 오픈일 기준 일정표 (오픈 목표: ${rm.openStr})`, 72, 730);
     rm.steps.forEach((s, idx) => {
       const y = 768 + idx * 32;
       ctx.fillStyle = s.late ? "#B93222" : s.done ? "#176346" : "#141413";
@@ -1815,11 +1815,11 @@ table.dm-table {
 
     const a = document.createElement("a");
     a.href = cv.toDataURL("image/png");
-    a.download = "스타일어썸_텀블벅_판독리포트.png";
+    a.download = "스타일어썸_텀블벅_진단결과.png";
     document.body.appendChild(a);
     a.click();
     a.remove();
-    showToast("판독 리포트 PNG를 저장했어요!");
+    showToast("진단 결과 이미지를 저장했어요!");
   }
 
   // Events
