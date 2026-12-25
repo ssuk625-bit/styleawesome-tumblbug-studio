@@ -762,16 +762,16 @@ table.dm-table {
 
       <div class="kpi-row">
         <div class="kpi">
-          <div class="kpi-k">예상 현실 순수익</div>
+          <div class="kpi-k">예상 순수익</div>
           <div class="kpi-v" id="kProfit">0원</div>
         </div>
         <div class="kpi">
-          <div class="kpi-k">손익분기 수량(BEP)</div>
-          <div class="kpi-v" id="kBep">0장</div>
+          <div class="kpi-k">예상 수익률 (세전)</div>
+          <div class="kpi-v" id="kMargin">0%</div>
         </div>
         <div class="kpi">
-          <div class="kpi-k">순수익률 (세전)</div>
-          <div class="kpi-v" id="kMargin">0%</div>
+          <div class="kpi-k">예상 목표액</div>
+          <div class="kpi-v" id="kBep">0원</div>
         </div>
         <div class="kpi">
           <div class="kpi-k">오픈까지 남은 기간</div>
@@ -783,8 +783,8 @@ table.dm-table {
         <span class="photo-tag" id="pvCat">자켓 · 점퍼</span>
         <img id="pvImg" alt="제품 미리보기">
         <div class="photo-empty">
-          <strong>사진 · 도안 올리기 (전체 표시)</strong>
-          <span>눌러서 앨범 사진 선택 (JPG · PNG · WEBP)</span>
+          <strong>사진 · 도안 올리기</strong>
+          <span>안드로이드 앱에서 안 열리면 웹 링크에서 올려 주세요</span>
         </div>
         <span class="photo-re">바꾸기</span>
       </label>
@@ -821,7 +821,7 @@ table.dm-table {
           <h2 class="card-title">내 프로젝트 조건</h2>
           <div class="card-sub">숫자를 움직이면 아래 예상 수익 · 일정표 · 비교 결과가 바로 바뀝니다.</div>
         </div>
-        <span class="pill neutral mono" id="unitCostPill">개당 0원</span>
+        <span class="pill neutral" id="unitCostPill">참고용 예시</span>
       </div>
 
       <div class="chip-grid" id="catChips">
@@ -979,20 +979,15 @@ table.dm-table {
 
     <!-- Ledger + Export -->
     <div class="card">
-      <details class="compact" style="margin-top:0;border:none;background:transparent;">
+      <details class="compact" style="margin-top:0;border:none;background:transparent;" open>
         <summary style="padding:0 0 8px 0;">
-          <span class="card-title">세부 정산 명세 (참고용 예시 단가)</span>
-          <span class="mono" style="font-size:12px;color:var(--ink-muted);" id="ledgerSummary">열기</span>
+          <span class="card-title">예상 정산 요약 (참고용)</span>
+          <span class="mono" style="font-size:12px;color:var(--ink-muted);" id="ledgerSummary">보기</span>
         </summary>
         <div class="inner" style="padding:0;">
-          <div class="ledger-row total"><span>총 예상 후원 목표액</span><span class="val" id="lTotal">0원</span></div>
-          <div class="ledger-row"><span id="lUnitLabel">제품 본생산 원가</span><span class="val" id="lProd">0원</span></div>
-          <div class="ledger-row"><span>부가가치세 (VAT 포함분)</span><span class="val" id="lVat">0원</span></div>
-          <div class="ledger-row"><span>텀블벅 · 결제 수수료 (약 10%)</span><span class="val" id="lFee">0원</span></div>
-          <div class="ledger-row"><span id="lShipLabel">물류 · 통관 · 포장</span><span class="val" id="lShip">0원</span></div>
-          <div class="ledger-row"><span>촬영 · 상세페이지 · 광고 예비 (10%)</span><span class="val" id="lMkt">0원</span></div>
-          <div class="ledger-row"><span id="lSampleLabel">초기 샘플비 (선입금 · VAT 포함)</span><span class="val" id="lSample">0원</span></div>
-          <div class="ledger-row profit" id="lProfitRow"><span>예상 현실 순수익 (세전)</span><span class="val" id="lProfit">0원</span></div>
+          <div class="ledger-row total"><span>예상 총 후원 목표액</span><span class="val" id="lTotal">0원</span></div>
+          <div class="ledger-row"><span id="lUnitLabel">예상 총 제작 · 진행 비용 (VAT·수수료·물류·샘플 포함)</span><span class="val" id="lProd">0원</span></div>
+          <div class="ledger-row profit" id="lProfitRow"><span>예상 순수익 (세전)</span><span class="val" id="lProfit">0원</span></div>
         </div>
       </details>
 
@@ -1365,116 +1360,78 @@ table.dm-table {
 
   function runCritic(c, rm) {
     const items = [];
-    const fabric = (el("inFabric").value || "").trim();
     const lateCount = rm.steps.filter(s => s.late).length;
+    const stdQ = c.info.stdQty || 200;
 
-    // 1. Margin / Profit check
+    // 1. 수익 한 줄 요약 (단가·세부 항목 미노출)
     if (c.profit < 0) {
       items.push({
         sev: "danger", scorePenalty: 30,
-        title: "예상 수익이 조금 빠듯한 구조예요",
-        body: `현재 후원가(${fmt(c.price)})로는 변동비(원가·부가세·수수료·물류·광고 10%)와 샘플비를 제하면 남는 금액이 부족할 수 있어요.`,
-        impact: `참고: 권장 후원가 약 ${fmt(c.safePrice)} (여유 마진 기준)`
+        title: "수익 구조 조정 권장",
+        body: `수량을 ${stdQ}${c.info.unit} 이상으로 늘리거나 후원가를 조정하면 더 여유로워져요.`,
+        impact: `권장 후원가 약 ${fmt(c.safePrice)}`
       });
     } else if (c.margin < 15) {
       items.push({
         sev: "warn", scorePenalty: 14,
         title: "여유 마진을 조금 더 두면 좋아요",
-        body: `세전 순수익률이 약 ${c.margin.toFixed(1)}%입니다. 광고비나 환율 변동을 고려해 조금 더 넉넉히 잡아 두면 안심돼요.`,
-        impact: `참고: 권장 후원가 약 ${fmt(c.safePrice)} (+${fmt(c.safePrice - c.price)})`
+        body: `현재 예상 순수익률은 약 ${c.margin.toFixed(1)}%입니다.`,
+        impact: `권장 후원가 약 ${fmt(c.safePrice)}`
       });
     } else {
       items.push({
         sev: "ok", scorePenalty: 0,
-        title: "수익 구조가 안정적이에요",
-        body: `원가·부가세·수수료·물류·광고 예비(10%)와 샘플비까지 모두 반영해도 약 ${c.margin.toFixed(1)}%의 순수익률이 예상됩니다.`,
-        impact: `손익분기(BEP) ${c.bep.toLocaleString("ko-KR")}${c.info.unit} · 현재 여유 +${(c.qty - c.bep).toLocaleString("ko-KR")}${c.info.unit}`
+        title: "수익 구조 안정",
+        body: `현재 조건 기준 약 ${c.margin.toFixed(1)}%의 순수익률이 예상돼요.`,
+        impact: `예상 순수익 ${fmtSigned(c.profit)}`
       });
     }
 
-    // 2. Small quantity note
-    const stdQ = c.info.stdQty || 200;
+    // 2. 수량 한 줄 요약
     if (c.isSmall) {
-      const reg = calcScenario(c.catKey, stdQ, c.price);
-      const unitSave = c.unit - reg.unit;
       items.push({
         sev: "warn", scorePenalty: 12,
-        title: "소량 제작 단가가 적용되는 구간이에요",
-        body: `${stdQ}${c.info.unit} 이상부터 기본 단가가 적용됩니다. ${stdQ - c.qty}${c.info.unit}만 더 모으면 소량 제작 비용 차이 없이 진행할 수 있어요.`,
-        impact: `${stdQ}${c.info.unit} 기본 단가 대비 개당 약 ${fmt(unitSave)} 차이`
+        title: "소량 제작 구간",
+        body: `기본 ${stdQ}${c.info.unit}부터 진행하면 단가 효율이 더 좋아집니다.`,
+        impact: `${stdQ - c.qty}${c.info.unit} 추가 시 기본 조건 적용`
       });
     } else {
       items.push({
         sev: "ok", scorePenalty: 0,
-        title: "기본 단가 구간으로 설정됐어요",
-        body: `최소 수량 조건을 넉넉히 맞춰 효율적인 단가로 제작할 수 있습니다. 이제 컬러 구성과 일정 관리에 집중하시면 돼요.`,
-        impact: `개당 예상 원가 ${fmt(c.unit)}`
+        title: `기본 수량 충족 (${stdQ}${c.info.unit}~)`,
+        body: `효율적인 단가 조건으로 제작을 진행할 수 있어요.`,
+        impact: `현재 수량 ${c.qty.toLocaleString("ko-KR")}${c.info.unit}`
       });
     }
 
-    // 3. Fabric spec (optional - no penalty!)
-    if (!fabric) {
-      items.push({
-        sev: "ok", scorePenalty: 0,
-        title: "소재 · 원단은 상담 시 함께 정할 수 있어요",
-        body: "아직 원단 이름을 모르셔도 괜찮습니다. 사진이나 원하는 느낌만 알려 주시면 어울리는 소재를 함께 추천해 드려요.",
-        impact: "선택 사항 · 입력해 두시면 더 가까운 예상 견적을 볼 수 있어요"
-      });
-    } else {
-      items.push({
-        sev: "ok", scorePenalty: 0,
-        title: "희망 소재가 입력됐어요",
-        body: `입력하신「${fabric}」기준으로 협력 공장 상담 준비가 됐습니다. 진행 전 실물 스와치로 촉감과 혼용률을 함께 확인해요.`,
-        impact: "진행 팁: 착수 전 실물 스와치·케어라벨 대조"
-      });
-    }
-
-    // 4. Reverse Schedule Tightness
+    // 3. 일정 한 줄 요약
     if (rm.daysLeft < 0) {
       items.push({
         sev: "danger", scorePenalty: 25,
-        title: "희망 오픈일을 다시 잡아 주세요",
-        body: "선택하신 오픈일이 지나 있어요. 예상 제작 기간에 맞춰 날짜를 옮기면 일정표가 알맞게 계산됩니다.",
-        impact: `권장 준비 기간: 약 ${c.info.leadDays}일 이상`
+        title: "희망 오픈일 재설정 필요",
+        body: `예상 준비 기간(${c.info.leadDays}일)에 맞춰 날짜를 다시 잡아 주세요.`,
+        impact: `권장 준비 기간 약 ${c.info.leadDays}일`
       });
     } else if (lateCount >= 2) {
       items.push({
         sev: "danger", scorePenalty: 18,
-        title: `오픈일까지 ${rm.daysLeft}일 — 일정을 조금 넉넉히 잡으면 좋아요`,
-        body: `${c.info.label}의 보통 준비 기간은 약 ${c.info.leadDays}일입니다. 샘플 확인 여유를 두면 한결 편하게 준비할 수 있어요.`,
-        impact: `권장: 오픈일을 약 ${Math.max(14, c.info.leadDays - rm.daysLeft)}일 뒤로 조정`
+        title: `일정을 넉넉히 잡으면 좋아요 (D-${rm.daysLeft})`,
+        body: `보통 준비 기간은 약 ${c.info.leadDays}일입니다.`,
+        impact: `권장: 오픈일 약 ${Math.max(14, c.info.leadDays - rm.daysLeft)}일 뒤로 조정`
       });
     } else if (lateCount === 1) {
       items.push({
         sev: "warn", scorePenalty: 8,
-        title: "샘플 준비 시작일이 가까이 있어요",
-        body: "곧 샘플 상담과 원단 확인을 시작하시면 오픈 전 촬영용 샘플을 여유 있게 받아 보실 수 있어요.",
-        impact: `오픈까지 D-${rm.daysLeft} · 여유 기간이 짧은 편이에요`
+        title: `샘플 준비 시작 임박 (D-${rm.daysLeft})`,
+        body: `곧 샘플 상담을 시작하시면 오픈 일정에 여유 있게 맞출 수 있어요.`,
+        impact: `권장 준비 기간 약 ${c.info.leadDays}일`
       });
     } else {
       items.push({
         sev: "ok", scorePenalty: 0,
-        title: `제작 일정에 여유가 있어요 (D-${rm.daysLeft})`,
-        body: `표준 준비 기간(${c.info.leadDays}일) 안에서 샘플 수정 1회까지 편하게 챙길 수 있는 일정입니다.`,
-        impact: "주요 확인일: D-56 소재 확인 · D-14 촬영 샘플"
-      });
-    }
-
-    // 5. Upfront Sample Cash Note
-    const sampleRatio = c.total > 0 ? (c.sampleVat / c.total) * 100 : 100;
-    if (sampleRatio >= 4) {
-      items.push({
-        sev: "warn", scorePenalty: 8,
-        title: `초기 샘플비 비중을 함께 참고해 주세요 (${sampleRatio.toFixed(1)}%)`,
-        body: `초기 샘플비 ${fmt(c.sampleVat)}(VAT 포함)는 진행 전에 먼저 들어가는 비용이라 목표 수량과 함께 봐 두면 좋아요.`,
-        impact: `참고: 약 ${c.bep.toLocaleString("ko-KR")}${c.info.unit} 이상이면 샘플비까지 반영됩니다`
-      });
-    } else {
-      items.push({
-        sev: "ok", scorePenalty: 0,
-        title: `초기 샘플비 비중이 안정적이에요 (${sampleRatio.toFixed(1)}%)`,
-        body: `샘플비 ${fmt(c.sampleVat)}(VAT 포함) 대비 목표액 규모가 넉넉해 부담이 적은 편입니다.`,
-        impact: `200${c.info.unit} 이상 본생산 확정 시 일부 차감 협의 가능`
+        title: `제작 일정 여유 있음 (D-${rm.daysLeft})`,
+        body: `표준 준비 기간(${c.info.leadDays}일) 안에 충분히 진행할 수 있어요.`,
+        impact: `주요 확인: 오픈 2주 전 촬영 샘플`
       });
     }
 
@@ -1593,7 +1550,7 @@ table.dm-table {
       `• 희망 원단: ${fabric}`,
       `• 조건: ${c.qty.toLocaleString("ko-KR")}${c.info.unit} · 후원가 ${fmt(c.price)} · 목표액 ${fmt(c.total)}`,
       `• 준비 점수: ${cr.score}/100 (확인 권장 ${cr.dangerCount}건 · 참고 ${cr.warnCount}건)`,
-      `• 예상 현실 순수익: ${fmtSigned(c.profit)} (${c.margin.toFixed(1)}%) / BEP ${c.bep.toLocaleString("ko-KR")}${c.info.unit}`,
+      `• 예상 현실 순수익: ${fmtSigned(c.profit)} (${c.margin.toFixed(1)}%)`,
       `• 오픈 예정일: ${rm.openStr} (D-${rm.daysLeft})`,
       topWeak ? `• 먼저 살펴볼 점: ${topWeak.title}` : `• 먼저 살펴볼 점: 현재 큰 조정 사항 없음`,
       `※ 임의 예시 단가 기준 참고치 — 소재 상담 + 샘플비(${fmt(c.sample)}, VAT별도) 입금 후 최종 확정.`,
@@ -1630,7 +1587,7 @@ table.dm-table {
     const kp = el("kProfit");
     kp.textContent = fmtSigned(c.profit);
     kp.className = "kpi-v " + (c.profit >= 0 ? "ok" : "danger");
-    el("kBep").textContent = c.bep.toLocaleString("ko-KR") + c.info.unit;
+    el("kBep").textContent = fmt(c.total);
     el("kMargin").textContent = c.margin.toFixed(1) + "%";
     el("kMargin").className = "kpi-v " + (c.margin >= 15 ? "ok" : c.margin < 0 ? "danger" : "");
     el("kDays").textContent = rm.daysLeft >= 0 ? `D-${rm.daysLeft}` : `D+${Math.abs(rm.daysLeft)}`;
@@ -1650,7 +1607,7 @@ table.dm-table {
     if (document.activeElement !== el("inPriceNum")) {
       el("inPriceNum").value = String(c.price);
     }
-    el("unitCostPill").textContent = `예상 원가 ${fmt(c.unit)}${c.isSmall ? " (소량 기준)" : ""}`;
+    el("unitCostPill").textContent = c.isSmall ? "소량 제작 조건" : "기본 수량 조건";
 
     // Engine 1: Critic
     const cp = el("criticPill");
@@ -1703,18 +1660,11 @@ table.dm-table {
     // Engine 4: Decision Matrix
     renderDecisionMatrix(c);
 
-    // Ledger
-    el("ledgerSummary").textContent = `순수익 ${fmtSigned(c.profit)} · 보기`;
+    // Ledger (simplified 3 lines — no unit cost/logistics breakdown)
+    const totalCost = c.prod + c.vat + c.fee + c.ship + c.mkt + c.sampleVat;
+    el("ledgerSummary").textContent = `순수익 ${fmtSigned(c.profit)}`;
     el("lTotal").textContent = fmt(c.total);
-    el("lUnitLabel").textContent = `본생산 원가 (개당 ${fmt(c.unit)}${c.isSmall ? " · 소량 제작" : ""})`;
-    el("lProd").textContent = "-" + fmt(c.prod);
-    el("lVat").textContent = "-" + fmt(c.vat);
-    el("lFee").textContent = "-" + fmt(c.fee);
-    el("lShipLabel").textContent = `물류·통관·포장 (개당 ${fmt(c.info.shipUnit)})`;
-    el("lShip").textContent = "-" + fmt(c.ship);
-    el("lMkt").textContent = "-" + fmt(c.mkt);
-    el("lSampleLabel").textContent = `초기 샘플비 (${fmt(c.sample)} · VAT 포함)`;
-    el("lSample").textContent = "-" + fmt(c.sampleVat);
+    el("lProd").textContent = "-" + fmt(totalCost);
     el("lProfit").textContent = fmtSigned(c.profit);
     el("lProfitRow").classList.toggle("minus", c.profit < 0);
 
@@ -1840,7 +1790,7 @@ table.dm-table {
     ctx.fillText(cr.score >= 78 ? "결과: 바로 준비 좋아요" : cr.score >= 52 ? "결과: 조금만 다듬으면 좋아요" : "결과: 함께 맞춰 보면 좋아요", 340, 206);
     ctx.fillStyle = "#5A5852"; ctx.font = "600 19px Pretendard, sans-serif";
     ctx.fillText(`수량 ${c.qty}${c.info.unit} · 후원가 ${fmt(c.price)} · 목표액 ${fmt(c.total)}`, 340, 240);
-    ctx.fillText(`순수익 ${fmtSigned(c.profit)} (${c.margin.toFixed(1)}%) · BEP ${c.bep}${c.info.unit} · 오픈 D-${rm.daysLeft}`, 340, 270);
+    ctx.fillText(`순수익 ${fmtSigned(c.profit)} (${c.margin.toFixed(1)}%) · 오픈 D-${rm.daysLeft}`, 340, 270);
 
     // Image box
     ctx.fillStyle = "#FFFFFF"; ctx.fillRect(48, 324, 340, 340);
