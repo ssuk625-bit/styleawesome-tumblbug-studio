@@ -827,7 +827,7 @@ table.dm-table {
       <div class="chip-grid" id="catChips">
         <button type="button" class="chip" data-cat="coat">고급 코트</button>
         <button type="button" class="chip active" data-cat="jacket">자켓 · 점퍼</button>
-        <button type="button" class="chip" data-cat="faux_mustang">인조무스탕</button>
+        <button type="button" class="chip" data-cat="faux_mustang">인조무스탕(200~)</button>
         <button type="button" class="chip" data-cat="leather">리얼 가죽(200~)</button>
         <button type="button" class="chip" data-cat="knit">니트 · 가디건</button>
         <button type="button" class="chip" data-cat="woven">바지 · 셔츠</button>
@@ -1062,7 +1062,7 @@ table.dm-table {
     },
     faux_mustang: {
       label: "인조무스탕", unit: "장", factory: "청도 · 대련",
-      moq: 100, stdQty: 200, defaultPrice: 179000, unitBase: 70000, shipUnit: 7000, sampleFee: 400000, discountPer100: 1600, leadDays: 77,
+      moq: 200, stdQty: 200, defaultPrice: 179000, unitBase: 70000, shipUnit: 7000, sampleFee: 400000, discountPer100: 1600, leadDays: 77,
       amateur: [
         "화면 색감만 보고 에코퍼·스웨이드 본딩 원단을 확정합니다.",
         "리얼 가죽과 혼동해 지나치게 높은 후원가를 매기거나 저가 인조원단으로 퀄리티를 놓칩니다.",
@@ -1326,7 +1326,7 @@ table.dm-table {
       el("qtyLabel").textContent = "제작 수량 (기본 500개 · 최소 300개 추가비용)";
       el("qtyTicks").innerHTML = "<span>300</span><span>500</span><span>750</span><span>1,000</span>";
     } else if (info.moq >= 200) {
-      el("qtyLabel").textContent = "제작 수량 (리얼 가죽 200장~)";
+      el("qtyLabel").textContent = `제작 수량 (${info.label} 200${info.unit}~)`;
       el("qtyTicks").innerHTML = "<span>200</span><span>400</span><span>700</span><span>1,000</span>";
     } else {
       el("qtyLabel").textContent = `제작 수량 (기본 ${info.stdQty}${info.unit} · 최소 100${info.unit} 추가비용)`;
