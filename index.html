@@ -1326,7 +1326,7 @@ table.dm-table {
       el("qtyLabel").textContent = "제작 수량 (기본 500개 · 최소 300개 추가비용)";
       el("qtyTicks").innerHTML = "<span>300</span><span>500</span><span>750</span><span>1,000</span>";
     } else if (currentCat === "knit") {
-      el("qtyLabel").textContent = "제작 수량 (1컬러 200장 · 컬러당 100장)";
+      el("qtyLabel").textContent = "제작 수량 (1스타일 컬러당 100장 · 1컬러 200장)";
       el("qtyTicks").innerHTML = "<span>200</span><span>400</span><span>700</span><span>1,000</span>";
     } else if (info.moq >= 200) {
       el("qtyLabel").textContent = `제작 수량 (${info.label} 200${info.unit}~)`;
