@@ -1138,7 +1138,7 @@ table.dm-table {
     },
     doll: {
       label: "봉제 인형", unit: "개", factory: "청도",
-      moq: 300, stdQty: 500, defaultPrice: 29000, unitBase: 6000, shipUnit: 2000, sampleFee: 500000, discountPer100: 350, leadDays: 70,
+      moq: 300, stdQty: 500, defaultPrice: 29000, unitBase: 6000, smallMult: 1.08, shipUnit: 2000, sampleFee: 500000, discountPer100: 350, leadDays: 70,
       amateur: [
         "봉제 인형은 최소 300개부터 진행하며 500개부터 기본 단가가 적용됩니다.",
         "자수 · 패치 · 프린트 등 로고 표현 방식을 먼저 정하면 일정이 안정적입니다.",
@@ -1267,7 +1267,7 @@ table.dm-table {
     const qty = Math.max(moq, qtyInput);
     const price = Math.max(5000, priceInput);
     const isSmall = qty < stdQty && moq < stdQty;
-    const smallMult = isSmall ? 1.20 : 1.0;
+    const smallMult = isSmall ? (info.smallMult || 1.20) : 1.0;
     const steps = Math.max(0, (qty - stdQty) / 100);
     const disc = info.discountPer100 || 0;
     const ratioFloor = info.costRatio ? Math.round(price * info.costRatio) : 0;
