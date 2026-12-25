@@ -1143,7 +1143,7 @@ table.dm-table {
     },
     doll: {
       label: "봉제 인형", unit: "개", factory: "청도",
-      moq: 300, stdQty: 500, defaultPrice: 29000, unitBase: 6000, shipUnit: 3500, sampleFee: 500000, discountPer100: 350, leadDays: 70,
+      moq: 300, stdQty: 500, defaultPrice: 29000, unitBase: 6000, shipUnit: 1400, sampleFee: 500000, discountPer100: 350, leadDays: 70,
       amateur: [
         "봉제 인형은 최소 300개부터 진행하며 500개부터 기본 단가가 적용됩니다.",
         "자수 · 패치 · 프린트 등 로고 표현 방식을 먼저 정하면 일정이 안정적입니다.",
@@ -1324,16 +1324,16 @@ table.dm-table {
     qEl.min = String(info.moq);
     if (Number(qEl.value) < info.moq) qEl.value = String(info.moq);
     if (currentCat === "socks") {
-      el("qtyLabel").textContent = "제작 수량 (500켤레부터 기본 단가 · 최소 300켤레)";
+      el("qtyLabel").textContent = "제작 수량 (기본 500켤레 · 최소 300켤레 추가비용)";
       el("qtyTicks").innerHTML = "<span>300</span><span>500</span><span>750</span><span>1,000</span>";
     } else if (currentCat === "doll") {
-      el("qtyLabel").textContent = "제작 수량 (500개부터 기본 단가 · 최소 300개)";
+      el("qtyLabel").textContent = "제작 수량 (기본 500개 · 최소 300개 추가비용)";
       el("qtyTicks").innerHTML = "<span>300</span><span>500</span><span>750</span><span>1,000</span>";
     } else if (info.moq >= 200) {
       el("qtyLabel").textContent = "제작 수량 (리얼 가죽 200장~)";
       el("qtyTicks").innerHTML = "<span>200</span><span>400</span><span>700</span><span>1,000</span>";
     } else {
-      el("qtyLabel").textContent = `제작 수량 (${info.stdQty}${info.unit}부터 기본 단가 · 소량 제작 가능)`;
+      el("qtyLabel").textContent = `제작 수량 (기본 ${info.stdQty}${info.unit} · 최소 100${info.unit} 추가비용)`;
       el("qtyTicks").innerHTML = "<span>100</span><span>200</span><span>500</span><span>1,000</span>";
     }
   }
