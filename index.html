@@ -1138,7 +1138,7 @@ table.dm-table {
     },
     doll: {
       label: "봉제 인형", unit: "개", factory: "청도",
-      moq: 300, stdQty: 500, defaultPrice: 29000, unitBase: 6000, smallMult: 1.08, shipUnit: 2000, sampleFee: 500000, discountPer100: 350, leadDays: 70,
+      moq: 300, stdQty: 500, defaultPrice: 29000, unitBase: 6000, smallMult: 1.20, shipUnit: 2000, mktRate: 0.06, sampleFee: 500000, discountPer100: 350, leadDays: 70,
       amateur: [
         "봉제 인형은 최소 300개부터 진행하며 500개부터 기본 단가가 적용됩니다.",
         "자수 · 패치 · 프린트 등 로고 표현 방식을 먼저 정하면 일정이 안정적입니다.",
@@ -1278,17 +1278,18 @@ table.dm-table {
     const vat = Math.round(total / 11);
     const fee = Math.round(total * 0.10);
     const ship = qty * info.shipUnit;
-    const mkt = Math.round(total * 0.10);
+    const mktRate = info.mktRate !== undefined ? info.mktRate : 0.10;
+    const mkt = Math.round(total * mktRate);
     const sample = info.sampleFee;
     const sampleVat = Math.round(sample * 1.1);
     const profit = total - prod - vat - fee - ship - mkt - sampleVat;
     const margin = total > 0 ? (profit / total) * 100 : 0;
     // Unit contribution (after variable costs: prod + vat + fee + ship + mkt)
-    const contribPerUnit = price - unit - (price / 11) - (price * 0.10) - info.shipUnit - (price * 0.10);
+    const contribPerUnit = price - unit - (price / 11) - (price * 0.10) - info.shipUnit - (price * mktRate);
     const bep = contribPerUnit > 0 ? Math.ceil(sampleVat / contribPerUnit) : 9999;
     // Safe price for ~22% net margin (approx at current qty)
     const fixedPerUnit = sampleVat / qty;
-    const safeRaw = (unit + info.shipUnit + fixedPerUnit) / (1 - (1 / 11) - 0.10 - 0.10 - 0.22);
+    const safeRaw = (unit + info.shipUnit + fixedPerUnit) / (1 - (1 / 11) - 0.10 - mktRate - 0.22);
     const safePrice = Math.min(500000, Math.max(price, Math.ceil(safeRaw / 1000) * 1000));
     return { info, catKey, moq, qty, isSmall, price, unit, total, prod, vat, fee, ship, mkt, sample, sampleVat, profit, margin, contribPerUnit, bep, safePrice };
   }
