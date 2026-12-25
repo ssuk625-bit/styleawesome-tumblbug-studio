@@ -731,7 +731,7 @@ table.dm-table {
       <div class="verdict-box warn" id="verdictBox">
         <div class="verdict-top">
           <div>
-            <div class="verdict-label" id="verdictLabel">보완 필요</div>
+            <div class="verdict-label" id="verdictLabel">조금만 다듬으면 좋아요</div>
             <div style="font-size:11px;color:var(--ink-muted);margin-top:2px;">오픈 준비 점수</div>
           </div>
           <div class="verdict-score"><span id="verdictScore">62</span><small>/100</small></div>
@@ -764,7 +764,7 @@ table.dm-table {
         <img id="pvImg" alt="제품 미리보기">
         <div class="photo-empty">
           <strong>사진 · 도안 올리기 (전체 표시)</strong>
-          <span>HEIC 고화질 원본 · JPG · PNG 모두 자동 변환</span>
+          <span>JPG · PNG · 캡처 (HEIC는 웹 버전 자동 변환)</span>
         </div>
         <span class="photo-re">바꾸기</span>
         <input type="file" id="photoInput" class="file-overlay" accept="image/*,.heic,.heif" aria-label="제품 사진 업로드">
@@ -772,15 +772,15 @@ table.dm-table {
       <div class="alert-box" id="photoAlert"></div>
 
       <div class="pv-meta">
-        <h2 class="pv-title" id="pvTitle">나만의 시그니처 아우터 프로젝트</h2>
-        <div class="pv-sub" id="pvSub">내 브랜드 × 스타일 어썸 · 희망 원단 미입력</div>
+        <h2 class="pv-title" id="pvTitle">나만의 시그니처 프로젝트</h2>
+        <div class="pv-sub" id="pvSub">내 브랜드 × 스타일 어썸 · 소재 상담 예정</div>
         <div class="pv-line">
           <span>목표액 (<span id="pvQtyMeta">100장</span>)</span>
           <strong class="mono" id="pvGoal">0원</strong>
         </div>
         <div class="pv-line" style="margin-top:6px;padding-top:6px;">
-          <span>추천 직공장</span>
-          <strong id="pvFactory">다롄 · 단둥 직공장</strong>
+          <span>협력 공장</span>
+          <strong id="pvFactory">대련 · 단동</strong>
         </div>
       </div>
 
@@ -799,7 +799,7 @@ table.dm-table {
       <div class="card-head" style="margin-bottom:8px;">
         <div>
           <h2 class="card-title">내 프로젝트 조건</h2>
-          <div class="card-sub">숫자 하나를 움직이면 아래 약점 · 일정표 · 비교 결과가 동시에 바뀝니다.</div>
+          <div class="card-sub">숫자를 움직이면 아래 예상 수익 · 일정표 · 비교 결과가 바로 바뀝니다.</div>
         </div>
         <span class="pill neutral mono" id="unitCostPill">개당 0원</span>
       </div>
@@ -813,11 +813,12 @@ table.dm-table {
         <button type="button" class="chip" data-cat="woven">바지 · 셔츠</button>
         <button type="button" class="chip" data-cat="doll">봉제 인형</button>
         <button type="button" class="chip" data-cat="socks">양말(300~)</button>
+        <button type="button" class="chip" data-cat="etc">기타 의류·소품</button>
       </div>
 
       <div class="ctrl-grid two">
         <div class="field">
-          <label for="inQty"><span id="qtyLabel">제작 수량 (100~199장 +20% 할증)</span><span class="val" id="qtyText">100장</span></label>
+          <label for="inQty"><span id="qtyLabel">제작 수량 (200장부터 기본 단가 · 소량 제작 가능)</span><span class="val" id="qtyText">100장</span></label>
           <input type="range" id="inQty" min="100" max="1000" step="50" value="100">
           <div class="ticks" id="qtyTicks"><span>100</span><span>200</span><span>500</span><span>1,000</span></div>
         </div>
@@ -830,8 +831,8 @@ table.dm-table {
 
       <div class="ctrl-grid two">
         <div class="field">
-          <label for="inFabric"><span>희망 원단 · 소재<span class="req">*필수</span></span></label>
-          <input type="text" id="inFabric" placeholder="예: 면 59·폴리 31·나일론 10 / 소가죽 워싱">
+          <label for="inFabric"><span>희망 원단 · 소재<span style="font-weight:500;color:var(--ink-soft);margin-left:4px;font-size:11px;">(선택 · 몰라도 괜찮아요)</span></span></label>
+          <input type="text" id="inFabric" placeholder="예: 면 100%, 울 혼방 등 (상담 시 함께 정해도 돼요)">
         </div>
         <div class="field">
           <label for="inOpenDate"><span>희망 텀블벅 오픈일 (일정 자동 계산)</span></label>
@@ -853,7 +854,7 @@ table.dm-table {
             </div>
             <div class="field">
               <label for="inTitle">프로젝트 제목</label>
-              <input type="text" id="inTitle" value="나만의 시그니처 아우터 프로젝트">
+              <input type="text" id="inTitle" value="나만의 시그니처 프로젝트">
             </div>
           </div>
         </div>
@@ -1000,7 +1001,7 @@ table.dm-table {
 (function() {
   const CATS = {
     coat: {
-      label: "고급 코트", unit: "장", factory: "다롄 · 단둥 직공장",
+      label: "고급 코트", unit: "장", factory: "대련 · 단동",
       moq: 100, stdQty: 200, defaultPrice: 239000, unitBase: 88000, shipUnit: 7000, sampleFee: 400000, discountPer100: 2000, leadDays: 77,
       amateur: [
         "울 혼용률과 중량(g/yd)을 안 적고 사진만 보여 주며 견적을 묻습니다.",
@@ -1019,7 +1020,7 @@ table.dm-table {
       }
     },
     jacket: {
-      label: "자켓 · 점퍼", unit: "장", factory: "다롄 · 단둥 직공장",
+      label: "자켓 · 점퍼", unit: "장", factory: "대련 · 단동",
       moq: 100, stdQty: 200, defaultPrice: 129000, unitBase: 52000, shipUnit: 6000, sampleFee: 300000, discountPer100: 1300, leadDays: 70,
       amateur: [
         "메인라벨·케어라벨·지퍼 부자재 납기를 원단과 따로 생각합니다.",
@@ -1029,7 +1030,7 @@ table.dm-table {
       pro: [
         "부자재(지퍼·스냅·라벨) 발주를 1차 샘플 승인 당일 동시에 넣습니다.",
         "샘플 도착 즉시 앞·뒤 비교 사진으로 핏·무게 편차를 숫자로 잡습니다.",
-        "100~199장 할증(+20%)과 200장 정규 단가의 손익을 비교해 수량을 정합니다."
+        "100~199장 소량 단가와 200장 기본 단가를 비교해 수량을 정합니다."
       ],
       stageTips: {
         swatch: "겉감 발수·두께감 및 충전재/안감 단가 동시 확정",
@@ -1038,7 +1039,7 @@ table.dm-table {
       }
     },
     faux_mustang: {
-      label: "인조무스탕", unit: "장", factory: "청도 · 다롄 특종 라인",
+      label: "인조무스탕", unit: "장", factory: "청도 · 대련",
       moq: 100, stdQty: 200, defaultPrice: 179000, unitBase: 70000, shipUnit: 7000, sampleFee: 400000, discountPer100: 1600, leadDays: 77,
       amateur: [
         "화면 색감만 보고 에코퍼·스웨이드 본딩 원단을 확정합니다.",
@@ -1057,7 +1058,7 @@ table.dm-table {
       }
     },
     leather: {
-      label: "리얼 가죽", unit: "장", factory: "청도 · 다롄 특종 라인",
+      label: "리얼 가죽", unit: "장", factory: "청도 · 대련",
       moq: 200, stdQty: 200, defaultPrice: 399000, unitMin: 180000, unitBase: 250000, costRatio: 0.42, shipUnit: 7500, sampleFee: 500000, discountPer100: 4000, leadDays: 84,
       amateur: [
         "리얼 가죽을 100장으로 찍으려다 공장 거절로 일정이 통째로 밀립니다.",
@@ -1076,7 +1077,7 @@ table.dm-table {
       }
     },
     knit: {
-      label: "니트 · 가디건", unit: "장", factory: "광저우 · 항저우 직공장",
+      label: "니트 · 가디건", unit: "장", factory: "광저우 · 항저우",
       moq: 100, stdQty: 200, defaultPrice: 99000, unitBase: 35000, shipUnit: 5000, sampleFee: 250000, discountPer100: 900, leadDays: 75,
       amateur: [
         "작업지시서 혼용률과 원본 샘플 케어라벨이 다른데 그냥 공장에 넘겨 한 달 반을 날립니다.",
@@ -1095,7 +1096,7 @@ table.dm-table {
       }
     },
     woven: {
-      label: "바지 · 셔츠", unit: "장", factory: "광저우 · 항저우 직공장",
+      label: "바지 · 셔츠", unit: "장", factory: "광저우 · 항저우",
       moq: 100, stdQty: 200, defaultPrice: 69000, unitBase: 26000, shipUnit: 4500, sampleFee: 300000, discountPer100: 800, leadDays: 63,
       amateur: [
         "원단 수축률·물빠짐(염색 견뢰도) 확인 없이 바로 본생산에 들어갑니다.",
@@ -1114,7 +1115,7 @@ table.dm-table {
       }
     },
     doll: {
-      label: "봉제 인형", unit: "개", factory: "웨이팡 · 청도 인형 공장",
+      label: "봉제 인형", unit: "개", factory: "청도",
       moq: 100, stdQty: 200, defaultPrice: 29000, unitBase: 6000, shipUnit: 3500, sampleFee: 500000, discountPer100: 350, leadDays: 70,
       amateur: [
         "샘플비(50만 원)가 100개 기준 개당 5,000원 비중임을 함께 고려합니다.",
@@ -1133,7 +1134,7 @@ table.dm-table {
       }
     },
     socks: {
-      label: "양말 (OEM)", unit: "켤레", factory: "국내 · 중국 양말 전문 공장",
+      label: "양말 (OEM)", unit: "켤레", factory: "청도 · 베트남",
       moq: 300, stdQty: 500, defaultPrice: 12000, unitBase: 3000, shipUnit: 500, sampleFee: 150000, discountPer100: 70, leadDays: 42,
       amateur: [
         "양말은 의류 · 인형과 원가 · 택배비 구조가 달라 별도 기준으로 계산합니다.",
@@ -1149,6 +1150,25 @@ table.dm-table {
         swatch: "코마사/골지 원사 두께 및 디자인별 300켤레 MOQ 확인",
         qc: "자카드 로고 선명도·발목 탄성·세탁 후 줄어듦 확인",
         spec: "묶음 패키지(헤더택/지퍼백) 및 바코드 수량 확정"
+      }
+    },
+    etc: {
+      label: "기타 의류 · 소품", unit: "개", factory: "대련 · 단동 · 청도 · 광저우 · 항저우 · 베트남",
+      moq: 100, stdQty: 200, defaultPrice: 79000, unitBase: 30000, shipUnit: 4500, sampleFee: 300000, discountPer100: 800, leadDays: 65,
+      amateur: [
+        "목록에 없는 품목도 참고 사진이나 비슷한 제품 링크만 있으면 편하게 상담할 수 있어요.",
+        "원단 · 소재를 아직 모르셔도 목표 가격대와 수량을 알려 주시면 맞춤으로 제안합니다.",
+        "품목에 따라 최소 수량과 제작 기간이 달라질 수 있어 초반 확인이 편합니다."
+      ],
+      pro: [
+        "목표 후원가와 대략적인 수량을 먼저 정하면 알맞은 협력 공장을 빠르게 연결합니다.",
+        "유사 제품 실물이나 스케치가 있으면 샘플 기간과 비용을 줄일 수 있습니다.",
+        "제작 · 통관 · 물류까지 한 번에 챙겨 펀딩 일정에 맞춰 진행합니다."
+      ],
+      stageTips: {
+        swatch: "품목에 맞는 소재 · 부자재 방향과 최소 수량(MOQ) 상담",
+        qc: "초기 샘플 실물 확인 및 크기 · 마감 디테일 체크",
+        spec: "최종 사양서 · 패키지 · 납품 일정 확정"
       }
     }
   };
@@ -1262,7 +1282,7 @@ table.dm-table {
       el("qtyLabel").textContent = "제작 수량 (리얼 가죽 200장~)";
       el("qtyTicks").innerHTML = "<span>200</span><span>400</span><span>700</span><span>1,000</span>";
     } else {
-      el("qtyLabel").textContent = "제작 수량 (100~199장 +20% 할증)";
+      el("qtyLabel").textContent = `제작 수량 (200${info.unit}부터 기본 단가 · 소량 제작 가능)`;
       el("qtyTicks").innerHTML = "<span>100</span><span>200</span><span>500</span><span>1,000</span>";
     }
   }
@@ -1279,9 +1299,9 @@ table.dm-table {
       const done = localStorage.getItem("sa_pf_rm_" + c.catKey + "_" + id) === "1";
       return { id, off, dateLabel: fmtShortDate(dt), dLabel: off === 0 ? "D-DAY" : `D-${off}`, name, tip, late: !done && diff < 0, done };
     };
-    const sampleShootLabel = c.catKey === "doll" ? "촬영용 최종 샘플 확정 (1개)" : c.catKey === "socks" ? "촬영용 최종 샘플 확정 (1세트)" : "촬영용 샘플 확정 (L 1장)";
+    const sampleShootLabel = (c.catKey === "doll" || c.catKey === "etc") ? "촬영용 최종 샘플 확정 (1개)" : c.catKey === "socks" ? "촬영용 최종 샘플 확정 (1세트)" : "촬영용 샘플 확정 (L 1장)";
     const steps = [
-      mk("s1", 63, "샘플비 입금 · 착수", `초기 샘플비 ${fmt(c.sample)}(VAT 별도) 입금 후 직공장 배정.`),
+      mk("s1", 63, "샘플비 입금 · 착수", `초기 샘플비 ${fmt(c.sample)}(VAT 별도) 입금 후 협력 공장 배정.`),
       mk("s2", 56, "원사 · 원단 수배 & 스와치", t.swatch),
       mk("s3", 42, "1차 QC 샘플 검수", t.qc),
       mk("s4", 28, "기준서 확정 (컬러 · 라벨)", t.spec),
@@ -1297,112 +1317,112 @@ table.dm-table {
     const fabric = (el("inFabric").value || "").trim();
     const lateCount = rm.steps.filter(s => s.late).length;
 
-    // 1. Margin / Profit Red Flag
+    // 1. Margin / Profit check
     if (c.profit < 0) {
       items.push({
-        sev: "danger", scorePenalty: 35,
-        title: "펀딩 성공해도 적자 나는 구조입니다",
-        body: `현재 후원가(${fmt(c.price)})로는 변동비(원가·부가세·수수료·물류·광고 10%)와 샘플비를 제하면 손실입니다.`,
-        impact: `예상 손실 ${fmtSigned(c.profit)} · 최소 안전 후원가 ${fmt(c.safePrice)} 권장`
+        sev: "danger", scorePenalty: 30,
+        title: "예상 수익이 조금 빠듯한 구조예요",
+        body: `현재 후원가(${fmt(c.price)})로는 변동비(원가·부가세·수수료·물류·광고 10%)와 샘플비를 제하면 남는 금액이 부족할 수 있어요.`,
+        impact: `참고: 권장 후원가 약 ${fmt(c.safePrice)} (여유 마진 기준)`
       });
     } else if (c.margin < 15) {
       items.push({
-        sev: "warn", scorePenalty: 18,
-        title: "마진 버퍼가 얇습니다 (광고·환율 1번 흔들리면 적자)",
-        body: `세전 순수익률이 ${c.margin.toFixed(1)}%뿐입니다. 광고비가 10%→18%만 올라도 수익이 크게 깎입니다.`,
-        impact: `안전 마진가(22%) 기준 약 ${fmt(c.safePrice)} (+${fmt(c.safePrice - c.price)})`
+        sev: "warn", scorePenalty: 14,
+        title: "여유 마진을 조금 더 두면 좋아요",
+        body: `세전 순수익률이 약 ${c.margin.toFixed(1)}%입니다. 광고비나 환율 변동을 고려해 조금 더 넉넉히 잡아 두면 안심돼요.`,
+        impact: `참고: 권장 후원가 약 ${fmt(c.safePrice)} (+${fmt(c.safePrice - c.price)})`
       });
     } else {
       items.push({
         sev: "ok", scorePenalty: 0,
-        title: "수익 구조 방어선 양호",
-        body: `원가·부가세·수수료·물류·광고 예비(10%)와 샘플비까지 모두 빼고도 순수익률 ${c.margin.toFixed(1)}%가 남습니다.`,
+        title: "수익 구조가 안정적이에요",
+        body: `원가·부가세·수수료·물류·광고 예비(10%)와 샘플비까지 모두 반영해도 약 ${c.margin.toFixed(1)}%의 순수익률이 예상됩니다.`,
         impact: `손익분기(BEP) ${c.bep.toLocaleString("ko-KR")}${c.info.unit} · 현재 여유 +${(c.qty - c.bep).toLocaleString("ko-KR")}${c.info.unit}`
       });
     }
 
-    // 2. Small MOQ surcharge trap
+    // 2. Small quantity note
     if (c.isSmall) {
       const reg = calcScenario(c.catKey, 200, c.price);
       const unitSave = c.unit - reg.unit;
       items.push({
-        sev: "warn", scorePenalty: 15,
-        title: "소량 할증(+20%) 구간에 걸려 있습니다",
-        body: `100~199장 구간은 정규 단가(200장~)보다 개당 비용이 높습니다. ${200 - c.qty}장만 더 모으면 할증이 사라집니다.`,
-        impact: `할증 손실 개당 ${fmt(unitSave)} (현재 수량 기준 ${fmt(unitSave * c.qty)})`
+        sev: "warn", scorePenalty: 12,
+        title: "소량 제작 단가가 적용되는 구간이에요",
+        body: `200${c.info.unit} 이상부터 기본 단가가 적용됩니다. ${200 - c.qty}${c.info.unit}만 더 모으면 소량 제작 비용 차이 없이 진행할 수 있어요.`,
+        impact: `200${c.info.unit} 기본 단가 대비 개당 약 ${fmt(unitSave)} 차이`
       });
     } else {
       items.push({
         sev: "ok", scorePenalty: 0,
-        title: "정규 단가 구간 확보 완료",
-        body: `최소 할증 구간을 벗어났습니다. 이제 수량보다 컬러 단순화와 납기 관리가 수익을 좌우합니다.`,
+        title: "기본 단가 구간으로 설정됐어요",
+        body: `최소 수량 조건을 넉넉히 맞춰 효율적인 단가로 제작할 수 있습니다. 이제 컬러 구성과 일정 관리에 집중하시면 돼요.`,
         impact: `개당 예상 원가 ${fmt(c.unit)}`
       });
     }
 
-    // 3. Missing fabric spec
+    // 3. Fabric spec (optional - no penalty!)
     if (!fabric) {
       items.push({
-        sev: "danger", scorePenalty: 20,
-        title: "희망 원단·혼용률이 비어 있습니다 (견적 오차 ±40% 지뢰)",
-        body: "사진만으로는 원가와 샘플 착수가 불가능합니다. 혼용률을 잘못 넘기면 샘플을 처음부터 다시 짜 한 달 이상 잃습니다.",
-        impact: "즉시 해결: 위 입력칸에 원단·혼용률을 1줄이라도 기재"
+        sev: "ok", scorePenalty: 0,
+        title: "소재 · 원단은 상담 시 함께 정할 수 있어요",
+        body: "아직 원단 이름을 모르셔도 괜찮습니다. 사진이나 원하는 느낌만 알려 주시면 어울리는 소재를 함께 추천해 드려요.",
+        impact: "선택 사항 · 입력해 두시면 더 가까운 예상 견적을 볼 수 있어요"
       });
     } else {
       items.push({
         sev: "ok", scorePenalty: 0,
-        title: "희망 원단 입력됨 — 실물/케어라벨 대조만 남음",
-        body: `입력값「${fabric}」기준으로 공장 매칭 준비가 됐습니다. 작업지시서와 실제 원사 혼용률이 일치하는지 글로 확인하세요.`,
-        impact: "오류 예방: 착수 전 공장 회신서 확보"
+        title: "희망 소재가 입력됐어요",
+        body: `입력하신「${fabric}」기준으로 협력 공장 상담 준비가 됐습니다. 진행 전 실물 스와치로 촉감과 혼용률을 함께 확인해요.`,
+        impact: "진행 팁: 착수 전 실물 스와치·케어라벨 대조"
       });
     }
 
     // 4. Reverse Schedule Tightness
     if (rm.daysLeft < 0) {
       items.push({
-        sev: "danger", scorePenalty: 28,
-        title: "희망 오픈일이 이미 지났습니다",
-        body: "오픈일을 현실 일정으로 다시 잡지 않으면 샘플·제작 일정이 맞지 않습니다.",
-        impact: `최소 권장 리드타임: ${c.info.leadDays}일 이상`
+        sev: "danger", scorePenalty: 25,
+        title: "희망 오픈일을 다시 잡아 주세요",
+        body: "선택하신 오픈일이 지나 있어요. 예상 제작 기간에 맞춰 날짜를 옮기면 일정표가 알맞게 계산됩니다.",
+        impact: `권장 준비 기간: 약 ${c.info.leadDays}일 이상`
       });
     } else if (lateCount >= 2) {
       items.push({
-        sev: "danger", scorePenalty: 22,
-        title: `오픈일까지 ${rm.daysLeft}일뿐 — 이미 ${lateCount}개 단계가 지연`,
-        body: `${c.info.label} 표준 리드타임은 약 ${c.info.leadDays}일입니다. 샘플 수정 1회만 밀려도 촬영과 오픈이 연쇄 지연됩니다.`,
-        impact: `권장: 오픈일을 최소 ${Math.max(14, c.info.leadDays - rm.daysLeft)}일 늦추기`
+        sev: "danger", scorePenalty: 18,
+        title: `오픈일까지 ${rm.daysLeft}일 — 일정을 조금 넉넉히 잡으면 좋아요`,
+        body: `${c.info.label}의 보통 준비 기간은 약 ${c.info.leadDays}일입니다. 샘플 확인 여유를 두면 한결 편하게 준비할 수 있어요.`,
+        impact: `권장: 오픈일을 약 ${Math.max(14, c.info.leadDays - rm.daysLeft)}일 뒤로 조정`
       });
     } else if (lateCount === 1) {
       items.push({
-        sev: "warn", scorePenalty: 10,
-        title: "샘플 착수 데드라인이 이미 임박했습니다",
-        body: "이번 주 안에 샘플비 입금과 원단 확인을 끝내야 오픈 전 촬영용 L샘플을 안전하게 확보합니다.",
-        impact: `오픈까지 D-${rm.daysLeft} · 여유 버퍼 거의 없음`
+        sev: "warn", scorePenalty: 8,
+        title: "샘플 준비 시작일이 가까이 있어요",
+        body: "곧 샘플 상담과 원단 확인을 시작하시면 오픈 전 촬영용 샘플을 여유 있게 받아 보실 수 있어요.",
+        impact: `오픈까지 D-${rm.daysLeft} · 여유 기간이 짧은 편이에요`
       });
     } else {
       items.push({
         sev: "ok", scorePenalty: 0,
-        title: `일정 버퍼 정상 (D-${rm.daysLeft})`,
-        body: `표준 리드타임(${c.info.leadDays}일) 안에서 샘플 수정 1회까지 흡수할 여유가 있습니다.`,
-        impact: "핵심 관문: D-56 스와치 · D-14 촬영 샘플"
+        title: `제작 일정에 여유가 있어요 (D-${rm.daysLeft})`,
+        body: `표준 준비 기간(${c.info.leadDays}일) 안에서 샘플 수정 1회까지 편하게 챙길 수 있는 일정입니다.`,
+        impact: "주요 확인일: D-56 소재 확인 · D-14 촬영 샘플"
       });
     }
 
-    // 5. Upfront Sample Cash Risk
+    // 5. Upfront Sample Cash Note
     const sampleRatio = c.total > 0 ? (c.sampleVat / c.total) * 100 : 100;
     if (sampleRatio >= 4) {
       items.push({
-        sev: "warn", scorePenalty: 10,
-        title: `초기 샘플비 비중이 큽니다 (목표액의 ${sampleRatio.toFixed(1)}%)`,
-        body: `펀딩이 미달돼도 샘플비 ${fmt(c.sampleVat)}(VAT 포함)는 회수되지 않는 매몰 비용입니다.`,
-        impact: `최소 ${c.bep.toLocaleString("ko-KR")}${c.info.unit} 이상 팔아야 샘플비 본전`
+        sev: "warn", scorePenalty: 8,
+        title: `초기 샘플비 비중을 함께 참고해 주세요 (${sampleRatio.toFixed(1)}%)`,
+        body: `초기 샘플비 ${fmt(c.sampleVat)}(VAT 포함)는 진행 전에 먼저 들어가는 비용이라 목표 수량과 함께 봐 두면 좋아요.`,
+        impact: `참고: 약 ${c.bep.toLocaleString("ko-KR")}${c.info.unit} 이상이면 샘플비까지 반영됩니다`
       });
     } else {
       items.push({
         sev: "ok", scorePenalty: 0,
-        title: `초기 샘플비 부담 낮음 (목표액의 ${sampleRatio.toFixed(1)}%)`,
-        body: `선입금 샘플비 ${fmt(c.sampleVat)}(VAT 포함) 대비 목표액 규모가 충분해 리스크가 통제됩니다.`,
-        impact: `200장 이상 본생산 확정 시 일부 차감 협의 가능`
+        title: `초기 샘플비 비중이 안정적이에요 (${sampleRatio.toFixed(1)}%)`,
+        body: `샘플비 ${fmt(c.sampleVat)}(VAT 포함) 대비 목표액 규모가 넉넉해 부담이 적은 편입니다.`,
+        impact: `200${c.info.unit} 이상 본생산 확정 시 일부 차감 협의 가능`
       });
     }
 
@@ -1426,27 +1446,19 @@ table.dm-table {
     if (c.isSmall) {
       const reg = calcScenario(c.catKey, 200, c.price);
       return {
-        title: "수량을 200장으로 맞추기 (할증 제거)",
-        desc: `+20% 소량 할증이 사라져 순수익이 ${fmtSigned(reg.profit - c.profit)} 늘어납니다.`,
-        btn: "200장 적용",
-        action: () => { el("inQty").value = "200"; render(); showToast("200장 정규 단가 구간으로 맞췄어요!"); }
-      };
-    }
-    if (!fabric) {
-      return {
-        title: "희망 원단·혼용률 1줄 입력하기",
-        desc: "원단이 비어 있어 준비도 점수가 20점 감점 중입니다. 입력하면 즉시 올라갑니다.",
-        btn: "원단 입력칸 이동",
-        action: () => { el("inFabric").focus(); showToast("원단·혼용률을 입력해 주세요!"); }
+        title: `수량을 200${c.info.unit}으로 맞추기 (기본 단가 적용)`,
+        desc: `200${c.info.unit}부터 기본 단가가 적용돼 예상 순수익이 ${fmtSigned(reg.profit - c.profit)} 늘어납니다.`,
+        btn: `200${c.info.unit} 적용`,
+        action: () => { el("inQty").value = "200"; render(); showToast(`200${c.info.unit} 기본 단가 구간으로 맞췄어요!`); }
       };
     }
     if (rm.steps.some(s => s.late)) {
       const safeDate = toISO(new Date(today.getTime() + c.info.leadDays * 86400000));
       return {
         title: `오픈일을 ${safeDate}로 여유 있게 미루기`,
-        desc: `표준 리드타임(${c.info.leadDays}일)을 확보해 모든 지연 경보를 해소합니다.`,
-        btn: "안전 날짜 적용",
-        action: () => { el("inOpenDate").value = safeDate; localStorage.setItem("sa_pf_open_date", safeDate); render(); showToast("오픈일을 안전 일정으로 맞췄어요!"); }
+        desc: `표준 준비 기간(${c.info.leadDays}일)을 확보해 한결 여유롭게 진행할 수 있어요.`,
+        btn: "여유 날짜 적용",
+        action: () => { el("inOpenDate").value = safeDate; localStorage.setItem("sa_pf_open_date", safeDate); render(); showToast("오픈일을 여유 일정으로 맞췄어요!"); }
       };
     }
     return {
@@ -1474,8 +1486,8 @@ table.dm-table {
         <tbody>
           <tr><td class="k">예상 원가</td><td class="mono">${fmt(a.unit)}</td><td class="mono win">${fmt(b.unit)} (${fmt(a.unit - b.unit)}↓)</td></tr>
           <tr><td class="k">현실 순수익</td><td class="mono">${fmtSigned(a.profit)}</td><td class="mono ${winB ? "win" : ""}">${fmtSigned(b.profit)}</td></tr>
-          <tr><td class="k">리스크</td><td>초기 수요 미달 부담 낮음 · 할증 큼</td><td>재고·자금 묶임 큼 · 수익 효율 최고</td></tr>
-          <tr><td class="k">기회비용</td><td>팔릴 때마다 마진 손실</td><td>남으면 할인 처분 비용 발생</td></tr>
+          <tr><td class="k">장점 · 유의점</td><td>초기 수요 부담 낮음 · 소량 단가 적용</td><td>자금 계획 필요 · 단가 효율 우수</td></tr>
+          <tr><td class="k">비교 포인트</td><td>단가가 조금 높아 수익률이 낮아짐</td><td>남는 수량 판매 계획 함께 준비</td></tr>
           <tr><td class="k">장기 결과</td><td>테스트 후 2차 리오더 유리</td><td>성공 시 브랜드 첫 캐시카우 확보</td></tr>
         </tbody>`;
       conc.innerHTML = `<strong>결론: B안(${qB}${c.info.unit}) 추천</strong> — 사전 알림 수요가 받쳐 준다면 B안이 순수익 <strong>${fmtSigned(b.profit - a.profit)}</strong> 더 유리합니다. 검증 전이면 A안으로 시작하세요.`;
@@ -1491,8 +1503,8 @@ table.dm-table {
         <tbody>
           <tr><td class="k">순수익률</td><td class="mono ${same ? "win" : ""}">${a.margin.toFixed(1)}%</td><td class="mono ${!same ? "win" : ""}">${b.margin.toFixed(1)}%</td></tr>
           <tr><td class="k">현실 순수익</td><td class="mono">${fmtSigned(a.profit)}</td><td class="mono ${!same ? "win" : ""}">${fmtSigned(b.profit)}</td></tr>
-          <tr><td class="k">리스크</td><td>전환율 무난 · 광고비 상승 시 취약</td><td>가격 저항 증가 · 마진 안전</td></tr>
-          <tr><td class="k">기회비용</td><td>추가 이익 포기</td><td>일부 후원자 이탈 가능</td></tr>
+          <tr><td class="k">장점 · 유의점</td><td>후원 진입 부담이 적음 · 여유 마진은 얇음</td><td>여유 마진 확보 · 가격 설명 포인트 필요</td></tr>
+          <tr><td class="k">비교 포인트</td><td>광고·변동비에 민감</td><td>상세페이지 가치 전달이 중요</td></tr>
           <tr><td class="k">장기 결과</td><td>할인 판매 여력 없음</td><td>2차 펀딩·자사몰 정가 방어 가능</td></tr>
         </tbody>`;
       if (same) {
@@ -1509,8 +1521,8 @@ table.dm-table {
         <thead><tr><th>비교 기준</th><th>A. 스와치 먼저 확인</th><th>B. 바로 1차 QC 진행</th></tr></thead>
         <tbody>
           <tr><td class="k">우선순위</td><td class="win">원사·터치·컬러 오차 0%</td><td>시간 단축 최우선</td></tr>
-          <tr><td class="k">리스크</td><td class="win">재작업 확률 급감 (약 7~10일 추가)</td><td>틀리면 통째로 1달 반 손실</td></tr>
-          <tr><td class="k">기회비용</td><td>초기 1주 대기</td><td>수정 시 촬영·오픈 펑크</td></tr>
+          <tr><td class="k">장점 · 유의점</td><td class="win">재작업 가능성을 크게 줄임 (약 7~10일 소요)</td><td>수정 필요 시 일정이 길어질 수 있음</td></tr>
+          <tr><td class="k">비교 포인트</td><td>초기 약 1주 여유 필요</td><td>수정 발생 시 촬영·오픈 일정 영향</td></tr>
           <tr><td class="k">장기 결과</td><td class="win">기준서 확보로 리오더 품질 일정</td><td>공장·담당자 바뀔 때마다 흔들림</td></tr>
         </tbody>`;
       conc.innerHTML = `<strong>결론: A안(선 스와치) 압승</strong> — 신규 원사·원단이면 돌아가는 것 같아도 스와치로 확정하는 게 결국 <strong>가장 빠르고 쌉니다.</strong>`;
@@ -1524,14 +1536,14 @@ table.dm-table {
     return [
       `[스타일 어썸 · 텀블벅 사전 진단 결과]`,
       `• 프로젝트: ${(el("inTitle").value || "").trim()} (${(el("inBrand").value || "내 브랜드").trim()})`,
-      `• 품목 / 거점: ${c.info.label} / ${c.info.factory}`,
+      `• 품목 / 협력 공장: ${c.info.label} / ${c.info.factory}`,
       `• 희망 원단: ${fabric}`,
       `• 조건: ${c.qty.toLocaleString("ko-KR")}${c.info.unit} · 후원가 ${fmt(c.price)} · 목표액 ${fmt(c.total)}`,
-      `• 준비 점수: ${cr.score}/100 (위험 ${cr.dangerCount}건 · 주의 ${cr.warnCount}건)`,
+      `• 준비 점수: ${cr.score}/100 (확인 권장 ${cr.dangerCount}건 · 참고 ${cr.warnCount}건)`,
       `• 예상 현실 순수익: ${fmtSigned(c.profit)} (${c.margin.toFixed(1)}%) / BEP ${c.bep.toLocaleString("ko-KR")}${c.info.unit}`,
       `• 오픈 예정일: ${rm.openStr} (D-${rm.daysLeft})`,
-      topWeak ? `• 최우선 보완: ${topWeak.title}` : `• 최우선 보완: 현재 주요 리스크 없음`,
-      `※ 임의 예시 단가 기준 참고치 — 원단 확정 + 샘플비(${fmt(c.sample)}, VAT별도) 입금 후 최종 확정.`,
+      topWeak ? `• 먼저 살펴볼 점: ${topWeak.title}` : `• 먼저 살펴볼 점: 현재 큰 조정 사항 없음`,
+      `※ 임의 예시 단가 기준 참고치 — 소재 상담 + 샘플비(${fmt(c.sample)}, VAT별도) 입금 후 최종 확정.`,
       `• 문의: 스타일 어썸 대표 김성수 / 010-3346-2142 / ssuk625@gmail.com`
     ].join("\n");
   }
@@ -1550,16 +1562,16 @@ table.dm-table {
     // Left rail verdict
     const vb = el("verdictBox");
     vb.className = "verdict-box " + (cr.score >= 78 ? "ok" : cr.score >= 52 ? "warn" : "danger");
-    el("verdictLabel").textContent = cr.score >= 78 ? "오픈 가능" : cr.score >= 52 ? "보완 필요" : "조건 재조정";
+    el("verdictLabel").textContent = cr.score >= 78 ? "바로 준비 좋아요" : cr.score >= 52 ? "조금만 다듬으면 좋아요" : "함께 맞춰 보면 좋아요";
     el("verdictScore").textContent = String(cr.score);
     const meter = el("verdictMeter");
     meter.style.width = cr.score + "%";
     meter.style.background = cr.score >= 78 ? "var(--ok)" : cr.score >= 52 ? "var(--warn)" : "var(--danger)";
     el("verdictMsg").textContent = cr.dangerCount > 0
-      ? `먼저 손봐야 할 위험 요소가 ${cr.dangerCount}건 있습니다. 아래 1번 항목부터 확인해 보세요.`
+      ? `먼저 살펴보면 좋은 항목이 ${cr.dangerCount}건 있어요. 아래 1번에서 편하게 확인해 보세요.`
       : cr.warnCount > 0
-      ? `진행 가능하지만 주의 ${cr.warnCount}건을 다듬으면 순수익·일정이 더 여유로워집니다.`
-      : "수익 구조 · 수량 · 일정 모두 안정권입니다. 샘플비 입금 후 바로 착수할 수 있어요.";
+      ? `진행할 수 있는 상태예요. ${cr.warnCount}가지만 더 챙기면 수익과 일정이 훨씬 여유로워져요.`
+      : "수익 · 수량 · 일정 모두 안정적이에요. 샘플 상담부터 바로 시작할 수 있어요.";
 
     // KPIs
     const kp = el("kProfit");
@@ -1574,7 +1586,7 @@ table.dm-table {
     // Preview card
     el("pvCat").textContent = c.info.label;
     el("pvTitle").textContent = (el("inTitle").value || "프로젝트").trim();
-    el("pvSub").textContent = `${(el("inBrand").value || "내 브랜드").trim()} × 스타일 어썸 · ${fabric || "원단 미입력"}`;
+    el("pvSub").textContent = `${(el("inBrand").value || "내 브랜드").trim()} × 스타일 어썸 · ${fabric || "소재 상담 예정"}`;
     el("pvQtyMeta").textContent = `${c.qty.toLocaleString("ko-KR")}${c.info.unit} · ${fmt(c.price)}`;
     el("pvGoal").textContent = fmt(c.total);
     el("pvFactory").textContent = c.info.factory;
@@ -1582,7 +1594,7 @@ table.dm-table {
     // Controls labels
     el("qtyText").textContent = c.qty.toLocaleString("ko-KR") + c.info.unit;
     el("priceText").textContent = fmt(c.price);
-    el("unitCostPill").textContent = `예상 원가 ${fmt(c.unit)}${c.isSmall ? " (할증)" : ""}`;
+    el("unitCostPill").textContent = `예상 원가 ${fmt(c.unit)}${c.isSmall ? " (소량 기준)" : ""}`;
 
     // Engine 1: Critic
     const cp = el("criticPill");
@@ -1638,7 +1650,7 @@ table.dm-table {
     // Ledger
     el("ledgerSummary").textContent = `순수익 ${fmtSigned(c.profit)} · 보기`;
     el("lTotal").textContent = fmt(c.total);
-    el("lUnitLabel").textContent = `본생산 원가 (개당 ${fmt(c.unit)}${c.isSmall ? " · 소량+20%" : ""})`;
+    el("lUnitLabel").textContent = `본생산 원가 (개당 ${fmt(c.unit)}${c.isSmall ? " · 소량 제작" : ""})`;
     el("lProd").textContent = "-" + fmt(c.prod);
     el("lVat").textContent = "-" + fmt(c.vat);
     el("lFee").textContent = "-" + fmt(c.fee);
@@ -1753,7 +1765,7 @@ table.dm-table {
     ctx.fillStyle = scoreColor; ctx.font = "800 58px monospace";
     ctx.fillText(`${cr.score}/100`, 80, 232);
     ctx.fillStyle = "#141413"; ctx.font = "800 24px Pretendard, sans-serif";
-    ctx.fillText(cr.score >= 78 ? "결과: 오픈 가능" : cr.score >= 52 ? "결과: 보완 필요" : "결과: 조건 재조정", 340, 206);
+    ctx.fillText(cr.score >= 78 ? "결과: 바로 준비 좋아요" : cr.score >= 52 ? "결과: 조금만 다듬으면 좋아요" : "결과: 함께 맞춰 보면 좋아요", 340, 206);
     ctx.fillStyle = "#5A5852"; ctx.font = "600 19px Pretendard, sans-serif";
     ctx.fillText(`수량 ${c.qty}${c.info.unit} · 후원가 ${fmt(c.price)} · 목표액 ${fmt(c.total)}`, 340, 240);
     ctx.fillText(`순수익 ${fmtSigned(c.profit)} (${c.margin.toFixed(1)}%) · BEP ${c.bep}${c.info.unit} · 오픈 D-${rm.daysLeft}`, 340, 270);
