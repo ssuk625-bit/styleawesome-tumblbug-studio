@@ -718,7 +718,7 @@ table.dm-table {
   <div class="topbar-inner">
     <div>
       <h1 class="brand">스타일 어썸 · 텀블벅 펀딩 스튜디오</h1>
-      <div class="brand-sub">내 제품으로 텀블벅을 열면 남는지, 언제 시작해야 하는지 미리 확인해 보세요</div>
+      <div class="brand-sub">예상 수익 · 제작 일정 · 조건 비교를 한 번에 확인하세요</div>
     </div>
     <span class="moq-badge">MOQ 100+</span>
   </div>
@@ -863,20 +863,20 @@ table.dm-table {
     <!-- Filter Navigation -->
     <div class="engine-nav" style="margin:14px 0 12px;" aria-label="항목 보기 필터">
       <button type="button" class="enav-btn active" data-view="all">전체 보기</button>
-      <button type="button" class="enav-btn" data-view="critic">1. 놓치기 쉬운 약점</button>
-      <button type="button" class="enav-btn" data-view="roadmap">2. 오픈 일정표</button>
-      <button type="button" class="enav-btn" data-view="pro">3. 실수 vs 노하우</button>
-      <button type="button" class="enav-btn" data-view="decision">4. 선택 비교</button>
+      <button type="button" class="enav-btn" data-view="critic">1. 예상 점검</button>
+      <button type="button" class="enav-btn" data-view="roadmap">2. 제작 일정</button>
+      <button type="button" class="enav-btn" data-view="pro">3. 현장 팁</button>
+      <button type="button" class="enav-btn" data-view="decision">4. 조건 비교</button>
     </div>
 
-    <!-- SECTION 1: Weak points -->
+    <!-- SECTION 1: Summary Check -->
     <article class="card engine-panel" data-engine="critic">
       <div class="card-head">
         <div>
-          <h2 class="card-title">1. 이대로 열면 놓치기 쉬운 약점</h2>
-          <div class="card-sub">무조건 괜찮다고 하지 않고, 적자 · 할증 · 지연 구간을 미리 짚어 드립니다.</div>
+          <h2 class="card-title">1. 예상 수익 · 일정 점검</h2>
+          <div class="card-sub">현재 조건에서 미리 확인하면 좋은 항목들입니다.</div>
         </div>
-        <span class="pill danger" id="criticPill">위험 0건</span>
+        <span class="pill ok" id="criticPill">안정</span>
       </div>
       <div class="critic-list" id="criticList"></div>
     </article>
@@ -885,8 +885,8 @@ table.dm-table {
     <article class="card engine-panel" data-engine="roadmap">
       <div class="card-head">
         <div>
-          <h2 class="card-title">2. 오픈일에서 거꾸로 잡는 일정표</h2>
-          <div class="card-sub">원하는 오픈일만 고르면 샘플 착수일부터 마감까지 자동으로 계산됩니다. 눌러서 체크하세요.</div>
+          <h2 class="card-title">2. 예상 제작 일정표</h2>
+          <div class="card-sub">오픈일 기준 자동 계산 · 단계를 눌러 완료 표시할 수 있습니다.</div>
         </div>
         <span class="pill neutral mono" id="roadmapPill">0/7 완료</span>
       </div>
@@ -897,28 +897,28 @@ table.dm-table {
     <article class="card engine-panel" data-engine="pro">
       <div class="card-head">
         <div>
-          <h2 class="card-title">3. 흔한 실수 vs 현장 노하우</h2>
-          <div class="card-sub">처음 진행할 때 가장 많이 막히는 부분과, 실전에서 바로 통하는 해법입니다.</div>
+          <h2 class="card-title">3. 미리 챙길 점 · 권장 진행 방식</h2>
+          <div class="card-sub">선택하신 품목 기준으로 예상 적용 사항을 정리했습니다.</div>
         </div>
-        <span class="pill ok" id="proPill">핵심 팁</span>
+        <span class="pill ok" id="proPill">예상 적용</span>
       </div>
 
       <div class="one-move" id="oneMoveBox">
         <div class="one-move-text">
-          <div class="one-move-k">지금 바로 바꾸면 제일 유리한 한 가지</div>
+          <div class="one-move-k">추천 조정</div>
           <div class="one-move-v" id="omTitle">수량을 200장으로 맞추기</div>
           <div class="one-move-d" id="omDesc"></div>
         </div>
-        <button type="button" class="btn btn-ink btn-sm" id="omApplyBtn">바로 적용</button>
+        <button type="button" class="btn btn-ink btn-sm" id="omApplyBtn">예상 적용</button>
       </div>
 
       <div class="duel-grid">
         <div class="duel-box">
-          <div class="duel-tag">처음 진행할 때 흔한 실수</div>
+          <div class="duel-tag">미리 확인하면 좋은 점</div>
           <div id="amateurList"></div>
         </div>
         <div class="duel-box pro">
-          <div class="duel-tag">현장 전문가의 해법</div>
+          <div class="duel-tag">권장 진행 방식</div>
           <div id="proList"></div>
         </div>
       </div>
@@ -928,8 +928,8 @@ table.dm-table {
     <article class="card engine-panel" data-engine="decision">
       <div class="card-head">
         <div>
-          <h2 class="card-title">4. 고민되는 선택, 한눈에 비교하기</h2>
-          <div class="card-sub">수량 · 가격 · 샘플 진행 방식 중 무엇이 유리한지 숫자로 바로 결론 냅니다.</div>
+          <h2 class="card-title">4. 조건별 비교 · 추천 적용</h2>
+          <div class="card-sub">수량 · 가격 · 샘플 진행 방식에 따른 예상 차이를 비교합니다.</div>
         </div>
       </div>
 
@@ -1058,7 +1058,7 @@ table.dm-table {
     },
     leather: {
       label: "리얼 가죽", unit: "장", factory: "청도 · 다롄 특종 라인",
-      moq: 200, stdQty: 200, defaultPrice: 399000, unitMin: 180000, unitBase: 250000, costRatio: 0.42, shipUnit: 7500, sampleFee: 500000, leadDays: 84,
+      moq: 200, stdQty: 200, defaultPrice: 399000, unitMin: 180000, unitBase: 250000, costRatio: 0.42, shipUnit: 7500, sampleFee: 500000, discountPer100: 4000, leadDays: 84,
       amateur: [
         "리얼 가죽을 100장으로 찍으려다 공장 거절로 일정이 통째로 밀립니다.",
         "워싱 후 수축과 개체별 가죽 질감 편차를 공지하지 않아 클레임이 터집니다.",
@@ -1077,7 +1077,7 @@ table.dm-table {
     },
     knit: {
       label: "니트 · 가디건", unit: "장", factory: "광저우 · 항저우 직공장",
-      moq: 100, stdQty: 200, defaultPrice: 99000, unitBase: 35000, shipUnit: 5000, sampleFee: 250000, leadDays: 75,
+      moq: 100, stdQty: 200, defaultPrice: 99000, unitBase: 35000, shipUnit: 5000, sampleFee: 250000, discountPer100: 900, leadDays: 75,
       amateur: [
         "작업지시서 혼용률과 원본 샘플 케어라벨이 다른데 그냥 공장에 넘겨 한 달 반을 날립니다.",
         "\"두껍고 쫀쫀하게\" 같은 말로만 요청해 얇은 샘플이 돌아옵니다.",
@@ -1096,7 +1096,7 @@ table.dm-table {
     },
     woven: {
       label: "바지 · 셔츠", unit: "장", factory: "광저우 · 항저우 직공장",
-      moq: 100, stdQty: 200, defaultPrice: 69000, unitBase: 26000, shipUnit: 4500, sampleFee: 300000, leadDays: 63,
+      moq: 100, stdQty: 200, defaultPrice: 69000, unitBase: 26000, shipUnit: 4500, sampleFee: 300000, discountPer100: 800, leadDays: 63,
       amateur: [
         "원단 수축률·물빠짐(염색 견뢰도) 확인 없이 바로 본생산에 들어갑니다.",
         "사이즈를 과하게 쪼개 컬러×사이즈당 소량이 돼 공장 효율이 무너집니다.",
@@ -1115,16 +1115,16 @@ table.dm-table {
     },
     doll: {
       label: "봉제 인형", unit: "개", factory: "웨이팡 · 청도 인형 공장",
-      moq: 100, stdQty: 200, defaultPrice: 29000, unitBase: 11500, shipUnit: 3500, sampleFee: 500000, leadDays: 70,
+      moq: 100, stdQty: 200, defaultPrice: 29000, unitBase: 11500, shipUnit: 3500, sampleFee: 500000, discountPer100: 350, leadDays: 70,
       amateur: [
-        "샘플비(50만 원)가 100개 기준 개당 5,000원이라는 걸 늦게 깨닫습니다.",
-        "자수·패치·프린트 중 로고 방식을 미룬 채 납기 날짜만 잡습니다.",
-        "종이택·패키지·통관비(D/O·창고료)를 원가에서 빼먹습니다."
+        "샘플비(50만 원)가 100개 기준 개당 5,000원 비중임을 함께 고려합니다.",
+        "자수 · 패치 · 프린트 등 로고 표현 방식을 먼저 정하면 일정이 안정적입니다.",
+        "종이택 · 패키지 · 통관비(D/O·창고료)도 초기 예산에 포함하면 정확합니다."
       ],
       pro: [
-        "패턴·봉제 수정은 1차 샘플에서 끝내고, 로고 표현 방식(자수/프린트)을 먼저 확정합니다.",
-        "종이택·포장재를 공장 마감일보다 최소 10일 앞당겨 입고시킵니다.",
-        "통관비·국내 용차비·KC 안전인증 필요 여부를 초반에 모두 반영합니다."
+        "패턴 · 봉제 수정은 1차 샘플에서 마무리하고 로고 방식을 먼저 확정합니다.",
+        "종이택 · 포장재는 공장 마감일보다 최소 10일 앞당겨 입고합니다.",
+        "통관비 · 국내 용차비 · KC 안전인증 여부를 초반 예산에 함께 반영합니다."
       ],
       stageTips: {
         swatch: "단모/벨보아 원단 컬러·촉감 및 로고 표현(자수/프린트/패치) 확정",
@@ -1134,16 +1134,16 @@ table.dm-table {
     },
     socks: {
       label: "양말 (OEM)", unit: "켤레", factory: "국내 · 중국 양말 전문 공장",
-      moq: 300, stdQty: 500, defaultPrice: 12000, unitBase: 3000, shipUnit: 500, sampleFee: 150000, leadDays: 42,
+      moq: 300, stdQty: 500, defaultPrice: 12000, unitBase: 3000, shipUnit: 500, sampleFee: 150000, discountPer100: 70, leadDays: 42,
       amateur: [
-        "인형·의류 원가와 택배비를 그대로 넣어 계산이 완전히 틀어집니다.",
-        "100켤레 소량으로 자카드 여러 디자인을 쪼개 MOQ 벽에 막힙니다.",
-        "단품 1켤레로 팔면 결제·택배·포장비가 가격의 절반을 먹습니다."
+        "양말은 의류 · 인형과 원가 · 택배비 구조가 달라 별도 기준으로 계산합니다.",
+        "디자인 · 색상별 최소 300켤레 기준으로 수량을 구성하면 진행이 수월합니다.",
+        "단품보다 묶음 구성으로 설계하면 결제 · 배송비 비중을 줄일 수 있습니다."
       ],
       pro: [
-        "디자인·색상별 최소 300켤레 기준으로 수량을 짜 단가를 낮춥니다.",
-        "단품 대신 3켤레/5켤레 묶음 리워드로 객단가와 배송비 효율을 극대화합니다.",
-        "코마사 중목·자카드 편직 샘플(10~15만 원)로 로고 선명도부터 확인합니다."
+        "디자인 · 색상별 최소 300켤레 기준으로 수량을 짜 단가를 최적화합니다.",
+        "3켤레 · 5켤레 묶음 리워드로 객단가와 배송 효율을 높입니다.",
+        "코마사 중목 · 자카드 편직 샘플(10~15만 원)로 로고 선명도를 먼저 확인합니다."
       ],
       stageTips: {
         swatch: "코마사/골지 원사 두께 및 디자인별 300켤레 MOQ 확인",
@@ -1226,9 +1226,10 @@ table.dm-table {
     const isSmall = qty < 200 && moq < 200;
     const smallMult = isSmall ? 1.20 : 1.0;
     const steps = Math.max(0, (qty - 200) / 100);
+    const disc = info.discountPer100 || 0;
     const ratioFloor = info.costRatio ? Math.round(price * info.costRatio) : 0;
     const baseUnit = Math.max(info.unitBase, ratioFloor);
-    const unit = Math.round(Math.max(Math.round(baseUnit * 0.78), Math.round(baseUnit - steps * info.discountPer100)) * smallMult);
+    const unit = Math.round(Math.max(Math.round(baseUnit * 0.78), Math.round(baseUnit - steps * disc)) * smallMult);
     const total = qty * price;
     const prod = qty * unit;
     const vat = Math.round(total / 11);
@@ -1278,14 +1279,15 @@ table.dm-table {
       const done = localStorage.getItem("sa_pf_rm_" + c.catKey + "_" + id) === "1";
       return { id, off, dateLabel: fmtShortDate(dt), dLabel: off === 0 ? "D-DAY" : `D-${off}`, name, tip, late: !done && diff < 0, done };
     };
+    const sampleShootLabel = c.catKey === "doll" ? "촬영용 최종 샘플 확정 (1개)" : c.catKey === "socks" ? "촬영용 최종 샘플 확정 (1세트)" : "촬영용 샘플 확정 (L 1장)";
     const steps = [
       mk("s1", 63, "샘플비 입금 · 착수", `초기 샘플비 ${fmt(c.sample)}(VAT 별도) 입금 후 직공장 배정.`),
       mk("s2", 56, "원사 · 원단 수배 & 스와치", t.swatch),
-      mk("s3", 42, "1차 QC 샘플 자체 검수", t.qc),
-      mk("s4", 28, "기준서 잠금 (컬러 · 라벨)", t.spec),
-      mk("s5", 14, "촬영용 샘플 확정 (L 1장)", "오픈 전 실물 컷 촬영과 상세페이지 수치 고정."),
-      mk("s6", 7,  "사전 알림 오픈 · 페이지 마감", "목표액·리워드 구성 최종 점검 및 광고 소재 셋업."),
-      mk("s7", 0,  "텀블벅 본 오픈", "오픈 72시간 달성률로 추가 생산 수량 판단.")
+      mk("s3", 42, "1차 QC 샘플 검수", t.qc),
+      mk("s4", 28, "기준서 확정 (컬러 · 라벨)", t.spec),
+      mk("s5", 14, sampleShootLabel, "오픈 전 실물 컷 촬영과 상세페이지 수치 고정."),
+      mk("s6", 7,  "사전 알림 오픈 · 페이지 마감", "목표액 · 리워드 구성 최종 점검 및 소재 준비."),
+      mk("s7", 0,  "텀블벅 본 오픈", "초기 달성률 기준으로 추가 생산 수량을 조정합니다.")
     ];
     return { openStr, daysLeft, steps };
   }
@@ -1584,10 +1586,10 @@ table.dm-table {
 
     // Engine 1: Critic
     const cp = el("criticPill");
-    cp.textContent = cr.dangerCount > 0 ? `위험 ${cr.dangerCount} · 주의 ${cr.warnCount}` : cr.warnCount > 0 ? `주의 ${cr.warnCount}건` : "전 항목 통과";
+    cp.textContent = cr.dangerCount > 0 ? `조정 권장 ${cr.dangerCount}건` : cr.warnCount > 0 ? `확인 권장 ${cr.warnCount}건` : "전체 안정";
     cp.className = "pill " + (cr.dangerCount > 0 ? "danger" : cr.warnCount > 0 ? "warn" : "ok");
     el("criticList").innerHTML = cr.items.map(it => {
-      const badge = it.sev === "danger" ? "위험" : it.sev === "warn" ? "주의" : "통과";
+      const badge = it.sev === "danger" ? "조정 권장" : it.sev === "warn" ? "확인 권장" : "안정";
       return `<div class="critic-item ${it.sev}">
         <div class="critic-head">
           <div class="critic-title">${it.title}</div>
@@ -1773,12 +1775,12 @@ table.dm-table {
     ctx.fillStyle = "#FFFFFF"; ctx.fillRect(412, 324, 500, 340);
     ctx.strokeRect(412, 324, 500, 340);
     ctx.fillStyle = "#141413"; ctx.font = "800 21px Pretendard, sans-serif";
-    ctx.fillText("1. 이대로 열면 놓치기 쉬운 약점", 436, 364);
+    ctx.fillText("1. 예상 수익 · 일정 점검", 436, 364);
     cr.items.forEach((it, idx) => {
       const y = 408 + idx * 50;
       ctx.fillStyle = it.sev === "danger" ? "#B93222" : it.sev === "warn" ? "#8A5D00" : "#176346";
       ctx.font = "800 17px Pretendard, sans-serif";
-      ctx.fillText(`[${it.sev === "danger" ? "위험" : it.sev === "warn" ? "주의" : "통과"}]`, 436, y);
+      ctx.fillText(`[${it.sev === "danger" ? "조정" : it.sev === "warn" ? "확인" : "안정"}]`, 436, y);
       ctx.fillStyle = "#141413"; ctx.font = "700 16px Pretendard, sans-serif";
       ctx.fillText(it.title.slice(0, 26), 500, y);
       ctx.fillStyle = "#5A5852"; ctx.font = "500 14px Pretendard, sans-serif";
@@ -1789,7 +1791,7 @@ table.dm-table {
     ctx.fillStyle = "#FFFFFF"; ctx.fillRect(48, 690, W - 96, 310);
     ctx.strokeRect(48, 690, W - 96, 310);
     ctx.fillStyle = "#141413"; ctx.font = "800 21px Pretendard, sans-serif";
-    ctx.fillText(`2. 오픈일 기준 일정표 (오픈 목표: ${rm.openStr})`, 72, 730);
+    ctx.fillText(`2. 예상 제작 일정표 (오픈 목표: ${rm.openStr})`, 72, 730);
     rm.steps.forEach((s, idx) => {
       const y = 768 + idx * 32;
       ctx.fillStyle = s.late ? "#B93222" : s.done ? "#176346" : "#141413";
