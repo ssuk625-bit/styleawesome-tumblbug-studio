@@ -831,7 +831,7 @@ table.dm-table {
         <button type="button" class="chip" data-cat="leather">리얼 가죽(200~)</button>
         <button type="button" class="chip" data-cat="knit">니트 · 가디건</button>
         <button type="button" class="chip" data-cat="woven">바지 · 셔츠</button>
-        <button type="button" class="chip" data-cat="doll">봉제 인형</button>
+        <button type="button" class="chip" data-cat="doll">봉제 인형(300~)</button>
         <button type="button" class="chip" data-cat="socks">양말(300~)</button>
         <button type="button" class="chip" data-cat="etc">기타 의류·소품</button>
       </div>
@@ -1143,14 +1143,14 @@ table.dm-table {
     },
     doll: {
       label: "봉제 인형", unit: "개", factory: "청도",
-      moq: 100, stdQty: 200, defaultPrice: 29000, unitBase: 6000, shipUnit: 3500, sampleFee: 500000, discountPer100: 350, leadDays: 70,
+      moq: 300, stdQty: 500, defaultPrice: 29000, unitBase: 6000, shipUnit: 3500, sampleFee: 500000, discountPer100: 350, leadDays: 70,
       amateur: [
-        "샘플비(50만 원)가 100개 기준 개당 5,000원 비중임을 함께 고려합니다.",
+        "봉제 인형은 최소 300개부터 진행하며 500개부터 기본 단가가 적용됩니다.",
         "자수 · 패치 · 프린트 등 로고 표현 방식을 먼저 정하면 일정이 안정적입니다.",
         "종이택 · 패키지 · 통관비(D/O·창고료)도 초기 예산에 포함하면 정확합니다."
       ],
       pro: [
-        "패턴 · 봉제 수정은 1차 샘플에서 마무리하고 로고 방식을 먼저 확정합니다.",
+        "최소 300개 · 기본 500개 기준으로 수량을 잡아 개당 원가를 효율적으로 맞춥니다.",
         "종이택 · 포장재는 공장 마감일보다 최소 10일 앞당겨 입고합니다.",
         "통관비 · 국내 용차비 · KC 안전인증 여부를 초반 예산에 함께 반영합니다."
       ],
@@ -1268,11 +1268,12 @@ table.dm-table {
   function calcScenario(catKey, qtyInput, priceInput) {
     const info = CATS[catKey];
     const moq = info.moq || 100;
+    const stdQty = info.stdQty || 200;
     const qty = Math.max(moq, qtyInput);
     const price = Math.max(5000, priceInput);
-    const isSmall = qty < 200 && moq < 200;
+    const isSmall = qty < stdQty && moq < stdQty;
     const smallMult = isSmall ? 1.20 : 1.0;
-    const steps = Math.max(0, (qty - 200) / 100);
+    const steps = Math.max(0, (qty - stdQty) / 100);
     const disc = info.discountPer100 || 0;
     const ratioFloor = info.costRatio ? Math.round(price * info.costRatio) : 0;
     const baseUnit = Math.max(info.unitBase, ratioFloor);
@@ -1323,13 +1324,16 @@ table.dm-table {
     qEl.min = String(info.moq);
     if (Number(qEl.value) < info.moq) qEl.value = String(info.moq);
     if (currentCat === "socks") {
-      el("qtyLabel").textContent = "제작 수량 (디자인별 300켤레~)";
+      el("qtyLabel").textContent = "제작 수량 (500켤레부터 기본 단가 · 최소 300켤레)";
+      el("qtyTicks").innerHTML = "<span>300</span><span>500</span><span>750</span><span>1,000</span>";
+    } else if (currentCat === "doll") {
+      el("qtyLabel").textContent = "제작 수량 (500개부터 기본 단가 · 최소 300개)";
       el("qtyTicks").innerHTML = "<span>300</span><span>500</span><span>750</span><span>1,000</span>";
     } else if (info.moq >= 200) {
       el("qtyLabel").textContent = "제작 수량 (리얼 가죽 200장~)";
       el("qtyTicks").innerHTML = "<span>200</span><span>400</span><span>700</span><span>1,000</span>";
     } else {
-      el("qtyLabel").textContent = `제작 수량 (200${info.unit}부터 기본 단가 · 소량 제작 가능)`;
+      el("qtyLabel").textContent = `제작 수량 (${info.stdQty}${info.unit}부터 기본 단가 · 소량 제작 가능)`;
       el("qtyTicks").innerHTML = "<span>100</span><span>200</span><span>500</span><span>1,000</span>";
     }
   }
@@ -1389,14 +1393,15 @@ table.dm-table {
     }
 
     // 2. Small quantity note
+    const stdQ = c.info.stdQty || 200;
     if (c.isSmall) {
-      const reg = calcScenario(c.catKey, 200, c.price);
+      const reg = calcScenario(c.catKey, stdQ, c.price);
       const unitSave = c.unit - reg.unit;
       items.push({
         sev: "warn", scorePenalty: 12,
         title: "소량 제작 단가가 적용되는 구간이에요",
-        body: `200${c.info.unit} 이상부터 기본 단가가 적용됩니다. ${200 - c.qty}${c.info.unit}만 더 모으면 소량 제작 비용 차이 없이 진행할 수 있어요.`,
-        impact: `200${c.info.unit} 기본 단가 대비 개당 약 ${fmt(unitSave)} 차이`
+        body: `${stdQ}${c.info.unit} 이상부터 기본 단가가 적용됩니다. ${stdQ - c.qty}${c.info.unit}만 더 모으면 소량 제작 비용 차이 없이 진행할 수 있어요.`,
+        impact: `${stdQ}${c.info.unit} 기본 단가 대비 개당 약 ${fmt(unitSave)} 차이`
       });
     } else {
       items.push({
@@ -1491,12 +1496,13 @@ table.dm-table {
       };
     }
     if (c.isSmall) {
-      const reg = calcScenario(c.catKey, 200, c.price);
+      const stdQ = c.info.stdQty || 200;
+      const reg = calcScenario(c.catKey, stdQ, c.price);
       return {
-        title: `수량을 200${c.info.unit}으로 맞추기 (기본 단가 적용)`,
-        desc: `200${c.info.unit}부터 기본 단가가 적용돼 예상 순수익이 ${fmtSigned(reg.profit - c.profit)} 늘어납니다.`,
-        btn: `200${c.info.unit} 적용`,
-        action: () => { el("inQty").value = "200"; render(); showToast(`200${c.info.unit} 기본 단가 구간으로 맞췄어요!`); }
+        title: `수량을 ${stdQ}${c.info.unit}으로 맞추기 (기본 단가 적용)`,
+        desc: `${stdQ}${c.info.unit}부터 기본 단가가 적용돼 예상 순수익이 ${fmtSigned(reg.profit - c.profit)} 늘어납니다.`,
+        btn: `${stdQ}${c.info.unit} 적용`,
+        action: () => { el("inQty").value = String(stdQ); render(); showToast(`${stdQ}${c.info.unit} 기본 단가 구간으로 맞췄어요!`); }
       };
     }
     if (rm.steps.some(s => s.late)) {
