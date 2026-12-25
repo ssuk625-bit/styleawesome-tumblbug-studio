@@ -262,7 +262,27 @@ body { padding-bottom: calc(82px + env(safe-area-inset-bottom)); }
   display: none;
 }
 .photo-stage.has-img .photo-re { display: block; }
-.file-overlay { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+.sr-file { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+.price-direct {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.price-direct input[type="number"] {
+  width: 112px;
+  min-height: 32px;
+  padding: 4px 8px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  font-weight: 700;
+  text-align: right;
+}
+.price-direct input[type="number"]:focus { outline: none; border-color: var(--ink); }
+.price-direct span { font-size: 12px; color: var(--ink-muted); font-weight: 700; }
 
 .pv-meta { margin-top: 10px; }
 .pv-title { font-size: 14.5px; font-weight: 800; margin: 0; letter-spacing: -0.02em; }
@@ -759,16 +779,16 @@ table.dm-table {
         </div>
       </div>
 
-      <div class="photo-stage" id="photoStage">
+      <label class="photo-stage" id="photoStage" for="photoInput">
         <span class="photo-tag" id="pvCat">자켓 · 점퍼</span>
         <img id="pvImg" alt="제품 미리보기">
         <div class="photo-empty">
           <strong>사진 · 도안 올리기 (전체 표시)</strong>
-          <span>JPG · PNG · 캡처 (HEIC는 웹 버전 자동 변환)</span>
+          <span>눌러서 앨범 사진 선택 (JPG · PNG · WEBP)</span>
         </div>
         <span class="photo-re">바꾸기</span>
-        <input type="file" id="photoInput" class="file-overlay" accept="image/*,.heic,.heif" aria-label="제품 사진 업로드">
-      </div>
+      </label>
+      <input type="file" id="photoInput" class="sr-file" accept="image/*" aria-label="제품 사진 업로드">
       <div class="alert-box" id="photoAlert"></div>
 
       <div class="pv-meta">
@@ -823,9 +843,16 @@ table.dm-table {
           <div class="ticks" id="qtyTicks"><span>100</span><span>200</span><span>500</span><span>1,000</span></div>
         </div>
         <div class="field">
-          <label for="inPrice"><span>예상 후원가</span><span class="val" id="priceText">129,000원</span></label>
-          <input type="range" id="inPrice" min="5000" max="800000" step="1000" value="129000">
-          <div class="ticks"><span>5,000</span><span>400,000</span><span>800,000</span></div>
+          <label for="inPrice">
+            <span>예상 후원가</span>
+            <span class="price-direct">
+              <input type="number" id="inPriceNum" min="5000" max="500000" step="1000" value="129000" inputmode="numeric" aria-label="예상 후원가 직접 입력">
+              <span>원</span>
+              <span class="val" id="priceText" style="display:none;">129,000원</span>
+            </span>
+          </label>
+          <input type="range" id="inPrice" min="5000" max="500000" step="1000" value="129000">
+          <div class="ticks" id="priceTicks"><span>5,000</span><span>250,000</span><span>500,000</span></div>
         </div>
       </div>
 
@@ -1266,8 +1293,28 @@ table.dm-table {
     // Safe price for ~22% net margin (approx at current qty)
     const fixedPerUnit = sampleVat / qty;
     const safeRaw = (unit + info.shipUnit + fixedPerUnit) / (1 - (1 / 11) - 0.10 - 0.10 - 0.22);
-    const safePrice = Math.min(800000, Math.max(price, Math.ceil(safeRaw / 1000) * 1000));
+    const safePrice = Math.min(500000, Math.max(price, Math.ceil(safeRaw / 1000) * 1000));
     return { info, catKey, moq, qty, isSmall, price, unit, total, prod, vat, fee, ship, mkt, sample, sampleVat, profit, margin, contribPerUnit, bep, safePrice };
+  }
+
+  function syncPriceBounds() {
+    const pEl = el("inPrice");
+    const nEl = el("inPriceNum");
+    let min = 5000, max = 500000, step = 1000;
+    let ticks = ["5,000", "250,000", "500,000"];
+    if (currentCat === "socks") {
+      min = 5000; max = 50000; step = 500;
+      ticks = ["5,000", "25,000", "50,000"];
+    } else if (currentCat === "doll") {
+      min = 5000; max = 100000; step = 1000;
+      ticks = ["5,000", "50,000", "100,000"];
+    } else if (currentCat === "knit" || currentCat === "woven") {
+      min = 10000; max = 250000; step = 1000;
+      ticks = ["10,000", "130,000", "250,000"];
+    }
+    pEl.min = String(min); pEl.max = String(max); pEl.step = String(step);
+    nEl.min = String(min); nEl.max = "500000"; nEl.step = String(step);
+    el("priceTicks").innerHTML = ticks.map(t => `<span>${t}</span>`).join("");
   }
 
   function syncQtyBounds() {
@@ -1594,6 +1641,9 @@ table.dm-table {
     // Controls labels
     el("qtyText").textContent = c.qty.toLocaleString("ko-KR") + c.info.unit;
     el("priceText").textContent = fmt(c.price);
+    if (document.activeElement !== el("inPriceNum")) {
+      el("inPriceNum").value = String(c.price);
+    }
     el("unitCostPill").textContent = `예상 원가 ${fmt(c.unit)}${c.isSmall ? " (소량 기준)" : ""}`;
 
     // Engine 1: Critic
@@ -1684,8 +1734,10 @@ table.dm-table {
       btn.addEventListener("click", () => {
         currentCat = m.cat;
         syncQtyBounds();
+        syncPriceBounds();
         el("inFabric").value = m.fabric;
         el("inPrice").value = String(m.price);
+        el("inPriceNum").value = String(m.price);
         el("inTitle").value = m.title;
         document.querySelectorAll(".model-card").forEach(x => x.classList.toggle("active", x.dataset.key === m.key));
         const img = el("pvImg");
@@ -1719,16 +1771,30 @@ table.dm-table {
         const converted = await window.heic2any({ blob: file, toType: "image/jpeg", quality: 0.9 });
         target = Array.isArray(converted) ? converted[0] : converted;
       }
-      const url = URL.createObjectURL(target);
       const img = el("pvImg");
-      img.onload = () => {
-        uploadedImgObj = img;
-        el("photoStage").classList.add("has-img");
-        showToast("사진을 전체 비율로 반영했어요!");
+      const showImg = (src) => {
+        img.onload = () => {
+          uploadedImgObj = img;
+          el("photoStage").classList.add("has-img");
+          alertBox.style.display = "none";
+          showToast("사진을 전체 비율로 반영했어요!");
+        };
+        img.onerror = () => {
+          alertBox.textContent = "이 사진 형식은 바로 표시하지 못했어요. 화면 캡처(JPG/PNG)로 올려 주세요.";
+          alertBox.style.display = "block";
+        };
+        img.src = src;
       };
-      img.src = url;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        if (ev.target && ev.target.result) showImg(ev.target.result);
+      };
+      reader.onerror = () => {
+        showImg(URL.createObjectURL(target));
+      };
+      reader.readAsDataURL(target);
     } catch (err) {
-      alertBox.innerHTML = "사진 변환 중 오류가 발생했습니다. 다른 사진으로 시도해 주세요.";
+      alertBox.textContent = "사진을 불러오지 못했어요. JPG·PNG 캡처로 다시 시도해 주세요.";
       alertBox.style.display = "block";
     }
   }
@@ -1841,7 +1907,9 @@ table.dm-table {
     btn.addEventListener("click", () => {
       currentCat = btn.dataset.cat;
       syncQtyBounds();
+      syncPriceBounds();
       el("inPrice").value = String(CATS[currentCat].defaultPrice);
+      el("inPriceNum").value = String(CATS[currentCat].defaultPrice);
       render();
     });
   });
@@ -1859,6 +1927,15 @@ table.dm-table {
     });
   });
   ["inQty", "inPrice", "inFabric", "inBrand", "inTitle"].forEach(id => el(id).addEventListener("input", render));
+  el("inPriceNum").addEventListener("input", () => {
+    const raw = Number(el("inPriceNum").value);
+    if (!Number.isFinite(raw) || raw < 5000) return;
+    const clamped = Math.min(500000, Math.round(raw));
+    const pEl = el("inPrice");
+    if (clamped > Number(pEl.max)) pEl.max = String(clamped);
+    pEl.value = String(clamped);
+    render();
+  });
   el("inOpenDate").addEventListener("change", () => {
     localStorage.setItem("sa_pf_open_date", el("inOpenDate").value);
     render();
@@ -1873,6 +1950,7 @@ table.dm-table {
 
   initModelGallery();
   syncQtyBounds();
+  syncPriceBounds();
   applyViewFilter();
   render();
 })();
