@@ -778,6 +778,9 @@ table.dm-table {
           <div class="kpi-v" id="kDays">D-70</div>
         </div>
       </div>
+      <div style="font-size:11.5px;color:var(--ink-muted);margin:6px 0 10px 2px;line-height:1.45;">
+        ※ 제작 수량 <strong>100% 전량 후원</strong> 기준 예상치입니다. (일부만 판매 시 수익은 달라집니다)
+      </div>
 
       <label class="photo-stage" id="photoStage" for="photoInput">
         <span class="photo-tag" id="pvCat">자켓 · 점퍼</span>
@@ -804,7 +807,10 @@ table.dm-table {
         </div>
       </div>
 
-      <div class="proof-strip" aria-label="성수드래곤 실제 텀블벅 실적">
+      <div style="font-size:11.5px;color:var(--ink-muted);margin:10px 0 4px 2px;font-weight:600;">
+        참고 사례 · 성수드래곤 기존 펀딩 실적 (현재 프로젝트와 별개)
+      </div>
+      <div class="proof-strip" aria-label="성수드래곤 기존 텀블벅 실적">
         <div class="proof-item"><strong>3,154만</strong><span>실제 누적</span></div>
         <div class="proof-item"><strong>3,011%</strong><span>2차 달성</span></div>
         <div class="proof-item"><strong>214명</strong><span>후원자</span></div>
@@ -1353,9 +1359,10 @@ table.dm-table {
       return { id, off, dateLabel: fmtShortDate(dt), dLabel: off === 0 ? "D-DAY" : `D-${off}`, name, tip, late: !done && diff < 0, done };
     };
     const steps = [
-      mk("s1", 63, "1. 샘플 기간 (약 2~3주)", "소재 상담 · 초기 샘플 제작 및 수정 확인."),
-      mk("s2", 35, "2. QC OK 후 본생산 기간", "본생산 진행 · 품질 검수 · 패키지 작업."),
-      mk("s3", 0,  "3. 펀딩 오픈 준비 · 오픈", "촬영용 샘플 확정 및 텀블벅 오픈.")
+      mk("s1", 63, "1. 샘플 기간 (완료 목표)", "소재 상담 · 초기 샘플 제작 및 수정 완료 목표일."),
+      mk("s2", 42, "2. 촬영용 샘플 확인 (마감)", "상세페이지·홍보 촬영용 샘플 최종 확인 마감일."),
+      mk("s3", 14, "3. QC OK 후 본생산 (출고 목표)", "본생산 진행 · 품질 검수 · 포장 출고 목표일."),
+      mk("s4", 0,  "4. 펀딩 오픈 (오픈일)", "텀블벅 프로젝트 공개 및 후원 접수 시작일.")
     ];
     return { openStr, daysLeft, steps };
   }
@@ -1450,25 +1457,33 @@ table.dm-table {
     const stdQ = c.info.stdQty || 200;
     if (c.isSmall) {
       const reg = calcScenario(c.catKey, stdQ, c.price);
-      return {
-        title: `제작 수량을 ${stdQ}${c.info.unit}으로 늘리기 (기본 단가 적용)`,
-        desc: `${stdQ}${c.info.unit}부터 기본 단가가 적용돼 예상 순수익이 ${fmtSigned(reg.profit - c.profit)} 늘어납니다.`,
-        btn: `${stdQ}${c.info.unit} 적용`,
-        action: () => { el("inQty").value = String(stdQ); render(); showToast(`${stdQ}${c.info.unit} 기본 단가 구간으로 맞췄어요!`); }
-      };
+      if (reg.profit > c.profit) {
+        return {
+          title: `제작 수량을 ${stdQ}${c.info.unit}으로 늘리기 (기본 단가 적용)`,
+          desc: `전량 후원 기준 ${stdQ}${c.info.unit}부터 기본 단가가 적용돼 예상 순수익이 ${fmtSigned(reg.profit - c.profit)} 개선됩니다.`,
+          btn: `${stdQ}${c.info.unit} 적용`,
+          action: () => { el("inQty").value = String(stdQ); render(); showToast(`${stdQ}${c.info.unit} 기본 단가 구간으로 맞췄어요!`); }
+        };
+      }
     }
     if (c.profit < 0 || c.margin < 15) {
       const maxQ = Number(el("inQty").max) || 1000;
       const nextQ = Math.min(maxQ, c.qty + 100);
-      if (nextQ > c.qty) {
-        const grown = calcScenario(c.catKey, nextQ, c.price);
+      const grown = nextQ > c.qty ? calcScenario(c.catKey, nextQ, c.price) : null;
+      if (grown && grown.profit > c.profit) {
         return {
           title: `제작 수량을 ${nextQ}${c.info.unit}으로 늘리기`,
-          desc: `${c.qty}${c.info.unit} → ${nextQ}${c.info.unit}으로 늘리면 단가가 내려가 순수익이 ${fmtSigned(grown.profit - c.profit)} 개선됩니다.`,
+          desc: `전량 후원 기준 ${c.qty}${c.info.unit} → ${nextQ}${c.info.unit} 조정 시 순수익이 ${fmtSigned(grown.profit - c.profit)} 개선됩니다.`,
           btn: `${nextQ}${c.info.unit} 적용`,
           action: () => { el("inQty").value = String(nextQ); render(); showToast(`제작 수량을 ${nextQ}${c.info.unit}으로 늘렸어요!`); }
         };
       }
+      return {
+        title: "현재 후원가 · 수량 조합 재점검 권장",
+        desc: "현재 후원가에서는 수량을 늘릴수록 손실이 커질 수 있어요. 후원가·소재·사양을 함께 조정해 보세요.",
+        btn: "상담 시 점검",
+        action: () => showToast("상담 시 소재·사양과 적정 후원가를 함께 맞춰 드릴게요!")
+      };
     }
     if (rm.steps.some(s => s.late)) {
       const safeDate = toISO(new Date(today.getTime() + c.info.leadDays * 86400000));
@@ -1529,7 +1544,7 @@ table.dm-table {
         conc.innerHTML = `<strong>결론: 현재가(A안) 유지</strong> — 이미 안전 마진선(22%+)을 확보했습니다. 올리지 말고 전환율에 집중하세요.`;
         applyBtn.classList.add("hidden");
       } else {
-        conc.innerHTML = `<strong>결론: B안(${fmt(b.price)}) 추천</strong> — 얼리버드는 A안으로 미끼를 두고, 본 리워드는 B안으로 올려 순수익 <strong>${fmtSigned(b.profit - a.profit)}</strong> 방어하세요.`;
+        conc.innerHTML = `<strong>참고 비교: B안(${fmt(b.price)})</strong> — 얼리버드는 A안으로 두고 본 리워드는 B안으로 구성하면 예상 순수익이 <strong>${fmtSigned(b.profit - a.profit)}</strong> 여유로워집니다. (전량 후원 기준)`;
         applyBtn.textContent = `${fmt(b.price)} 적용`;
         applyBtn.classList.remove("hidden");
         lastDmAction = () => { el("inPrice").value = String(b.price); render(); showToast(`안전가 ${fmt(b.price)} 적용 완료!`); };
@@ -1538,12 +1553,12 @@ table.dm-table {
       table.innerHTML = `
         <thead><tr><th>비교 기준</th><th>A. 스와치 먼저 확인</th><th>B. 바로 1차 QC 진행</th></tr></thead>
         <tbody>
-          <tr><td class="k">우선순위</td><td class="win">원사·터치·컬러 오차 0%</td><td>시간 단축 최우선</td></tr>
+          <tr><td class="k">우선순위</td><td class="win">원사·터치·컬러 사전 확인</td><td>시간 단축 최우선</td></tr>
           <tr><td class="k">장점 · 유의점</td><td class="win">재작업 가능성을 크게 줄임 (약 7~10일 소요)</td><td>수정 필요 시 일정이 길어질 수 있음</td></tr>
           <tr><td class="k">비교 포인트</td><td>초기 약 1주 여유 필요</td><td>수정 발생 시 촬영·오픈 일정 영향</td></tr>
           <tr><td class="k">장기 결과</td><td class="win">기준서 확보로 리오더 품질 일정</td><td>공장·담당자 바뀔 때마다 흔들림</td></tr>
         </tbody>`;
-      conc.innerHTML = `<strong>결론: A안(선 스와치) 압승</strong> — 신규 원사·원단이면 돌아가는 것 같아도 스와치로 확정하는 게 결국 <strong>가장 빠르고 쌉니다.</strong>`;
+      conc.innerHTML = `<strong>권장: A안(선 스와치 확인)</strong> — 신규 원사·원단이면 스와치를 먼저 확인하는 편이 재작업 위험과 비용을 줄이는 데 유리합니다.`;
       applyBtn.classList.add("hidden");
     }
   }
@@ -1855,9 +1870,9 @@ table.dm-table {
     ctx.fillStyle = "#FCF1EF"; ctx.fillRect(48, 1026, W - 96, 98);
     ctx.strokeStyle = "#F0CFCB"; ctx.strokeRect(48, 1026, W - 96, 98);
     ctx.fillStyle = "#B93222"; ctx.font = "800 17px Pretendard, sans-serif";
-    ctx.fillText("※ 임의 예시 가격 안내", 72, 1060);
+    ctx.fillText("※ 원가 · 단가 기준 안내 (일반 단가 참고용)", 72, 1060);
     ctx.fillStyle = "#141413"; ctx.font = "500 16px Pretendard, sans-serif";
-    ctx.fillText("실제 단가·납기는 원단 확정 + 샘플비 입금 후 샘플 확인 단계에서 최종 확정됩니다.", 72, 1090);
+    ctx.fillText("각 원단·디자인·스타일·디테일(수량·납기)에 따라 원가는 현저히 차이 날 수 있습니다.", 72, 1090);
 
     ctx.fillStyle = "#141413"; ctx.font = "800 20px Pretendard, sans-serif";
     ctx.fillText("스타일 어썸 (STYLE AWESOME) · 모엘리 (MOELLI)", 48, 1180);
@@ -1877,7 +1892,18 @@ table.dm-table {
   // Events
   document.querySelectorAll("#catChips .chip").forEach(btn => {
     btn.addEventListener("click", () => {
+      const prevCat = currentCat;
       currentCat = btn.dataset.cat;
+      if (prevCat !== currentCat) {
+        const curSrc = el("pvImg").getAttribute("src") || "";
+        if (curSrc.includes("models/")) {
+          el("pvImg").removeAttribute("src");
+          el("photoStage").classList.remove("has-img");
+          el("inFabric").value = "";
+          el("inTitle").value = "";
+          document.querySelectorAll(".model-card").forEach(mc => mc.classList.remove("active"));
+        }
+      }
       syncQtyBounds();
       syncPriceBounds();
       el("inPrice").value = String(CATS[currentCat].defaultPrice);
