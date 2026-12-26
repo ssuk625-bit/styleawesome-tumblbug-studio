@@ -412,6 +412,19 @@ input[type="range"]::-webkit-slider-thumb {
   font-size: 10.5px;
   color: var(--ink-soft);
 }
+.ticks.ticks-exact {
+  display: block;
+  position: relative;
+  height: 15px;
+}
+.ticks.ticks-exact span {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.ticks.ticks-exact span.first { transform: none; left: 0; }
+.ticks.ticks-exact span.last { transform: translateX(-100%); left: 100%; }
 
 /* Collapsible model picker */
 details.compact {
@@ -1332,26 +1345,40 @@ table.dm-table {
     el("priceTicks").innerHTML = ticks.map(t => `<span>${t}</span>`).join("");
   }
 
+  function renderExactTicks(targetId, min, max, vals) {
+    const html = vals.map((v, i) => {
+      const pct = max === min ? 0 : ((v - min) / (max - min)) * 100;
+      const cls = i === 0 ? "first" : i === vals.length - 1 ? "last" : "";
+      const style = cls ? "" : ` style="left:${pct.toFixed(1)}%"`;
+      return `<span class="${cls}"${style}>${v.toLocaleString("ko-KR")}</span>`;
+    }).join("");
+    const node = el(targetId);
+    node.classList.add("ticks-exact");
+    node.innerHTML = html;
+  }
+
   function syncQtyBounds() {
     const info = CATS[currentCat];
     const qEl = el("inQty");
-    qEl.min = String(info.moq);
-    if (Number(qEl.value) < info.moq) qEl.value = String(info.moq);
+    const min = info.moq;
+    const max = 1000;
+    qEl.min = String(min);
+    qEl.value = String(min);
     if (currentCat === "socks") {
       el("qtyLabel").textContent = "제작 수량 (기본 500켤레 · 최소 300켤레 추가비용)";
-      el("qtyTicks").innerHTML = "<span>300</span><span>500</span><span>750</span><span>1,000</span>";
+      renderExactTicks("qtyTicks", min, max, [300, 500, 750, 1000]);
     } else if (currentCat === "doll") {
       el("qtyLabel").textContent = "제작 수량 (기본 500개 · 최소 300개 추가비용)";
-      el("qtyTicks").innerHTML = "<span>300</span><span>500</span><span>750</span><span>1,000</span>";
+      renderExactTicks("qtyTicks", min, max, [300, 500, 750, 1000]);
     } else if (currentCat === "knit") {
       el("qtyLabel").textContent = "제작 수량 (1컬러 150장 · 2컬러 컬러당 100장)";
-      el("qtyTicks").innerHTML = "<span>150</span><span>200</span><span>500</span><span>1,000</span>";
+      renderExactTicks("qtyTicks", min, max, [150, 200, 500, 1000]);
     } else if (info.moq >= 200) {
       el("qtyLabel").textContent = `제작 수량 (${info.label} 200${info.unit}~)`;
-      el("qtyTicks").innerHTML = "<span>200</span><span>400</span><span>700</span><span>1,000</span>";
+      renderExactTicks("qtyTicks", min, max, [200, 400, 700, 1000]);
     } else {
       el("qtyLabel").textContent = `제작 수량 (기본 ${info.stdQty}${info.unit} · 최소 100${info.unit} 추가비용)`;
-      el("qtyTicks").innerHTML = "<span>100</span><span>200</span><span>500</span><span>1,000</span>";
+      renderExactTicks("qtyTicks", min, max, [100, 200, 500, 1000]);
     }
   }
 
