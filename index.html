@@ -783,7 +783,7 @@ table.dm-table {
       </div>
 
       <label class="photo-stage" id="photoStage" for="photoInput">
-        <span class="photo-tag" id="pvCat">자켓 · 점퍼</span>
+        <span class="photo-tag" id="pvCat">고급 코트</span>
         <img id="pvImg" alt="제품 미리보기">
         <div class="photo-empty">
           <strong>사진 · 도안 올리기</strong>
@@ -825,8 +825,8 @@ table.dm-table {
       </div>
 
       <div class="chip-grid" id="catChips">
-        <button type="button" class="chip" data-cat="coat">고급 코트</button>
-        <button type="button" class="chip active" data-cat="jacket">자켓 · 점퍼</button>
+        <button type="button" class="chip active" data-cat="coat">고급 코트</button>
+        <button type="button" class="chip" data-cat="jacket">자켓 · 점퍼</button>
         <button type="button" class="chip" data-cat="faux_mustang">인조무스탕(200~)</button>
         <button type="button" class="chip" data-cat="leather">리얼 가죽(200~)</button>
         <button type="button" class="chip" data-cat="knit">니트 · 가디건(150~)</button>
@@ -846,12 +846,12 @@ table.dm-table {
           <label for="inPrice">
             <span>예상 후원가</span>
             <span class="price-direct">
-              <input type="number" id="inPriceNum" min="5000" max="500000" step="1000" value="129000" inputmode="numeric" aria-label="예상 후원가 직접 입력">
+              <input type="number" id="inPriceNum" min="5000" max="500000" step="1000" value="198000" inputmode="numeric" aria-label="예상 후원가 직접 입력">
               <span>원</span>
-              <span class="val" id="priceText" style="display:none;">129,000원</span>
+              <span class="val" id="priceText" style="display:none;">198,000원</span>
             </span>
           </label>
-          <input type="range" id="inPrice" min="5000" max="500000" step="1000" value="129000">
+          <input type="range" id="inPrice" min="5000" max="500000" step="1000" value="198000">
           <div class="ticks" id="priceTicks"><span>5,000</span><span>250,000</span><span>500,000</span></div>
         </div>
       </div>
@@ -1041,7 +1041,7 @@ table.dm-table {
   const CATS = {
     coat: {
       label: "고급 코트", unit: "장", factory: "대련 · 단동",
-      moq: 100, stdQty: 200, defaultPrice: 239000, unitBase: 102000, shipUnit: 7000, sampleFee: 400000, discountPer100: 2000, leadDays: 77,
+      moq: 100, stdQty: 200, defaultPrice: 198000, unitBase: 102000, shipUnit: 7000, sampleFee: 400000, discountPer100: 2000, leadDays: 77,
       amateur: [
         "울 혼용률과 중량(g/yd)을 안 적고 사진만 보여 주며 견적을 묻습니다.",
         "겨울 코트 배송비·박스 부피를 일반 의류와 같게 잡습니다.",
@@ -1251,7 +1251,7 @@ table.dm-table {
     return `${d.getMonth() + 1}/${d.getDate()}`;
   }
 
-  let currentCat = "jacket";
+  let currentCat = "coat";
   let currentDm = "qty";
   let currentRmMode = localStorage.getItem("sa_pf_rm_mode") === "post" ? "post" : "pre";
   let currentView = "all";
