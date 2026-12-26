@@ -824,7 +824,7 @@ table.dm-table {
         <span class="pill neutral" id="unitCostPill">일반 단가 기준</span>
       </div>
       <div class="disclaimer" style="margin:0 0 12px 0;padding:10px 12px;font-size:12.5px;">
-        <strong>※ 꼭 확인하세요</strong> · 각 <strong>디자인 스타일과 디테일</strong>(원단 · 수량 · 납기 포함)에 따라 원가는 <strong>현저하게 차이 날 수 있습니다.</strong>
+        <strong>※ 꼭 확인하세요</strong> · 각 <strong>원단 · 디자인 · 스타일 · 디테일</strong>(수량 · 납기 포함)에 따라 원가는 <strong>현저하게 차이 날 수 있습니다.</strong>
       </div>
 
       <div class="chip-grid" id="catChips">
@@ -995,7 +995,7 @@ table.dm-table {
       </details>
 
       <div class="disclaimer">
-        <strong>※ 원가 · 단가 기준 안내</strong> · 지금 보여 드리는 현황표는 보기 쉽게 <strong>일반적인 기준 단가</strong>로 적용한 참고용입니다. <strong>각 디자인 스타일과 디테일</strong>을 비롯해 <strong>원단 · 수량 · 납기</strong> 등에 따라 원가는 <strong>현저하게 차이 날 수 있으며</strong>, 최종 견적은 <strong>원단 확정 + 샘플비 입금 후 샘플 확인</strong> 단계에서 확정됩니다. (별도 디자인 제안 미포함)
+        <strong>※ 원가 · 단가 기준 안내</strong> · 지금 보여 드리는 현황표는 보기 쉽게 <strong>일반적인 기준 단가</strong>로 적용한 참고용입니다. <strong>각 원단 · 디자인 · 스타일 · 디테일</strong>(수량 · 납기 포함)에 따라 원가는 <strong>현저하게 차이 날 수 있으며</strong>, 최종 견적은 <strong>원단 확정 + 샘플비 입금 후 샘플 확인</strong> 단계에서 확정됩니다. (별도 디자인 제안 미포함)
       </div>
 
       <div class="actions">
@@ -1555,7 +1555,7 @@ table.dm-table {
       `• 예상 현실 순수익: ${fmtSigned(c.profit)} (${c.margin.toFixed(1)}%)`,
       `• 오픈 예정일: ${rm.openStr} (D-${rm.daysLeft})`,
       topWeak ? `• 먼저 살펴볼 점: ${topWeak.title}` : `• 먼저 살펴볼 점: 현재 큰 조정 사항 없음`,
-      `※ 이 현황표는 보기 쉽게 일반적인 기준 단가로 적용한 참고용이며, 실제 원가는 원단 · 수량 · 납기 · 스타일 디테일 등에 따라 현저하게 차이 날 수 있습니다. (소재 확정 + 샘플비 ${fmt(c.sample)}, VAT별도 입금 후 최종 확정)`,
+      `※ 이 현황표는 보기 쉽게 일반적인 기준 단가로 적용한 참고용이며, 각 원단 · 디자인 · 스타일 · 디테일(수량 · 납기 포함)에 따라 원가는 현저하게 차이 날 수 있습니다. (소재 확정 + 샘플비 ${fmt(c.sample)}, VAT별도 입금 후 최종 확정)`,
       `• 문의: 스타일 어썸 대표 김성수 / 010-3346-2142 / ssuk625@gmail.com`
     ].join("\n");
   }
