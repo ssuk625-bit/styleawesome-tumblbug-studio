@@ -762,7 +762,7 @@ table.dm-table {
 
       <div class="kpi-row">
         <div class="kpi">
-          <div class="kpi-k">예상 순수익</div>
+          <div class="kpi-k">예상 순수익 <span style="font-weight:500;">(전량·참고용)</span></div>
           <div class="kpi-v" id="kProfit">0원</div>
         </div>
         <div class="kpi">
@@ -878,7 +878,7 @@ table.dm-table {
 
       <details class="compact">
         <summary>
-          <span>대표 모델 12종 선택 · 프로젝트명 편집</span>
+          <span>대표 모델 12종 (전 품목 예시) · 프로젝트명 편집</span>
           <span class="mono" style="font-size:11px;color:var(--ink-soft);">열기/닫기</span>
         </summary>
         <div class="inner">
@@ -955,7 +955,7 @@ table.dm-table {
           <div id="amateurList"></div>
         </div>
         <div class="duel-box pro">
-          <div class="duel-tag">펀딩 성공까지 함께합니다</div>
+          <div class="duel-tag">샘플부터 오픈까지 함께합니다</div>
           <div id="proList"></div>
         </div>
       </div>
@@ -1001,7 +1001,10 @@ table.dm-table {
       </details>
 
       <div class="disclaimer">
-        <strong>※ 원가 · 단가 기준 안내</strong> · 지금 보여 드리는 현황표는 보기 쉽게 <strong>일반적인 기준 단가</strong>로 적용한 참고용입니다. <strong>각 원단 · 디자인 · 스타일 · 디테일</strong>(수량 · 납기 포함)에 따라 원가는 <strong>현저하게 차이 날 수 있으며</strong>, 최종 견적은 <strong>원단 확정 + 샘플비 입금 후 샘플 확인</strong> 단계에서 확정됩니다. (별도 디자인 제안 미포함)
+        <strong>※ 원가 · 샘플비 기준 안내</strong> · 지금 보여 드리는 현황표는 보기 쉽게 <strong>일반적인 기준 단가</strong>로 적용한 참고용입니다. <strong>각 원단 · 디자인 · 스타일 · 디테일</strong>(수량 · 납기 포함)에 따라 원가는 <strong>현저하게 차이 날 수 있습니다.</strong><br>
+        • <strong>최종 단가 · 납기</strong>는 원단 확정 후 <strong>샘플 확인 단계</strong>에서 확정됩니다.<br>
+        • <strong>샘플비 포함 범위</strong>: 패턴 · 가봉 · 원단 소요 · QC(품질 검수) 확인 (별도 디자인 제안 미포함)<br>
+        • <strong>본생산 연계</strong>: 본생산 진행 시 샘플비 처리 방식은 상담 시 안내드립니다.
       </div>
 
       <div class="actions">
@@ -1025,6 +1028,7 @@ table.dm-table {
 <div class="bottom-bar">
   <button type="button" class="btn btn-ink" id="mExportBtn">결과 저장</button>
   <button type="button" class="btn" id="mCopyBtn">요약 복사</button>
+  <a class="btn" href="tel:01033462142" style="text-align:center;">전화 문의</a>
 </div>
 <div class="toast" id="toast"></div>
 
@@ -1356,7 +1360,7 @@ table.dm-table {
       const dt = addDays(openStr, -off);
       const diff = daysBetween(today, toISO(dt));
       const done = localStorage.getItem("sa_pf_rm_" + c.catKey + "_" + id) === "1";
-      return { id, off, dateLabel: fmtShortDate(dt), dLabel: off === 0 ? "D-DAY" : `D-${off}`, name, tip, late: !done && diff < 0, done };
+      return { id, off, dateLabel: fmtShortDate(dt), dLabel: off === 0 ? "오픈일" : `오픈 ${off}일 전`, name, tip, late: !done && diff < 0, done };
     };
     const steps = [
       mk("s1", 63, "1. 샘플 기간 (완료 목표)", "소재 상담 · 초기 샘플 제작 및 수정 완료 목표일."),
@@ -1372,23 +1376,43 @@ table.dm-table {
     const lateCount = rm.steps.filter(s => s.late).length;
     const stdQ = c.info.stdQty || 200;
 
-    // 1. 수익 한 줄 요약 (단가·세부 항목 미노출)
+    // 1. 수익 한 줄 요약 (손실 구간 수량 증가 모순 방지)
     if (c.profit < 0) {
       const targetQ = c.isSmall ? stdQ : Math.min(1000, c.qty + 100);
-      items.push({
-        sev: "danger", scorePenalty: 30,
-        title: "제작 수량을 늘려 보세요",
-        body: `수량을 ${targetQ}${c.info.unit} 이상으로 늘리면 개당 단가가 내려가 수익이 좋아져요.`,
-        impact: `권장 수량: ${targetQ}${c.info.unit} 이상`
-      });
+      const nextScen = targetQ > c.qty ? calcScenario(c.catKey, targetQ, c.price) : null;
+      if (nextScen && nextScen.profit > c.profit) {
+        items.push({
+          sev: "danger", scorePenalty: 35,
+          title: "수익 구조 조정 필요 (수량 확대 검토)",
+          body: `수량을 ${targetQ}${c.info.unit} 이상으로 늘리면 단가가 내려가 손실 폭이 줄어듭니다.`,
+          impact: `권장 수량: ${targetQ}${c.info.unit} 이상`
+        });
+      } else {
+        items.push({
+          sev: "danger", scorePenalty: 40,
+          title: "후원가 · 소재 · 수량 재점검 필요",
+          body: `현재 후원가에서는 개당 제작·진행 비용이 더 높아 수량을 늘릴수록 손실이 커집니다.`,
+          impact: `후원가·사양 재설계 권장`
+        });
+      }
     } else if (c.margin < 15) {
       const targetQ = c.isSmall ? stdQ : Math.min(1000, c.qty + 100);
-      items.push({
-        sev: "warn", scorePenalty: 14,
-        title: "수량을 조금 늘리면 여유로워요",
-        body: `현재 예상 순수익률은 약 ${c.margin.toFixed(1)}%입니다.`,
-        impact: `권장 수량: ${targetQ}${c.info.unit} 이상`
-      });
+      const nextScen = targetQ > c.qty ? calcScenario(c.catKey, targetQ, c.price) : null;
+      if (nextScen && nextScen.profit > c.profit) {
+        items.push({
+          sev: "warn", scorePenalty: 14,
+          title: "수량을 조금 늘리면 여유로워요",
+          body: `현재 예상 순수익률은 약 ${c.margin.toFixed(1)}%입니다.`,
+          impact: `권장 수량: ${targetQ}${c.info.unit} 이상`
+        });
+      } else {
+        items.push({
+          sev: "warn", scorePenalty: 14,
+          title: "여유 마진이 얇은 편이에요",
+          body: `현재 예상 순수익률은 약 ${c.margin.toFixed(1)}%입니다. 후원가나 사양을 함께 검토해 보세요.`,
+          impact: `마진 여유 확보 권장`
+        });
+      }
     } else {
       items.push({
         sev: "ok", scorePenalty: 0,
@@ -1446,8 +1470,10 @@ table.dm-table {
       });
     }
 
-    const totalPenalty = items.reduce((s, it) => s + it.scorePenalty, 0);
-    const score = Math.max(8, Math.min(100, 100 - totalPenalty));
+    const totalPenalty = items.reduce((s, it) => s + it.scorePenalty, 0) + (lateCount * 12);
+    let score = Math.max(8, Math.min(100, 100 - totalPenalty));
+    if (c.profit < 0) score = Math.min(score, 45);
+    if (lateCount > 0 || rm.daysLeft < 0) score = Math.min(score, 65);
     const dangerCount = items.filter(i => i.sev === "danger").length;
     const warnCount = items.filter(i => i.sev === "warn").length;
     return { items, score, dangerCount, warnCount };
@@ -1518,15 +1544,24 @@ table.dm-table {
         <thead><tr><th>비교 기준</th><th>A. 최소 (${qA}${c.info.unit})</th><th>B. 정규 (${qB}${c.info.unit})</th></tr></thead>
         <tbody>
           <tr><td class="k">예상 원가</td><td class="mono">${fmt(a.unit)}</td><td class="mono win">${fmt(b.unit)} (${fmt(a.unit - b.unit)}↓)</td></tr>
-          <tr><td class="k">현실 순수익</td><td class="mono">${fmtSigned(a.profit)}</td><td class="mono ${winB ? "win" : ""}">${fmtSigned(b.profit)}</td></tr>
+          <tr><td class="k">예상 순수익(참고용)</td><td class="mono">${fmtSigned(a.profit)}</td><td class="mono ${winB ? "win" : ""}">${fmtSigned(b.profit)}</td></tr>
           <tr><td class="k">장점 · 유의점</td><td>초기 수요 부담 낮음 · 소량 단가 적용</td><td>자금 계획 필요 · 단가 효율 우수</td></tr>
           <tr><td class="k">비교 포인트</td><td>단가가 조금 높아 수익률이 낮아짐</td><td>남는 수량 판매 계획 함께 준비</td></tr>
           <tr><td class="k">장기 결과</td><td>테스트 후 2차 리오더 유리</td><td>성공 시 브랜드 첫 캐시카우 확보</td></tr>
         </tbody>`;
-      conc.innerHTML = `<strong>결론: B안(${qB}${c.info.unit}) 추천</strong> — 사전 알림 수요가 받쳐 준다면 B안이 순수익 <strong>${fmtSigned(b.profit - a.profit)}</strong> 더 유리합니다. 검증 전이면 A안으로 시작하세요.`;
-      applyBtn.textContent = `${qB}${c.info.unit} 적용`;
-      applyBtn.classList.remove("hidden");
-      lastDmAction = () => { el("inQty").value = String(qB); render(); showToast(`${qB}${c.info.unit} 정규 수량을 적용했어요!`); };
+      const diffP = b.profit - a.profit;
+      if (a.profit < 0 && b.profit < 0) {
+        conc.innerHTML = `<strong>두 조건 모두 재설계 필요</strong> — 현재 후원가 기준으로는 A·B안 모두 손실이 예상됩니다. (전량 후원 기준)`;
+        applyBtn.classList.add("hidden");
+      } else if (diffP > 0) {
+        conc.innerHTML = `<strong>참고 비교: B안(${qB}${c.info.unit})</strong> — 전량 후원 기준 A안 대비 순수익이 <strong>${fmtSigned(diffP)}</strong> 더 유리합니다. 검증 전이면 A안으로 시작하세요.`;
+        applyBtn.textContent = `${qB}${c.info.unit} 적용`;
+        applyBtn.classList.remove("hidden");
+        lastDmAction = () => { el("inQty").value = String(qB); render(); showToast(`${qB}${c.info.unit} 정규 수량을 적용했어요!`); };
+      } else {
+        conc.innerHTML = `<strong>주의: B안(${qB}${c.info.unit})</strong> — 현재 후원가에서는 B안으로 늘리면 순수익이 <strong>${fmtSigned(diffP)}</strong> 줄어듭니다. 후원가·사양을 먼저 조정해 주세요.`;
+        applyBtn.classList.add("hidden");
+      }
     } else if (currentDm === "price") {
       const a = c;
       const b = calcScenario(c.catKey, c.qty, c.safePrice);
@@ -1595,7 +1630,7 @@ table.dm-table {
     // Left rail verdict
     const vb = el("verdictBox");
     vb.className = "verdict-box " + (cr.score >= 78 ? "ok" : cr.score >= 52 ? "warn" : "danger");
-    el("verdictLabel").textContent = cr.score >= 78 ? "바로 준비 좋아요" : cr.score >= 52 ? "조금만 다듬으면 좋아요" : "함께 맞춰 보면 좋아요";
+    el("verdictLabel").textContent = cr.score >= 78 ? "진행 준비 양호" : cr.score >= 52 ? "조금만 다듬으면 좋아요" : "재점검 · 상담 권장";
     el("verdictScore").textContent = String(cr.score);
     const meter = el("verdictMeter");
     meter.style.width = cr.score + "%";
@@ -1787,9 +1822,25 @@ table.dm-table {
   }
 
   function copySummary() {
-    el("summaryBox").focus();
-    el("summaryBox").select();
-    showToast("진단 요약이 선택됐어요! 길게 눌러 복사하세요.");
+    const txt = el("summaryBox").value;
+    const fallback = () => {
+      el("summaryBox").focus();
+      el("summaryBox").select();
+      try {
+        if (document.execCommand("copy")) {
+          showToast("요약 문구를 복사했어요! 문의 시 함께 보내 주세요.");
+          return;
+        }
+      } catch (_) {}
+      showToast("요약이 선택됐어요! 길게 눌러 복사 후 문의 시 보내 주세요.");
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(() => {
+        showToast("요약 문구를 복사했어요! 문의 시 함께 보내 주세요.");
+      }).catch(fallback);
+    } else {
+      fallback();
+    }
   }
 
   function exportReportPng() {
@@ -1899,10 +1950,10 @@ table.dm-table {
         if (curSrc.includes("models/")) {
           el("pvImg").removeAttribute("src");
           el("photoStage").classList.remove("has-img");
-          el("inFabric").value = "";
-          el("inTitle").value = "";
           document.querySelectorAll(".model-card").forEach(mc => mc.classList.remove("active"));
         }
+        el("inFabric").value = "";
+        el("inTitle").value = "";
       }
       syncQtyBounds();
       syncPriceBounds();
