@@ -62,6 +62,8 @@ html, body {
   font-size: 14.5px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 
 body { padding-bottom: calc(132px + env(safe-area-inset-bottom)); }
@@ -78,22 +80,42 @@ body { padding-bottom: calc(132px + env(safe-area-inset-bottom)); }
   max-width: 1180px;
   margin: 0 auto;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
 }
-.brand { font-size: 17px; font-weight: 800; letter-spacing: -0.025em; margin: 0; }
-.brand-sub { font-size: 12px; color: var(--ink-muted); margin-top: 2px; }
+.brand-wrap { flex: 1 1 auto; min-width: 0; }
+.brand { font-size: 18px; font-weight: 800; letter-spacing: -0.025em; margin: 0; line-height: 1.32; word-break: keep-all; text-wrap: balance; }
+.brand-sub { font-size: 12.5px; color: var(--ink-muted); margin-top: 4px; line-height: 1.5; word-break: keep-all; }
 .moq-badge {
   flex-shrink: 0;
-  font-family: var(--font-mono);
-  font-size: 11px;
+  margin-top: 1px;
+  font-family: var(--font-body);
+  font-size: 11.5px;
   font-weight: 700;
   color: var(--surface);
   background: var(--ink);
   padding: 5px 10px;
   border-radius: 999px;
-  letter-spacing: 0.02em;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.support-strip {
+  max-width: 1180px;
+  margin: 10px auto 0;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  line-height: 1.5;
+  word-break: keep-all;
+  text-wrap: balance;
+}
+.support-strip .sep { color: var(--ink-soft); margin: 0 2px; }
+@media (max-width: 480px) {
+  .brand { font-size: 16px; }
+  .brand-sub { font-size: 12px; }
 }
 
 /* Main Grid */
@@ -348,6 +370,7 @@ body { padding-bottom: calc(132px + env(safe-area-inset-bottom)); }
 }
 .chip:active { transform: scale(0.97); }
 .chip.active { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+.field-note { font-size: 11.5px; color: var(--ink-muted); margin: 7px 2px 0; line-height: 1.45; }
 
 .ctrl-grid {
   display: grid;
@@ -789,12 +812,13 @@ table.dm-table {
 
 <header class="topbar">
   <div class="topbar-inner">
-    <div>
-      <h1 class="brand">스타일 어썸 · 텀블벅 펀딩 스튜디오</h1>
-      <div class="brand-sub">예상 수익 · 제작 일정 · 조건 비교를 한 번에 확인하세요</div>
+    <div class="brand-wrap">
+      <h1 class="brand">내 브랜드 첫 옷, 100장부터 펀딩으로 함께 만듭니다</h1>
+      <div class="brand-sub">처음부터 수백 장 만들까 걱정되셨나요? 100장 기준으로 부담 없이 시작해 보세요.</div>
     </div>
-    <span class="moq-badge">MOQ 100+</span>
+    <span class="moq-badge">100장~ 가능</span>
   </div>
+  <p class="support-strip">어떤 제품을 만들지 함께 상담 <span class="sep" aria-hidden="true">·</span> 100장 기준 예상 제작 조건 확인 <span class="sep" aria-hidden="true">·</span> 펀딩 준비 과정 안내</p>
 </header>
 
 <main class="wrap">
@@ -815,11 +839,11 @@ table.dm-table {
 
       <div class="kpi-row">
         <div class="kpi">
-          <div class="kpi-k">예상 순수익 <span style="font-weight:500;">(전량·참고용)</span></div>
+          <div class="kpi-k">예상 순수익 <span style="font-weight:500;">(전량 후원·참고용)</span></div>
           <div class="kpi-v" id="kProfit">0원</div>
         </div>
         <div class="kpi">
-          <div class="kpi-k">예상 수익률 (세전) <span style="font-weight:500;">(순수익 ÷ 총후원액)</span></div>
+          <div class="kpi-k">예상 수익률 <span style="font-weight:500;">(부가세 감안·참고용)</span></div>
           <div class="kpi-v" id="kMargin">0%</div>
         </div>
         <div class="kpi">
@@ -832,7 +856,7 @@ table.dm-table {
         </div>
       </div>
       <div style="font-size:11.5px;color:var(--ink-muted);margin:6px 0 10px 2px;line-height:1.45;">
-        ※ 제작 수량 <strong>100% 전량 후원</strong> 기준 예상치입니다. (일부만 판매 시 수익은 달라집니다)
+        ※ 제작 수량 <strong>100% 전량 후원</strong>·부가세 감안 기준의 참고용 예상치입니다. 수익률 = 순수익 ÷ 총후원액 (일부만 판매 시 수익은 달라집니다)
       </div>
 
       <!-- 사진 미리보기 (사진·모델을 올렸을 때만 표시) -->
@@ -883,6 +907,7 @@ table.dm-table {
         <button type="button" class="chip" data-cat="socks">양말(300~)</button>
         <button type="button" class="chip" data-cat="etc">기타 의류·소품</button>
       </div>
+      <div class="field-note">※ 품목에 따라 최소 수량은 달라질 수 있어요.</div>
 
       <div class="ctrl-grid two">
         <div class="field">
@@ -1009,9 +1034,9 @@ table.dm-table {
           <div class="ledger-row total"><span>예상 총 후원 목표액</span><span class="val" id="lTotal">0원</span></div>
           <div class="ledger-row"><span>제작 원가 (수량 기준)</span><span class="val" id="lProd">0원</span></div>
           <div class="ledger-row"><span>플랫폼·결제·물류 등 공통 예상 비용</span><span class="val" id="lCommon">0원</span></div>
-          <div class="ledger-row profit" id="lProfitRow"><span>예상 순수익 (세전)</span><span class="val" id="lProfit">0원</span></div>
+          <div class="ledger-row profit" id="lProfitRow"><span>예상 순수익 (부가세 감안·참고용)</span><span class="val" id="lProfit">0원</span></div>
           <div style="font-size:11.5px;color:var(--ink-muted);margin:8px 0 2px 2px;line-height:1.45;">
-            ※ 수익률 = 예상 순수익 ÷ 예상 총 후원 금액. 순수익이 마이너스면 수익률도 마이너스(예: -109%)로 표시됩니다.
+            ※ 전량 후원·부가세 감안 기준의 참고용 예상치입니다. 수익률 = 예상 순수익 ÷ 예상 총 후원 금액. 순수익이 마이너스면 수익률도 마이너스(예: -109%)로 표시됩니다.
           </div>
         </div>
       </details>
@@ -1040,7 +1065,7 @@ table.dm-table {
       </div>
 
       <div class="actions">
-        <a class="btn" href="tel:01033462142">대표 김성수 전화 연결</a>
+        <a class="btn btn-ink" href="tel:01033462142">100장 펀딩 상담받기</a>
         <a class="btn" href="https://ssuk625-bit.github.io/styleawesome-tumblbug-studio/portfolio.pdf" target="_blank" rel="noopener">포트폴리오 PDF 보기</a>
       </div>
 
@@ -1102,15 +1127,15 @@ table.dm-table {
 
 <div class="bottom-bar" id="bottomBar">
   <button type="button" class="bb-summary" id="bbSummary" aria-label="예상 순수익 · 수익률 · 점수 요약. 탭하면 상단 결과 카드로 이동합니다">
-    <span class="bb-item"><small>예상 순수익</small><strong id="bbProfit">0원</strong></span>
-    <span class="bb-item"><small>수익률</small><strong id="bbMargin">0%</strong></span>
+    <span class="bb-item"><small>예상 순수익·참고용</small><strong id="bbProfit">0원</strong></span>
+    <span class="bb-item"><small>수익률·부가세 감안</small><strong id="bbMargin">0%</strong></span>
     <span class="bb-item" style="flex:0 0 auto;"><small>오픈 점수</small><strong id="bbScore">62점</strong></span>
     <span class="bb-go">결과 보기 ↑</span>
   </button>
   <div class="bb-actions">
     <button type="button" class="btn btn-ink" id="mExportBtn">결과 저장</button>
     <button type="button" class="btn" id="mCopyBtn">요약 복사</button>
-    <a class="btn" href="tel:01033462142" style="text-align:center;">전화 문의</a>
+    <a class="btn" href="tel:01033462142" style="text-align:center;">편하게 상담</a>
   </div>
 </div>
 <div class="toast" id="toast"></div>
@@ -1330,6 +1355,15 @@ table.dm-table {
   function fmtShortDate(d) {
     return `${d.getMonth() + 1}/${d.getDate()}`;
   }
+  // 받침에 따라 '로 / 으로' 조사를 붙인다 (예: 500개로, 500켤레로, 500장으로)
+  function withRo(word) {
+    const s = String(word);
+    if (!s) return "로";
+    const code = s.charCodeAt(s.length - 1);
+    if (code < 0xAC00 || code > 0xD7A3) return s + "로";
+    const jong = (code - 0xAC00) % 28;
+    return s + ((jong === 0 || jong === 8) ? "로" : "으로");
+  }
 
   let currentCat = "coat";
   let currentDm = "qty";
@@ -1478,7 +1512,7 @@ table.dm-table {
     const lateCount = rm.steps.filter(s => s.late).length;
     const stdQ = c.info.stdQty || 200;
 
-    // 1. 수익 한 줄 요약 (손실 구간 수량 증가 모순 방지)
+    // 1. 수익 한 줄 요약 (손실 구간 수량 증가 모순 방지 · 전량 후원 가정 명시)
     if (c.profit < 0) {
       const targetQ = c.isSmall ? stdQ : Math.min(1000, c.qty + 100);
       const nextScen = targetQ > c.qty ? calcScenario(c.catKey, targetQ, c.price) : null;
@@ -1486,8 +1520,8 @@ table.dm-table {
         items.push({
           sev: "danger", scorePenalty: 35,
           title: "수익 구조 조정 필요 (수량 확대 검토)",
-          body: `수량을 ${targetQ}${c.info.unit} 이상으로 늘리면 단가가 내려가 손실 폭이 줄어듭니다.`,
-          impact: `권장 수량: ${targetQ}${c.info.unit} 이상`
+          body: `${targetQ}${c.info.unit} 전량 후원 시 개당 단가가 내려가 손실 폭이 줄어듭니다. (추가 수요 확보가 전제됩니다)`,
+          impact: `권장 수량: ${targetQ}${c.info.unit} 이상 · 전량 후원 시 예상 수익 ${fmtSigned(nextScen.profit)}`
         });
       } else {
         items.push({
@@ -1503,15 +1537,15 @@ table.dm-table {
       if (nextScen && nextScen.profit > c.profit) {
         items.push({
           sev: "warn", scorePenalty: 14,
-          title: "수량을 조금 늘리면 여유로워요",
-          body: `현재 예상 순수익률은 약 ${c.margin.toFixed(1)}%입니다.`,
-          impact: `권장 수량: ${targetQ}${c.info.unit} 이상`
+          title: "수량을 조금 늘려 보면 여유로워질 수 있어요",
+          body: `현재 조건 전량 후원 기준 예상 수익률은 약 ${c.margin.toFixed(1)}%입니다. ${targetQ}${c.info.unit} 전량 후원 시 예상 수익은 ${fmtSigned(nextScen.profit)}입니다.`,
+          impact: `권장 수량: ${targetQ}${c.info.unit} 이상 (전량 후원 가정)`
         });
       } else {
         items.push({
           sev: "warn", scorePenalty: 14,
           title: "여유 마진이 얇은 편이에요",
-          body: `현재 예상 순수익률은 약 ${c.margin.toFixed(1)}%입니다. 후원가나 사양을 함께 검토해 보세요.`,
+          body: `현재 조건 전량 후원 기준 예상 수익률은 약 ${c.margin.toFixed(1)}%입니다. 후원가나 사양을 함께 검토해 보세요.`,
           impact: `마진 여유 확보 권장`
         });
       }
@@ -1519,18 +1553,19 @@ table.dm-table {
       items.push({
         sev: "ok", scorePenalty: 0,
         title: "수익 구조 안정",
-        body: `현재 조건 기준 약 ${c.margin.toFixed(1)}%의 순수익률이 예상돼요.`,
-        impact: `예상 순수익 ${fmtSigned(c.profit)}`
+        body: `전량 후원 기준 약 ${c.margin.toFixed(1)}%의 예상 수익률이에요.`,
+        impact: `전량 후원 시 예상 수익 ${fmtSigned(c.profit)}`
       });
     }
 
     // 2. 수량 한 줄 요약
     if (c.isSmall) {
+      const stdScen = calcScenario(c.catKey, stdQ, c.price);
       items.push({
         sev: "warn", scorePenalty: 12,
         title: "소량 제작 구간",
-        body: `기본 ${stdQ}${c.info.unit}부터 진행하면 단가 효율이 더 좋아집니다.`,
-        impact: `${stdQ - c.qty}${c.info.unit} 추가 시 기본 조건 적용`
+        body: `기본 수량 ${stdQ}${c.info.unit} 전량 후원 기준으로는 개당 단가가 낮아져 수익에 유리합니다. (추가 수요 확보가 전제됩니다)`,
+        impact: `${withRo((stdQ - c.qty) + c.info.unit)} 늘리면 기본 단가 적용 · 전량 후원 시 예상 수익 ${fmtSigned(stdScen.profit)}`
       });
     } else {
       items.push({
@@ -1587,8 +1622,8 @@ table.dm-table {
       const reg = calcScenario(c.catKey, stdQ, c.price);
       if (reg.profit > c.profit) {
         return {
-          title: `제작 수량을 ${stdQ}${c.info.unit}으로 늘리기 (기본 단가 적용)`,
-          desc: `전량 후원 기준 ${stdQ}${c.info.unit}부터 기본 단가가 적용돼 예상 순수익이 ${fmtSigned(reg.profit - c.profit)} 개선됩니다.`,
+          title: `제작 수량을 ${withRo(stdQ + c.info.unit)} 늘리기 (기본 단가 적용)`,
+          desc: `${stdQ}${c.info.unit} 전량 후원 시 예상 수익 ${fmtSigned(reg.profit)} (지금 ${c.qty}${c.info.unit} 기준 ${fmtSigned(c.profit)}보다 ${fmtSigned(reg.profit - c.profit)}). ${stdQ}${c.info.unit}부터 기본 단가가 적용되며, 추가 수요를 확보했을 때의 참고치예요.`,
           btn: `${stdQ}${c.info.unit} 적용`,
           action: () => { el("inQty").value = String(stdQ); render(); showToast(`${stdQ}${c.info.unit} 기본 단가 구간으로 맞췄어요!`); }
         };
@@ -1600,10 +1635,10 @@ table.dm-table {
       const grown = nextQ > c.qty ? calcScenario(c.catKey, nextQ, c.price) : null;
       if (grown && grown.profit > c.profit) {
         return {
-          title: `제작 수량을 ${nextQ}${c.info.unit}으로 늘리기`,
-          desc: `전량 후원 기준 ${c.qty}${c.info.unit} → ${nextQ}${c.info.unit} 조정 시 순수익이 ${fmtSigned(grown.profit - c.profit)} 개선됩니다.`,
+          title: `제작 수량을 ${withRo(nextQ + c.info.unit)} 늘리기`,
+          desc: `${nextQ}${c.info.unit} 전량 후원 시 예상 수익 ${fmtSigned(grown.profit)} (지금 ${c.qty}${c.info.unit} 기준 ${fmtSigned(c.profit)}). 전량 후원을 가정한 비교이며, 추가 수요와 제작비·재고 부담을 함께 검토해 주세요.`,
           btn: `${nextQ}${c.info.unit} 적용`,
-          action: () => { el("inQty").value = String(nextQ); render(); showToast(`제작 수량을 ${nextQ}${c.info.unit}으로 늘렸어요!`); }
+          action: () => { el("inQty").value = String(nextQ); render(); showToast(`제작 수량을 ${withRo(nextQ + c.info.unit)} 늘렸어요!`); }
         };
       }
       return {
@@ -1624,7 +1659,7 @@ table.dm-table {
     }
     return {
       title: `수량 +100${c.info.unit} 확장 시뮬레이션`,
-      desc: "현재 구조가 단단합니다. 목표를 한 단계 키워 볼륨 단가 효과를 확인해 보세요.",
+      desc: `현재 구조가 단단합니다. +100${c.info.unit} 전량 후원 시 예상 수익도 함께 확인해 보세요. (추가 수요 확보가 전제됩니다)`,
       btn: "+100 확장",
       action: () => { el("inQty").value = String(Math.min(1000, c.qty + 100)); render(); showToast("수량을 100 늘려 계산했어요!"); }
     };
@@ -1638,17 +1673,22 @@ table.dm-table {
 
     if (currentDm === "qty") {
       const qA = c.info.moq;
-      const qB = c.info.stdQty;
+      const qB0 = c.info.stdQty || 200;
+      // 최소 수량과 기본 단가 수량이 같은 품목(무스탕·가죽)은 100단위 확대 기준으로 비교한다
+      const qB = qB0 > qA ? qB0 : Math.min(1000, qA + 100);
       const a = calcScenario(c.catKey, qA, c.price);
       const b = calcScenario(c.catKey, qB, c.price);
       const winB = b.profit > a.profit;
+      const winA = a.profit > b.profit;
+      const unitDrop = a.unit - b.unit;
+      const bHead = qB === qB0 ? `B. 정규 (${qB}${c.info.unit})` : `B. 확대 (${qB}${c.info.unit})`;
       table.innerHTML = `
-        <thead><tr><th>비교 기준</th><th>A. 최소 (${qA}${c.info.unit})</th><th>B. 정규 (${qB}${c.info.unit})</th></tr></thead>
+        <thead><tr><th>비교 기준</th><th>A. 최소 (${qA}${c.info.unit})</th><th>${bHead}</th></tr></thead>
         <tbody>
-          <tr><td class="k">예상 원가</td><td class="mono">${fmt(a.unit)}</td><td class="mono win">${fmt(b.unit)} (${fmt(a.unit - b.unit)}↓)</td></tr>
-          <tr><td class="k">예상 순수익(참고용)</td><td class="mono">${fmtSigned(a.profit)}</td><td class="mono ${winB ? "win" : ""}">${fmtSigned(b.profit)}</td></tr>
-          <tr><td class="k">장점 · 유의점</td><td>초기 수요 부담 낮음 · 소량 단가 적용</td><td>자금 계획 필요 · 단가 효율 우수</td></tr>
-          <tr><td class="k">비교 포인트</td><td>단가가 조금 높아 수익률이 낮아짐</td><td>남는 수량 판매 계획 함께 준비</td></tr>
+          <tr><td class="k">예상 원가 (개당)</td><td class="mono">${fmt(a.unit)}</td><td class="mono ${unitDrop > 0 ? "win" : ""}">${fmt(b.unit)} ${unitDrop > 0 ? `(${fmt(unitDrop)}↓)` : "(동일)"}</td></tr>
+          <tr><td class="k">전량 후원 시 예상 순수익(참고용)</td><td class="mono ${winA ? "win" : ""}">${fmtSigned(a.profit)}</td><td class="mono ${winB ? "win" : ""}">${fmtSigned(b.profit)}</td></tr>
+          <tr><td class="k">장점 · 유의점</td><td>초기 수요 부담 낮음 · ${unitDrop > 0 ? "소량 단가 적용" : "최소 수량 조건"} · 수익률 ${a.margin.toFixed(1)}%</td><td>${qB0 <= qA ? "수량 확대 가정 · " : "자금 계획 필요 · "}${unitDrop > 0 ? "단가 효율 우수" : "단가 동일"} · 수익률 ${b.margin.toFixed(1)}%</td></tr>
+          <tr><td class="k">비교 포인트</td><td>${a.profit < 0 ? "현재 후원가로는 손실 구간" : `개당 원가 ${fmt(a.unit)} · 수익률 ${a.margin.toFixed(1)}%`}</td><td>${b.profit < 0 ? "현재 후원가로는 손실 구간" : `개당 원가 ${fmt(b.unit)} · 수익률 ${b.margin.toFixed(1)}%`}</td></tr>
           <tr><td class="k">장기 결과</td><td>테스트 후 2차 리오더 유리</td><td>성공 시 브랜드 첫 캐시카우 확보</td></tr>
         </tbody>`;
       const diffP = b.profit - a.profit;
@@ -1656,35 +1696,52 @@ table.dm-table {
         conc.innerHTML = `<strong>두 조건 모두 재설계 필요</strong> — 현재 후원가 기준으로는 A·B안 모두 손실이 예상됩니다. (전량 후원 기준)`;
         applyBtn.classList.add("hidden");
       } else if (diffP > 0) {
-        conc.innerHTML = `<strong>참고 비교: B안(${qB}${c.info.unit})</strong> — 전량 후원 기준 A안 대비 순수익이 <strong>${fmtSigned(diffP)}</strong> 더 유리합니다. 검증 전이면 A안으로 시작하세요.`;
+        conc.innerHTML = `<strong>참고 비교: B안(${qB}${c.info.unit})</strong> — ${qB}${c.info.unit} 전량 후원 기준, A안(${qA}${c.info.unit})보다 예상 순수익이 <strong>${fmt(diffP)}</strong> 많습니다.${qB0 <= qA ? ` (이 품목은 최소 수량과 기본 단가 수량이 같아 100${c.info.unit} 확대 기준으로 비교했어요)` : " 검증 전이면 A안으로 시작하세요."}`;
         applyBtn.textContent = `${qB}${c.info.unit} 적용`;
         applyBtn.classList.remove("hidden");
-        lastDmAction = () => { el("inQty").value = String(qB); render(); showToast(`${qB}${c.info.unit} 정규 수량을 적용했어요!`); };
+        lastDmAction = () => { el("inQty").value = String(qB); render(); showToast(`${qB}${c.info.unit} 수량을 적용했어요!`); };
+      } else if (diffP === 0) {
+        conc.innerHTML = `<strong>A안·B안 예상 순수익 동일</strong> — 현재 후원가에서는 수량을 늘려도 전량 후원 기준 예상 순수익 차이가 없습니다.`;
+        applyBtn.classList.add("hidden");
       } else {
-        conc.innerHTML = `<strong>주의: B안(${qB}${c.info.unit})</strong> — 현재 후원가에서는 B안으로 늘리면 순수익이 <strong>${fmtSigned(diffP)}</strong> 줄어듭니다. 후원가·사양을 먼저 조정해 주세요.`;
+        conc.innerHTML = `<strong>주의: B안(${qB}${c.info.unit})</strong> — 현재 후원가에서는 ${qB}${c.info.unit} 전량 후원 시 예상 순수익이 <strong>${fmt(Math.abs(diffP))}</strong> 줄어듭니다. 후원가·사양을 먼저 조정해 주세요.`;
         applyBtn.classList.add("hidden");
       }
     } else if (currentDm === "price") {
       const a = c;
       const b = calcScenario(c.catKey, c.qty, c.safePrice);
-      const same = c.safePrice <= c.price;
+      // 같은 가격인지, 가격을 올려야 하는지 + 실제 수익률로 문구를 정한다
+      const raised = b.price > a.price;
+      const marginWord = m => m >= 22 ? "여유 마진 확보" : m >= 15 ? "마진 여유 보통" : m >= 0 ? "여유 마진은 얇음" : "손실 구간";
+      const aSafe = a.margin >= 22;
+      const aNote = aSafe
+        ? `여유 마진 확보 (${a.margin.toFixed(1)}%) · 가격 설명 포인트 필요`
+        : `${marginWord(a.margin)} (${a.margin.toFixed(1)}%) · 후원 진입 부담이 적음`;
+      const bNote = `${marginWord(b.margin)} (${b.margin.toFixed(1)}%) · 가격 설명 포인트 필요`;
+      const aPoint = aSafe ? "이미 안전 마진선(22%+) 이상" : a.margin < 0 ? "손실 구간 — 비용 회수 불가" : "광고·변동비에 민감";
+      const aLong = aSafe ? "할인 판매 여력 확보 · 정가 방어 가능" : a.margin < 0 ? "할인 판매 여력 없음 · 손실 위험" : "할인 판매 여력 없음";
+      const aWin = a.margin > b.margin;
+      const bWin = b.margin > a.margin;
       table.innerHTML = `
         <thead><tr><th>비교 기준</th><th>A. 현재가 (${fmt(a.price)})</th><th>B. 안전가 (${fmt(b.price)})</th></tr></thead>
         <tbody>
-          <tr><td class="k">순수익률</td><td class="mono ${same ? "win" : ""}">${a.margin.toFixed(1)}%</td><td class="mono ${!same ? "win" : ""}">${b.margin.toFixed(1)}%</td></tr>
-          <tr><td class="k">현실 순수익</td><td class="mono">${fmtSigned(a.profit)}</td><td class="mono ${!same ? "win" : ""}">${fmtSigned(b.profit)}</td></tr>
-          <tr><td class="k">장점 · 유의점</td><td>후원 진입 부담이 적음 · 여유 마진은 얇음</td><td>여유 마진 확보 · 가격 설명 포인트 필요</td></tr>
-          <tr><td class="k">비교 포인트</td><td>광고·변동비에 민감</td><td>상세페이지 가치 전달이 중요</td></tr>
-          <tr><td class="k">장기 결과</td><td>할인 판매 여력 없음</td><td>2차 펀딩·자사몰 정가 방어 가능</td></tr>
+          <tr><td class="k">예상 수익률(부가세 감안)</td><td class="mono ${aWin ? "win" : ""}">${a.margin.toFixed(1)}%</td><td class="mono ${bWin ? "win" : ""}">${b.margin.toFixed(1)}%</td></tr>
+          <tr><td class="k">전량 후원 시 예상 순수익</td><td class="mono ${aWin ? "win" : ""}">${fmtSigned(a.profit)}</td><td class="mono ${bWin ? "win" : ""}">${fmtSigned(b.profit)}</td></tr>
+          <tr><td class="k">장점 · 유의점</td><td>${aNote}</td><td>${raised ? bNote : "A안과 같은 가격"}</td></tr>
+          <tr><td class="k">비교 포인트</td><td>${!raised && !aSafe ? "가격 상한에서도 안전 마진선 미달" : aPoint}</td><td>${raised ? "상세페이지 가치 전달이 중요" : (aSafe ? "이미 안전 마진선(22%+) 이상" : "가격만으로는 안전 마진(22%) 확보 어려움")}</td></tr>
+          <tr><td class="k">장기 결과</td><td>${aLong}</td><td>${raised ? "2차 펀딩·자사몰 정가 방어 가능" : aLong}</td></tr>
         </tbody>`;
-      if (same) {
+      if (!raised && aSafe) {
         conc.innerHTML = `<strong>결론: 현재가(A안) 유지</strong> — 이미 안전 마진선(22%+)을 확보했습니다. 올리지 말고 전환율에 집중하세요.`;
         applyBtn.classList.add("hidden");
+      } else if (!raised) {
+        conc.innerHTML = `<strong>결론: 가격만으로는 안전 마진(22%) 확보가 어렵습니다</strong> — 후원가 상한(${fmt(500000)})에서도 전량 후원 기준 예상 수익률은 ${a.margin.toFixed(1)}%입니다. 수량 확대나 원가·사양 조정을 함께 검토해 주세요.`;
+        applyBtn.classList.add("hidden");
       } else {
-        conc.innerHTML = `<strong>참고 비교: B안(${fmt(b.price)})</strong> — 얼리버드는 A안으로 두고 본 리워드는 B안으로 구성하면 예상 순수익이 <strong>${fmtSigned(b.profit - a.profit)}</strong> 여유로워집니다. (전량 후원 기준)`;
+        conc.innerHTML = `<strong>참고 비교: B안(${fmt(b.price)})</strong> — 전량 후원 기준, A안 대비 예상 순수익이 <strong>${fmt(b.profit - a.profit)}</strong> 여유로워집니다. 가격별 전량 판매 시나리오이며, 섞어 팔지 않는 기준입니다.`;
         applyBtn.textContent = `${fmt(b.price)} 적용`;
         applyBtn.classList.remove("hidden");
-        lastDmAction = () => { el("inPrice").value = String(b.price); render(); showToast(`안전가 ${fmt(b.price)} 적용 완료!`); };
+        lastDmAction = () => { el("inPrice").value = String(b.price); el("inPriceNum").value = fmtNum(b.price); render(); showToast(`안전가 ${fmt(b.price)} 적용 완료!`); };
       }
     } else {
       table.innerHTML = `
@@ -1710,13 +1767,13 @@ table.dm-table {
       `• 희망 원단: ${fabric}`,
       `• 조건: ${c.qty.toLocaleString("ko-KR")}${c.info.unit} · 후원가 ${fmt(c.price)} · 목표액 ${fmt(c.total)}`,
       `• 준비 점수: ${cr.score}/100 (조정 권장 ${cr.dangerCount}건 · 확인 권장 ${cr.warnCount}건)`,
-      `• 예상 현실 순수익: ${fmtSigned(c.profit)} (수익률 ${c.margin.toFixed(1)}% · 순수익 ÷ 총후원액)`,
+      `• 전량 후원 기준 예상 순수익(부가세 감안·참고용): ${fmtSigned(c.profit)} (수익률 ${c.margin.toFixed(1)}% · 순수익 ÷ 총후원액)`,
       `• 제작 원가 (수량 기준): -${fmt(c.prod)}`,
       `• 플랫폼·결제·물류 등 공통 예상 비용: -${fmt(c.vat + c.fee + c.ship + c.mkt + c.sampleVat)}`,
       `• 제작 방식: ${rm.mode === "post" ? "펀딩 성공 후 생산" : "선생산 후 펀딩"}`,
       `• 오픈 예정일: ${rm.openStr} (D-${rm.daysLeft})`,
       topWeak ? `• 먼저 살펴볼 점: ${topWeak.title}` : `• 먼저 살펴볼 점: 현재 큰 조정 사항 없음`,
-      `※ 이 현황표는 보기 쉽게 일반적인 기준 단가로 적용한 참고용이며, 각 원단 · 디자인 · 스타일 · 디테일(수량 · 납기 포함)에 따라 원가는 현저하게 차이 날 수 있습니다. (소재 확정 + 샘플비 ${fmt(c.sample)}, VAT별도 입금 후 최종 확정)`,
+      `※ 전량 후원 기준 참고용 금액입니다. 보기 쉽게 일반적인 기준 단가로 계산했으며, 각 원단 · 디자인 · 스타일 · 디테일(수량 · 납기 포함)에 따라 원가는 현저하게 차이 날 수 있습니다. 샘플 확인 후 최종 단가·납기 확정 (샘플비 ${fmt(c.sample)}, VAT 별도)`,
       `• 문의: 스타일 어썸 대표 김성수 / 010-3346-2142 / ssuk625@gmail.com`
     ].join("\n");
   }
@@ -1828,11 +1885,13 @@ table.dm-table {
     ].map(x => `<div class="duel-item">• ${x}</div>`).join("");
     el("proList").innerHTML = [
       "실물 샘플을 직접 확인하고 만족하실 때 본생산을 시작합니다.",
-      `기본 수량(${c.info.stdQty || 200}${c.info.unit})을 맞추면 단가가 내려가 브랜드 첫 수익이 커져요.`,
+      `기본 수량(${c.info.stdQty || 200}${c.info.unit}) 전량 후원 시 개당 단가가 내려가 첫 수익에 유리해요.`,
       "첫 펀딩 성공을 넘어 2차 리오더까지 이어지도록 함께 준비합니다."
     ].map(x => `<div class="duel-item">• ${x}</div>`).join("");
 
     // Engine 4: Decision Matrix
+    const qtyDmTab = document.querySelector('#dmTabs [data-dm="qty"]');
+    if (qtyDmTab) qtyDmTab.textContent = (c.info.stdQty || 200) > (c.info.moq || 100) ? "소량 vs 정규 수량" : "최소 vs 확대 수량";
     renderDecisionMatrix(c);
 
     // Bottom fixed bar mini summary (tap → top result card)
@@ -1846,7 +1905,8 @@ table.dm-table {
     bbScore.textContent = cr.score + "점";
     bbScore.className = cr.score >= 78 ? "ok" : cr.score >= 52 ? "warn" : "danger";
     el("bbSummary").classList.toggle("loss", c.profit < 0);
-    bbMargin.parentElement.title = "수익률 = 순수익 ÷ 총후원액";
+    bbProfit.parentElement.title = "제작 수량 100% 전량 후원 기준 · 부가세 감안 참고용 예상치";
+    bbMargin.parentElement.title = "수익률 = 순수익 ÷ 총후원액 (전량 후원·부가세 감안·참고용)";
 
     // Ledger (2 cost categories only — no unit cost / detail breakdown)
     const commonCost = c.vat + c.fee + c.ship + c.mkt + c.sampleVat;
@@ -1995,8 +2055,8 @@ table.dm-table {
     ctx.fillText(cr.score >= 78 ? "결과: 바로 준비 좋아요" : cr.score >= 52 ? "결과: 조금만 다듬으면 좋아요" : "결과: 함께 맞춰 보면 좋아요", 340, 206);
     ctx.fillStyle = "#5A5852"; ctx.font = "600 19px Pretendard, sans-serif";
     ctx.fillText(`수량 ${c.qty}${c.info.unit} · 후원가 ${fmt(c.price)} · 목표액 ${fmt(c.total)}`, 340, 240);
-    ctx.fillText(`순수익 ${fmtSigned(c.profit)} (수익률 ${c.margin.toFixed(1)}% · 순수익÷총후원액)`, 340, 268);
-    ctx.fillText(`오픈 D-${rm.daysLeft}`, 340, 298);
+    ctx.fillText(`전량 후원 기준 순수익 ${fmtSigned(c.profit)} (수익률 ${c.margin.toFixed(1)}% · 참고용)`, 340, 268);
+    ctx.fillText(`부가세 감안·참고용 · 오픈 D-${rm.daysLeft}`, 340, 298);
 
     // Image box
     ctx.fillStyle = "#FFFFFF"; ctx.fillRect(48, 324, 340, 340);
@@ -2046,8 +2106,9 @@ table.dm-table {
     ctx.strokeStyle = "#F0CFCB"; ctx.strokeRect(48, 1026, W - 96, 98);
     ctx.fillStyle = "#B93222"; ctx.font = "800 17px Pretendard, sans-serif";
     ctx.fillText("※ 원가 · 단가 기준 안내 (일반 단가 참고용)", 72, 1060);
-    ctx.fillStyle = "#141413"; ctx.font = "500 16px Pretendard, sans-serif";
-    ctx.fillText("각 원단·디자인·스타일·디테일(수량·납기)에 따라 원가는 현저히 차이 날 수 있습니다.", 72, 1090);
+    ctx.fillStyle = "#141413"; ctx.font = "500 15px Pretendard, sans-serif";
+    ctx.fillText("각 원단·디자인·스타일·디테일에 따라 원가가 달라질 수 있으며, 샘플 확인 후 최종 단가·납기 확정됩니다.", 72, 1090);
+    ctx.fillText("전량 후원 기준 참고용 금액 · 부가세 감안 기준", 72, 1112);
 
     ctx.fillStyle = "#141413"; ctx.font = "800 20px Pretendard, sans-serif";
     ctx.fillText("스타일 어썸 (STYLE AWESOME) · 모엘리 (MOELLI)", 48, 1180);
@@ -2118,6 +2179,7 @@ table.dm-table {
     }
     try { input.setSelectionRange(pos, pos); } catch (_) {}
   }
+  let priceWarnShownAt = 0;
   el("inPriceNum").addEventListener("input", () => {
     const nEl = el("inPriceNum");
     const caret = nEl.selectionStart == null ? nEl.value.length : nEl.selectionStart;
@@ -2131,7 +2193,14 @@ table.dm-table {
     const clamped = Math.min(500000, Math.round(raw));
     nEl.value = fmtNum(clamped);
     placeCaretAfterDigits(nEl, Math.min(digitsBefore, String(clamped).length));
-    if (clamped < min) return;
+    if (clamped < min) {
+      const now = Date.now();
+      if (now - priceWarnShownAt > 1600) {
+        showToast(`최소 ${fmt(min)}부터 입력할 수 있어요`);
+        priceWarnShownAt = now;
+      }
+      return;
+    }
     if (clamped > Number(pEl.max)) pEl.max = String(clamped);
     pEl.value = String(clamped);
     render();
