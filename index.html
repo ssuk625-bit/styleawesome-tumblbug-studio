@@ -928,10 +928,10 @@ table.dm-table {
     <article class="card engine-panel" data-engine="pro">
       <div class="card-head">
         <div>
-          <h2 class="card-title">3. 미리 챙길 점 · 권장 진행 방식</h2>
-          <div class="card-sub">선택하신 품목 기준으로 예상 적용 사항을 정리했습니다.</div>
+          <h2 class="card-title">3. 함께하면 좋은 점 · 진행 안내</h2>
+          <div class="card-sub">복잡한 제작 실무는 나중에 함께 챙겨 드립니다.</div>
         </div>
-        <span class="pill ok" id="proPill">예상 적용</span>
+        <span class="pill ok" id="proPill">안심 진행</span>
       </div>
 
       <div class="one-move" id="oneMoveBox">
@@ -945,11 +945,11 @@ table.dm-table {
 
       <div class="duel-grid">
         <div class="duel-box">
-          <div class="duel-tag">미리 확인하면 좋은 점</div>
+          <div class="duel-tag">아이디어만 있어도 괜찮아요</div>
           <div id="amateurList"></div>
         </div>
         <div class="duel-box pro">
-          <div class="duel-tag">권장 진행 방식</div>
+          <div class="duel-tag">펀딩 성공까지 함께합니다</div>
           <div id="proList"></div>
         </div>
       </div>
@@ -1662,8 +1662,16 @@ table.dm-table {
     el("omTitle").textContent = lastOneMove.title;
     el("omDesc").textContent = lastOneMove.desc;
     el("omApplyBtn").textContent = lastOneMove.btn;
-    el("amateurList").innerHTML = c.info.amateur.map(x => `<div class="duel-item">• ${x}</div>`).join("");
-    el("proList").innerHTML = c.info.pro.map(x => `<div class="duel-item">• ${x}</div>`).join("");
+    el("amateurList").innerHTML = [
+      "참고 사진이나 아이디어 한 장으로 편하게 시작할 수 있어요.",
+      "라벨·부자재·공장 소통 같은 세부 실무는 스타일 어썸이 함께 챙겨 드려요.",
+      "처음 도전하셔도 예상 수익과 일정을 한눈에 보고 시작할 수 있어요."
+    ].map(x => `<div class="duel-item">• ${x}</div>`).join("");
+    el("proList").innerHTML = [
+      "실물 샘플을 직접 확인하고 만족하실 때 본생산을 시작합니다.",
+      `기본 수량(${c.info.stdQty || 200}${c.info.unit})을 맞추면 단가가 내려가 브랜드 첫 수익이 커져요.`,
+      "첫 펀딩 성공을 넘어 2차 리오더까지 이어지도록 함께 준비합니다."
+    ].map(x => `<div class="duel-item">• ${x}</div>`).join("");
 
     // Engine 4: Decision Matrix
     renderDecisionMatrix(c);
