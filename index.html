@@ -992,7 +992,7 @@ table.dm-table {
       </details>
 
       <div class="disclaimer">
-        <strong>※ 반드시 확인 (임의 예시 가격)</strong> · 표시된 단가는 이해를 돕기 위해 책정한 예시 가격입니다. 실제 견적은 <strong>원단 · 수량 · 봉제 퀄리티 · 환율</strong>에 따라 크게 달라지며, <strong>원단 확정 + 샘플비 입금 후 샘플 확인</strong> 단계에서 최종 확정됩니다. (별도 디자인 제안 미포함)
+        <strong>※ 반드시 확인 (원가 기준 안내)</strong> · 표시된 예상 금액·원가는 참고용 예시 기준이며, 실제 원가는 <strong>원단 · 수량 · 납기 · 스타일 디테일</strong> 등에 따라 <strong>현저하게 차이 날 수 있습니다.</strong> 최종 견적은 <strong>원단 확정 + 샘플비 입금 후 샘플 확인</strong> 단계에서 확정됩니다. (별도 디자인 제안 미포함)
       </div>
 
       <div class="actions">
@@ -1024,7 +1024,7 @@ table.dm-table {
   const CATS = {
     coat: {
       label: "고급 코트", unit: "장", factory: "대련 · 단동",
-      moq: 100, stdQty: 200, defaultPrice: 239000, unitBase: 88000, shipUnit: 7000, sampleFee: 400000, discountPer100: 2000, leadDays: 77,
+      moq: 100, stdQty: 200, defaultPrice: 239000, unitBase: 102000, shipUnit: 7000, sampleFee: 400000, discountPer100: 2000, leadDays: 77,
       amateur: [
         "울 혼용률과 중량(g/yd)을 안 적고 사진만 보여 주며 견적을 묻습니다.",
         "겨울 코트 배송비·박스 부피를 일반 의류와 같게 잡습니다.",
@@ -1138,7 +1138,7 @@ table.dm-table {
     },
     doll: {
       label: "봉제 인형", unit: "개", factory: "청도",
-      moq: 300, stdQty: 500, defaultPrice: 29000, unitBase: 6000, smallMult: 1.20, shipUnit: 2000, mktRate: 0.06, sampleFee: 500000, discountPer100: 350, leadDays: 70,
+      moq: 300, stdQty: 500, defaultPrice: 29000, unitBase: 7200, smallMult: 1.00, shipUnit: 2000, mktRate: 0.06, sampleFee: 500000, discountPer100: 350, leadDays: 70,
       amateur: [
         "봉제 인형은 최소 300개부터 진행하며 500개부터 기본 단가가 적용됩니다.",
         "자수 · 패치 · 프린트 등 로고 표현 방식을 먼저 정하면 일정이 안정적입니다.",
@@ -1552,7 +1552,7 @@ table.dm-table {
       `• 예상 현실 순수익: ${fmtSigned(c.profit)} (${c.margin.toFixed(1)}%)`,
       `• 오픈 예정일: ${rm.openStr} (D-${rm.daysLeft})`,
       topWeak ? `• 먼저 살펴볼 점: ${topWeak.title}` : `• 먼저 살펴볼 점: 현재 큰 조정 사항 없음`,
-      `※ 임의 예시 단가 기준 참고치 — 소재 상담 + 샘플비(${fmt(c.sample)}, VAT별도) 입금 후 최종 확정.`,
+      `※ 표시된 원가 기준은 참고용이며, 원단 · 수량 · 납기 · 스타일 디테일 등에 따라 현저하게 차이 날 수 있습니다. (소재 확정 + 샘플비 ${fmt(c.sample)}, VAT별도 입금 후 최종 확정)`,
       `• 문의: 스타일 어썸 대표 김성수 / 010-3346-2142 / ssuk625@gmail.com`
     ].join("\n");
   }
