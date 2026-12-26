@@ -2179,7 +2179,7 @@ table.dm-table {
     }
     try { input.setSelectionRange(pos, pos); } catch (_) {}
   }
-  let priceWarnShownAt = 0;
+  let priceMinWarnTimer = 0;
   el("inPriceNum").addEventListener("input", () => {
     const nEl = el("inPriceNum");
     const caret = nEl.selectionStart == null ? nEl.value.length : nEl.selectionStart;
@@ -2194,19 +2194,25 @@ table.dm-table {
     nEl.value = fmtNum(clamped);
     placeCaretAfterDigits(nEl, Math.min(digitsBefore, String(clamped).length));
     if (clamped < min) {
-      const now = Date.now();
-      if (now - priceWarnShownAt > 1600) {
-        showToast(`최소 ${fmt(min)}부터 입력할 수 있어요`);
-        priceWarnShownAt = now;
-      }
+      // 입력 중간값(예: 300000을 치는 도중의 3)은 잠시 기다렸다가, 그대로 멈췄을 때만 안내한다
+      clearTimeout(priceMinWarnTimer);
+      priceMinWarnTimer = setTimeout(() => showToast(`최소 ${fmt(min)}부터 입력할 수 있어요`), 900);
       return;
     }
+    clearTimeout(priceMinWarnTimer);
     if (clamped > Number(pEl.max)) pEl.max = String(clamped);
     pEl.value = String(clamped);
     render();
   });
   el("inPriceNum").addEventListener("blur", () => {
+    const pMin = Number(el("inPrice").min) || 5000;
+    const rawDigits = (el("inPriceNum").value || "").replace(/[^0-9]/g, "");
+    const typed = rawDigits === "" ? null : Number(rawDigits);
     const curPrice = Number(el("inPrice").value) || CATS[currentCat].defaultPrice;
+    clearTimeout(priceMinWarnTimer);
+    if (typed !== null && typed < pMin) {
+      showToast(`최소 ${fmt(pMin)}부터 입력할 수 있어요`);
+    }
     el("inPriceNum").value = fmtNum(curPrice);
   });
   el("inOpenDate").addEventListener("change", () => {
