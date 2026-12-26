@@ -806,15 +806,6 @@ table.dm-table {
           <strong id="pvFactory">대련 · 단동</strong>
         </div>
       </div>
-
-      <div style="font-size:11.5px;color:var(--ink-muted);margin:10px 0 4px 2px;font-weight:600;">
-        참고 사례 · 성수드래곤 기존 펀딩 실적 (현재 프로젝트와 별개)
-      </div>
-      <div class="proof-strip" aria-label="성수드래곤 기존 텀블벅 실적">
-        <div class="proof-item"><strong>3,154만</strong><span>실제 누적</span></div>
-        <div class="proof-item"><strong>3,011%</strong><span>2차 달성</span></div>
-        <div class="proof-item"><strong>214명</strong><span>후원자</span></div>
-      </div>
     </div>
   </aside>
 
@@ -901,9 +892,9 @@ table.dm-table {
     <div class="engine-nav" style="margin:14px 0 12px;" aria-label="항목 보기 필터">
       <button type="button" class="enav-btn active" data-view="all">전체 보기</button>
       <button type="button" class="enav-btn" data-view="critic">1. 예상 점검</button>
-      <button type="button" class="enav-btn" data-view="roadmap">2. 제작 일정</button>
-      <button type="button" class="enav-btn" data-view="pro">3. 현장 팁</button>
-      <button type="button" class="enav-btn" data-view="decision">4. 조건 비교</button>
+      <button type="button" class="enav-btn" data-view="decision">2. 조건 비교</button>
+      <button type="button" class="enav-btn" data-view="pro">3. 진행 안내</button>
+      <button type="button" class="enav-btn" data-view="roadmap">4. 제작 일정</button>
     </div>
 
     <!-- SECTION 1: Summary Check -->
@@ -918,20 +909,29 @@ table.dm-table {
       <div class="critic-list" id="criticList"></div>
     </article>
 
-    <!-- SECTION 2: Schedule -->
-    <article class="card engine-panel" data-engine="roadmap">
+    <!-- SECTION 2: Option Comparison -->
+    <article class="card engine-panel" data-engine="decision">
       <div class="card-head">
         <div>
-          <h2 class="card-title">2. 예상 제작 일정표</h2>
-          <div class="card-sub" id="roadmapSub">오픈일 기준 자동 계산 · 단계를 눌러 완료 표시할 수 있습니다.</div>
+          <h2 class="card-title">2. 조건별 비교 · 추천 적용</h2>
+          <div class="card-sub">수량 · 가격 · 샘플 진행 방식에 따른 예상 차이를 비교합니다.</div>
         </div>
-        <span class="pill neutral mono" id="roadmapPill">0/4 완료</span>
       </div>
-      <div class="dm-tabs" id="rmModeTabs" style="margin-bottom:10px;">
-        <button type="button" class="dm-tab active" data-rmmode="pre">선생산 후 펀딩</button>
-        <button type="button" class="dm-tab" data-rmmode="post">펀딩 성공 후 생산</button>
+
+      <div class="dm-tabs" id="dmTabs">
+        <button type="button" class="dm-tab active" data-dm="qty">소량 vs 정규 수량</button>
+        <button type="button" class="dm-tab" data-dm="price">현재가 vs 안전가</button>
+        <button type="button" class="dm-tab" data-dm="sample">선 스와치 vs 바로 QC</button>
       </div>
-      <div class="roadmap" id="roadmapList"></div>
+
+      <div class="dm-table-wrap">
+        <table class="dm-table" id="dmTable"></table>
+      </div>
+
+      <div class="dm-conclusion">
+        <div class="dm-conclusion-txt" id="dmConclusion"></div>
+        <button type="button" class="btn btn-ink btn-sm" id="dmApplyBtn">추천안 적용</button>
+      </div>
     </article>
 
     <!-- SECTION 3: Field Know-how -->
@@ -965,29 +965,20 @@ table.dm-table {
       </div>
     </article>
 
-    <!-- SECTION 4: Option Comparison -->
-    <article class="card engine-panel" data-engine="decision">
+    <!-- SECTION 4: Schedule -->
+    <article class="card engine-panel" data-engine="roadmap">
       <div class="card-head">
         <div>
-          <h2 class="card-title">4. 조건별 비교 · 추천 적용</h2>
-          <div class="card-sub">수량 · 가격 · 샘플 진행 방식에 따른 예상 차이를 비교합니다.</div>
+          <h2 class="card-title">4. 예상 제작 일정표</h2>
+          <div class="card-sub" id="roadmapSub">오픈일 기준 자동 계산 · 단계를 눌러 완료 표시할 수 있습니다.</div>
         </div>
+        <span class="pill neutral mono" id="roadmapPill">0/4 완료</span>
       </div>
-
-      <div class="dm-tabs" id="dmTabs">
-        <button type="button" class="dm-tab active" data-dm="qty">소량 vs 정규 수량</button>
-        <button type="button" class="dm-tab" data-dm="price">현재가 vs 안전가</button>
-        <button type="button" class="dm-tab" data-dm="sample">선 스와치 vs 바로 QC</button>
+      <div class="dm-tabs" id="rmModeTabs" style="margin-bottom:10px;">
+        <button type="button" class="dm-tab active" data-rmmode="pre">선생산 후 펀딩</button>
+        <button type="button" class="dm-tab" data-rmmode="post">펀딩 성공 후 생산</button>
       </div>
-
-      <div class="dm-table-wrap">
-        <table class="dm-table" id="dmTable"></table>
-      </div>
-
-      <div class="dm-conclusion">
-        <div class="dm-conclusion-txt" id="dmConclusion"></div>
-        <button type="button" class="btn btn-ink btn-sm" id="dmApplyBtn">추천안 적용</button>
-      </div>
+      <div class="roadmap" id="roadmapList"></div>
     </article>
 
     <!-- Ledger + Export -->
@@ -1019,6 +1010,15 @@ table.dm-table {
       </div>
 
       <textarea id="summaryBox" readonly style="margin-top:10px;min-height:110px;font-size:12px;color:var(--ink-muted);" aria-label="진단 요약 문구"></textarea>
+
+      <div style="font-size:11.5px;color:var(--ink-muted);margin:14px 0 6px 2px;font-weight:600;">
+        참고 사례 · 성수드래곤 기존 펀딩 실적 (현재 프로젝트와 별개)
+      </div>
+      <div class="proof-strip" aria-label="성수드래곤 기존 텀블벅 실적">
+        <div class="proof-item"><strong>3,154만</strong><span>실제 누적</span></div>
+        <div class="proof-item"><strong>3,011%</strong><span>2차 달성</span></div>
+        <div class="proof-item"><strong>214명</strong><span>후원자</span></div>
+      </div>
 
       <p class="contact-meta">
         <strong>스타일 어썸 (STYLE AWESOME) · 모엘리 (MOELLI)</strong><br>
