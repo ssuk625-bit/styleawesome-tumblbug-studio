@@ -64,7 +64,7 @@ html, body {
   -webkit-font-smoothing: antialiased;
 }
 
-body { padding-bottom: calc(82px + env(safe-area-inset-bottom)); }
+body { padding-bottom: calc(132px + env(safe-area-inset-bottom)); }
 
 .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 
@@ -215,7 +215,7 @@ body { padding-bottom: calc(82px + env(safe-area-inset-bottom)); }
   background: var(--surface-sub);
   border: 1px solid var(--line);
   border-radius: 10px;
-  display: flex;
+  display: none;
   flex-direction: column;
   align-items: center;
   justify-content: center;
@@ -232,6 +232,7 @@ body { padding-bottom: calc(82px + env(safe-area-inset-bottom)); }
   display: none;
   border-radius: 4px;
 }
+.photo-stage.has-img { display: flex; }
 .photo-stage.has-img img { display: block; }
 .photo-stage.has-img .photo-empty { display: none; }
 .photo-empty { text-align: center; color: var(--ink-muted); padding: 12px; }
@@ -268,9 +269,9 @@ body { padding-bottom: calc(82px + env(safe-area-inset-bottom)); }
   align-items: center;
   gap: 6px;
 }
-.price-direct input[type="number"] {
-  width: 112px;
-  min-height: 32px;
+.price-direct input[type="text"] {
+  width: 118px;
+  min-height: 36px;
   padding: 4px 8px;
   border-radius: 7px;
   border: 1px solid var(--line);
@@ -281,8 +282,12 @@ body { padding-bottom: calc(82px + env(safe-area-inset-bottom)); }
   font-weight: 700;
   text-align: right;
 }
-.price-direct input[type="number"]:focus { outline: none; border-color: var(--ink); }
+.price-direct input[type="text"]:focus { outline: none; border-color: var(--ink); }
 .price-direct span { font-size: 12px; color: var(--ink-muted); font-weight: 700; }
+
+.photo-help { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.photo-help .btn { cursor: pointer; flex: 0 0 auto; }
+.photo-hint { font-size: 11.5px; color: var(--ink-muted); line-height: 1.45; flex: 1 1 160px; }
 
 .pv-meta { margin-top: 10px; }
 .pv-title { font-size: 14.5px; font-weight: 800; margin: 0; letter-spacing: -0.02em; }
@@ -712,12 +717,38 @@ table.dm-table {
   left: 0; right: 0; bottom: 0;
   background: var(--surface);
   border-top: 1px solid var(--line);
-  padding: 9px 14px calc(9px + env(safe-area-inset-bottom));
+  padding: 8px 14px calc(9px + env(safe-area-inset-bottom));
   display: flex;
+  flex-direction: column;
   gap: 8px;
   z-index: 40;
 }
 .bottom-bar .btn { flex: 1; min-height: 44px; }
+.bb-summary {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 5px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--surface-sub);
+  color: var(--ink);
+  font-family: var(--font-body);
+  cursor: pointer;
+  text-align: left;
+}
+.bb-summary:active { transform: scale(0.99); }
+.bb-summary.loss { border-color: var(--danger-line); background: var(--danger-bg); }
+.bb-item { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; min-width: 0; flex: 1; }
+.bb-item small { font-size: 10.5px; color: var(--ink-muted); font-weight: 600; white-space: nowrap; }
+.bb-item strong { font-family: var(--font-mono); font-size: 13.5px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; }
+.bb-item strong.ok { color: var(--ok); }
+.bb-item strong.warn { color: var(--warn); }
+.bb-item strong.danger { color: var(--danger); }
+.bb-go { flex: 0 0 auto; font-size: 11px; color: var(--ink-soft); font-weight: 700; white-space: nowrap; }
+.bb-actions { display: flex; gap: 8px; }
 @media (min-width: 900px) {
   .bottom-bar { display: none; }
   body { padding-bottom: 40px; }
@@ -726,7 +757,7 @@ table.dm-table {
 .toast {
   position: fixed;
   left: 50%;
-  bottom: calc(22px + env(safe-area-inset-bottom));
+  bottom: calc(136px + env(safe-area-inset-bottom));
   transform: translateX(-50%) translateY(16px);
   background: rgba(20,20,19,0.94);
   color: #fff;
@@ -740,8 +771,17 @@ table.dm-table {
   z-index: 99;
 }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+@media (min-width: 900px) {
+  .toast { bottom: calc(24px + env(safe-area-inset-bottom)); }
+}
 
 .hidden { display: none !important; }
+
+.rail-card.flash { animation: railFlash 1.1s ease; }
+@keyframes railFlash {
+  0% { box-shadow: 0 0 0 0 rgba(20,20,19,0.32); }
+  100% { box-shadow: 0 0 0 12px rgba(20,20,19,0); }
+}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js" defer></script>
 </head>
@@ -760,7 +800,7 @@ table.dm-table {
 <main class="wrap">
   <!-- Left Rail: Live Verdict + Preview -->
   <aside class="rail">
-    <div class="card">
+    <div class="card rail-card" id="railCard">
       <div class="verdict-box warn" id="verdictBox">
         <div class="verdict-top">
           <div>
@@ -779,7 +819,7 @@ table.dm-table {
           <div class="kpi-v" id="kProfit">0원</div>
         </div>
         <div class="kpi">
-          <div class="kpi-k">예상 수익률 (세전)</div>
+          <div class="kpi-k">예상 수익률 (세전) <span style="font-weight:500;">(순수익 ÷ 총후원액)</span></div>
           <div class="kpi-v" id="kMargin">0%</div>
         </div>
         <div class="kpi">
@@ -788,24 +828,19 @@ table.dm-table {
         </div>
         <div class="kpi">
           <div class="kpi-k">오픈까지 남은 기간</div>
-          <div class="kpi-v" id="kDays">D-70</div>
+          <div class="kpi-v" id="kDays">D-100</div>
         </div>
       </div>
       <div style="font-size:11.5px;color:var(--ink-muted);margin:6px 0 10px 2px;line-height:1.45;">
         ※ 제작 수량 <strong>100% 전량 후원</strong> 기준 예상치입니다. (일부만 판매 시 수익은 달라집니다)
       </div>
 
-      <label class="photo-stage" id="photoStage" for="photoInput">
+      <!-- 사진 미리보기 (사진·모델을 올렸을 때만 표시) -->
+      <label class="photo-stage" id="photoStage" for="photoInput" style="margin-bottom:10px;">
         <span class="photo-tag" id="pvCat">고급 코트</span>
         <img id="pvImg" alt="제품 미리보기">
-        <div class="photo-empty">
-          <strong>사진 · 도안 올리기</strong>
-          <span>안드로이드 앱에서 안 열리면 웹 링크에서 올려 주세요</span>
-        </div>
         <span class="photo-re">바꾸기</span>
       </label>
-      <input type="file" id="photoInput" class="sr-file" accept="image/*" aria-label="제품 사진 업로드">
-      <div class="alert-box" id="photoAlert"></div>
 
       <div class="pv-meta">
         <h2 class="pv-title" id="pvTitle">나만의 시그니처 프로젝트</h2>
@@ -829,7 +864,7 @@ table.dm-table {
       <div class="card-head" style="margin-bottom:8px;">
         <div>
           <h2 class="card-title">내 프로젝트 조건</h2>
-          <div class="card-sub">숫자를 움직이면 아래 예상 수익 · 일정표 · 비교 결과가 바로 바뀝니다.</div>
+          <div class="card-sub">숫자를 움직이면 예상 수익 · 제작 일정 · 조건 비교가 바로 바뀝니다.</div>
         </div>
         <span class="pill neutral" id="unitCostPill">일반 단가 기준</span>
       </div>
@@ -851,7 +886,7 @@ table.dm-table {
 
       <div class="ctrl-grid two">
         <div class="field">
-          <label for="inQty"><span id="qtyLabel">제작 수량 (200장부터 기본 단가 · 소량 제작 가능)</span><span class="val" id="qtyText">100장</span></label>
+          <label for="inQty"><span id="qtyLabel">제작 수량 (최소 100장 · 기본 단가 200장~)</span><span class="val" id="qtyText">100장</span></label>
           <input type="range" id="inQty" min="100" max="1000" step="50" value="100">
           <div class="ticks" id="qtyTicks"><span>100</span><span>200</span><span>500</span><span>1,000</span></div>
         </div>
@@ -859,7 +894,7 @@ table.dm-table {
           <label for="inPrice">
             <span>예상 후원가</span>
             <span class="price-direct">
-              <input type="number" id="inPriceNum" min="5000" max="500000" step="1000" value="198000" inputmode="numeric" aria-label="예상 후원가 직접 입력">
+              <input type="text" id="inPriceNum" value="198,000" inputmode="numeric" autocomplete="off" maxlength="9" aria-label="예상 후원가 직접 입력">
               <span>원</span>
               <span class="val" id="priceText" style="display:none;">198,000원</span>
             </span>
@@ -879,6 +914,21 @@ table.dm-table {
           <input type="date" id="inOpenDate">
         </div>
       </div>
+
+      <details class="compact" id="photoDetails">
+        <summary>
+          <span>제품 사진 · 도안 올리기 (선택)</span>
+          <span class="mono" style="font-size:11px;color:var(--ink-soft);">열기/닫기</span>
+        </summary>
+        <div class="inner">
+          <div class="photo-help">
+            <label class="btn" for="photoInput" style="cursor:pointer;">사진 선택</label>
+            <span class="photo-hint">JPG · PNG 권장 · 올린 사진은 미리보기와 진단 결과 이미지에 반영됩니다.</span>
+          </div>
+          <div class="alert-box" id="photoAlert"></div>
+        </div>
+      </details>
+      <input type="file" id="photoInput" class="sr-file" accept="image/*" aria-label="제품 사진 업로드">
 
       <details class="compact">
         <summary>
@@ -906,8 +956,9 @@ table.dm-table {
       <button type="button" class="enav-btn active" data-view="all">전체 보기</button>
       <button type="button" class="enav-btn" data-view="critic">1. 예상 점검</button>
       <button type="button" class="enav-btn" data-view="decision">2. 조건 비교</button>
-      <button type="button" class="enav-btn" data-view="pro">3. 진행 안내</button>
+      <button type="button" class="enav-btn" data-view="ledger">3. 정산 요약</button>
       <button type="button" class="enav-btn" data-view="roadmap">4. 제작 일정</button>
+      <button type="button" class="enav-btn" data-view="pro">5. 진행 안내</button>
     </div>
 
     <!-- SECTION 1: Summary Check -->
@@ -947,11 +998,79 @@ table.dm-table {
       </div>
     </article>
 
-    <!-- SECTION 3: Field Know-how -->
+    <!-- SECTION 3: Ledger -->
+    <div class="card engine-panel" data-engine="ledger">
+      <details class="compact" style="margin-top:0;border:none;background:transparent;" open>
+        <summary style="padding:0 0 8px 0;">
+          <span class="card-title">3. 예상 정산 요약 (참고용)</span>
+          <span class="mono" style="font-size:12px;color:var(--ink-muted);" id="ledgerSummary">보기</span>
+        </summary>
+        <div class="inner" style="padding:0;">
+          <div class="ledger-row total"><span>예상 총 후원 목표액</span><span class="val" id="lTotal">0원</span></div>
+          <div class="ledger-row"><span>제작 원가 (수량 기준)</span><span class="val" id="lProd">0원</span></div>
+          <div class="ledger-row"><span>플랫폼·결제·물류 등 공통 예상 비용</span><span class="val" id="lCommon">0원</span></div>
+          <div class="ledger-row profit" id="lProfitRow"><span>예상 순수익 (세전)</span><span class="val" id="lProfit">0원</span></div>
+          <div style="font-size:11.5px;color:var(--ink-muted);margin:8px 0 2px 2px;line-height:1.45;">
+            ※ 수익률 = 예상 순수익 ÷ 예상 총 후원 금액. 순수익이 마이너스면 수익률도 마이너스(예: -109%)로 표시됩니다.
+          </div>
+        </div>
+      </details>
+
+      <div class="disclaimer">
+        <strong>※ 원가 · 샘플비 기준 안내</strong> · 지금 보여 드리는 현황표는 보기 쉽게 <strong>일반적인 기준 단가</strong>로 적용한 참고용입니다. <strong>각 원단 · 디자인 · 스타일 · 디테일</strong>(수량 · 납기 포함)에 따라 원가는 <strong>현저하게 차이 날 수 있습니다.</strong><br>
+        • <strong>최종 단가 · 납기</strong>는 원단 확정 후 <strong>샘플 확인 단계</strong>에서 확정됩니다.<br>
+        • <strong>샘플비 포함 범위</strong>: 패턴 · 가봉 · 원단 소요 · QC(품질 검수) 확인 (별도 디자인 제안 미포함)<br>
+        • <strong>본생산 연계</strong>: 본생산 진행 시 샘플비 처리 방식은 상담 시 안내드립니다.
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn btn-ink" id="exportBtn">진단 결과 이미지 저장</button>
+        <button type="button" class="btn" id="copyBtn">요약 문구 복사</button>
+      </div>
+
+      <textarea id="summaryBox" readonly style="margin-top:10px;min-height:110px;font-size:12px;color:var(--ink-muted);" aria-label="진단 요약 문구"></textarea>
+
+      <div style="font-size:11.5px;color:var(--ink-muted);margin:14px 0 6px 2px;font-weight:600;">
+        참고 사례 · 성수드래곤 기존 펀딩 실적 (현재 프로젝트와 별개)
+      </div>
+      <div class="proof-strip" aria-label="성수드래곤 기존 텀블벅 실적">
+        <div class="proof-item"><strong>3,154만</strong><span>실제 누적</span></div>
+        <div class="proof-item"><strong>3,011%</strong><span>2차 달성</span></div>
+        <div class="proof-item"><strong>214명</strong><span>후원자</span></div>
+      </div>
+
+      <div class="actions">
+        <a class="btn" href="tel:01033462142">대표 김성수 전화 연결</a>
+        <a class="btn" href="https://ssuk625-bit.github.io/styleawesome-tumblbug-studio/portfolio.pdf" target="_blank" rel="noopener">포트폴리오 PDF 보기</a>
+      </div>
+
+      <p class="contact-meta">
+        <strong>스타일 어썸 (STYLE AWESOME) · 모엘리 (MOELLI)</strong><br>
+        대표 김성수 · T. 010-3346-2142 · E. ssuk625@gmail.com<br>
+        경기도 남양주시 다산지금로 202 다산현대프리미어캠퍼스몰 C동 A열 2층 28호
+      </p>
+    </div>
+    <!-- SECTION 4: Schedule -->
+    <article class="card engine-panel" data-engine="roadmap">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">4. 예상 제작 일정표</h2>
+          <div class="card-sub" id="roadmapSub">오픈일 기준 자동 계산 · 단계를 눌러 완료 표시할 수 있습니다.</div>
+        </div>
+        <span class="pill neutral mono" id="roadmapPill">0/4 완료</span>
+      </div>
+      <div class="dm-tabs" id="rmModeTabs" style="margin-bottom:10px;">
+        <button type="button" class="dm-tab active" data-rmmode="pre">선생산 후 펀딩</button>
+        <button type="button" class="dm-tab" data-rmmode="post">펀딩 성공 후 생산</button>
+      </div>
+      <div class="roadmap" id="roadmapList"></div>
+    </article>
+
+    <!-- SECTION 5: Field Know-how -->
     <article class="card engine-panel" data-engine="pro">
       <div class="card-head">
         <div>
-          <h2 class="card-title">3. 함께하면 좋은 점 · 진행 안내</h2>
+          <h2 class="card-title">5. 함께하면 좋은 점 · 진행 안내</h2>
           <div class="card-sub">복잡한 제작 실무는 나중에 함께 챙겨 드립니다.</div>
         </div>
         <span class="pill ok" id="proPill">안심 진행</span>
@@ -978,74 +1097,21 @@ table.dm-table {
       </div>
     </article>
 
-    <!-- SECTION 4: Schedule -->
-    <article class="card engine-panel" data-engine="roadmap">
-      <div class="card-head">
-        <div>
-          <h2 class="card-title">4. 예상 제작 일정표</h2>
-          <div class="card-sub" id="roadmapSub">오픈일 기준 자동 계산 · 단계를 눌러 완료 표시할 수 있습니다.</div>
-        </div>
-        <span class="pill neutral mono" id="roadmapPill">0/4 완료</span>
-      </div>
-      <div class="dm-tabs" id="rmModeTabs" style="margin-bottom:10px;">
-        <button type="button" class="dm-tab active" data-rmmode="pre">선생산 후 펀딩</button>
-        <button type="button" class="dm-tab" data-rmmode="post">펀딩 성공 후 생산</button>
-      </div>
-      <div class="roadmap" id="roadmapList"></div>
-    </article>
-
-    <!-- Ledger + Export -->
-    <div class="card">
-      <details class="compact" style="margin-top:0;border:none;background:transparent;" open>
-        <summary style="padding:0 0 8px 0;">
-          <span class="card-title">예상 정산 요약 (참고용)</span>
-          <span class="mono" style="font-size:12px;color:var(--ink-muted);" id="ledgerSummary">보기</span>
-        </summary>
-        <div class="inner" style="padding:0;">
-          <div class="ledger-row total"><span>예상 총 후원 목표액</span><span class="val" id="lTotal">0원</span></div>
-          <div class="ledger-row"><span id="lUnitLabel">예상 총 제작 · 진행 비용 (VAT·수수료·물류·샘플 포함)</span><span class="val" id="lProd">0원</span></div>
-          <div class="ledger-row profit" id="lProfitRow"><span>예상 순수익 (세전)</span><span class="val" id="lProfit">0원</span></div>
-        </div>
-      </details>
-
-      <div class="disclaimer">
-        <strong>※ 원가 · 샘플비 기준 안내</strong> · 지금 보여 드리는 현황표는 보기 쉽게 <strong>일반적인 기준 단가</strong>로 적용한 참고용입니다. <strong>각 원단 · 디자인 · 스타일 · 디테일</strong>(수량 · 납기 포함)에 따라 원가는 <strong>현저하게 차이 날 수 있습니다.</strong><br>
-        • <strong>최종 단가 · 납기</strong>는 원단 확정 후 <strong>샘플 확인 단계</strong>에서 확정됩니다.<br>
-        • <strong>샘플비 포함 범위</strong>: 패턴 · 가봉 · 원단 소요 · QC(품질 검수) 확인 (별도 디자인 제안 미포함)<br>
-        • <strong>본생산 연계</strong>: 본생산 진행 시 샘플비 처리 방식은 상담 시 안내드립니다.
-      </div>
-
-      <div class="actions">
-        <button type="button" class="btn btn-ink" id="exportBtn">진단 결과 이미지 저장</button>
-        <button type="button" class="btn" id="copyBtn">요약 문구 복사</button>
-        <a class="btn" href="tel:01033462142">대표 김성수 전화 연결</a>
-        <a class="btn" href="https://ssuk625-bit.github.io/styleawesome-tumblbug-studio/portfolio.pdf" target="_blank" rel="noopener">포트폴리오 PDF 보기</a>
-      </div>
-
-      <textarea id="summaryBox" readonly style="margin-top:10px;min-height:110px;font-size:12px;color:var(--ink-muted);" aria-label="진단 요약 문구"></textarea>
-
-      <div style="font-size:11.5px;color:var(--ink-muted);margin:14px 0 6px 2px;font-weight:600;">
-        참고 사례 · 성수드래곤 기존 펀딩 실적 (현재 프로젝트와 별개)
-      </div>
-      <div class="proof-strip" aria-label="성수드래곤 기존 텀블벅 실적">
-        <div class="proof-item"><strong>3,154만</strong><span>실제 누적</span></div>
-        <div class="proof-item"><strong>3,011%</strong><span>2차 달성</span></div>
-        <div class="proof-item"><strong>214명</strong><span>후원자</span></div>
-      </div>
-
-      <p class="contact-meta">
-        <strong>스타일 어썸 (STYLE AWESOME) · 모엘리 (MOELLI)</strong><br>
-        대표 김성수 · T. 010-3346-2142 · E. ssuk625@gmail.com<br>
-        경기도 남양주시 다산지금로 202 다산현대프리미어캠퍼스몰 C동 A열 2층 28호
-      </p>
-    </div>
   </section>
 </main>
 
-<div class="bottom-bar">
-  <button type="button" class="btn btn-ink" id="mExportBtn">결과 저장</button>
-  <button type="button" class="btn" id="mCopyBtn">요약 복사</button>
-  <a class="btn" href="tel:01033462142" style="text-align:center;">전화 문의</a>
+<div class="bottom-bar" id="bottomBar">
+  <button type="button" class="bb-summary" id="bbSummary" aria-label="예상 순수익 · 수익률 · 점수 요약. 탭하면 상단 결과 카드로 이동합니다">
+    <span class="bb-item"><small>예상 순수익</small><strong id="bbProfit">0원</strong></span>
+    <span class="bb-item"><small>수익률</small><strong id="bbMargin">0%</strong></span>
+    <span class="bb-item" style="flex:0 0 auto;"><small>오픈 점수</small><strong id="bbScore">62점</strong></span>
+    <span class="bb-go">결과 보기 ↑</span>
+  </button>
+  <div class="bb-actions">
+    <button type="button" class="btn btn-ink" id="mExportBtn">결과 저장</button>
+    <button type="button" class="btn" id="mCopyBtn">요약 복사</button>
+    <a class="btn" href="tel:01033462142" style="text-align:center;">전화 문의</a>
+  </div>
 </div>
 <div class="toast" id="toast"></div>
 
@@ -1241,6 +1307,7 @@ table.dm-table {
   ];
 
   const el = id => document.getElementById(id);
+  const fmtNum = n => Math.round(n).toLocaleString("ko-KR");
   const fmt = n => Math.round(n).toLocaleString("ko-KR") + "원";
   const fmtSigned = n => (n >= 0 ? "+" : "-") + Math.abs(Math.round(n)).toLocaleString("ko-KR") + "원";
 
@@ -1272,23 +1339,23 @@ table.dm-table {
   let lastOneMove = null;
   let lastDmAction = null;
 
-  // Restore saved open date if present, else default +70 days
+  // Restore saved open date if it is today or later; otherwise default to today + 100 days
   const today = new Date();
   const savedDate = localStorage.getItem("sa_pf_open_date");
-  if (savedDate && /^\d{4}-\d{2}-\d{2}$/.test(savedDate)) {
+  if (savedDate && /^\d{4}-\d{2}-\d{2}$/.test(savedDate) && daysBetween(today, savedDate) >= 0) {
     el("inOpenDate").value = savedDate;
   } else {
     const def = new Date(today);
-    def.setDate(def.getDate() + 70);
+    def.setDate(def.getDate() + 100);
     el("inOpenDate").value = toISO(def);
   }
 
-  function showToast(msg) {
+  function showToast(msg, ms) {
     const t = el("toast");
     t.textContent = msg;
     t.classList.add("show");
     clearTimeout(showToast._t);
-    showToast._t = setTimeout(() => t.classList.remove("show"), 2100);
+    showToast._t = setTimeout(() => t.classList.remove("show"), ms || 2100);
   }
 
   function calcScenario(catKey, qtyInput, priceInput) {
@@ -1327,7 +1394,6 @@ table.dm-table {
 
   function syncPriceBounds() {
     const pEl = el("inPrice");
-    const nEl = el("inPriceNum");
     let min = 5000, max = 500000, step = 1000;
     let ticks = ["5,000", "250,000", "500,000"];
     if (currentCat === "socks") {
@@ -1341,7 +1407,6 @@ table.dm-table {
       ticks = ["10,000", "130,000", "250,000"];
     }
     pEl.min = String(min); pEl.max = String(max); pEl.step = String(step);
-    nEl.min = String(min); nEl.max = "500000"; nEl.step = String(step);
     el("priceTicks").innerHTML = ticks.map(t => `<span>${t}</span>`).join("");
   }
 
@@ -1365,25 +1430,25 @@ table.dm-table {
     qEl.min = String(min);
     qEl.value = String(min);
     if (currentCat === "socks") {
-      el("qtyLabel").textContent = "제작 수량 (기본 500켤레 · 최소 300켤레 추가비용)";
+      el("qtyLabel").textContent = "제작 수량 (최소 300켤레 · 기본 단가 500켤레~)";
       renderExactTicks("qtyTicks", min, max, [300, 500, 750, 1000]);
     } else if (currentCat === "doll") {
-      el("qtyLabel").textContent = "제작 수량 (기본 500개 · 최소 300개 추가비용)";
+      el("qtyLabel").textContent = "제작 수량 (최소 300개 · 기본 단가 500개~)";
       renderExactTicks("qtyTicks", min, max, [300, 500, 750, 1000]);
     } else if (currentCat === "knit") {
-      el("qtyLabel").textContent = "제작 수량 (1컬러 150장 · 2컬러 컬러당 100장)";
+      el("qtyLabel").textContent = "제작 수량 (1컬러 150장 · 2컬러 컬러당 100장 · 기본 단가 200장~)";
       renderExactTicks("qtyTicks", min, max, [150, 200, 500, 1000]);
     } else if (info.moq >= 200) {
-      el("qtyLabel").textContent = `제작 수량 (${info.label} 200${info.unit}~)`;
+      el("qtyLabel").textContent = `제작 수량 (최소 200${info.unit}~ · 기본 단가 200${info.unit}~)`;
       renderExactTicks("qtyTicks", min, max, [200, 400, 700, 1000]);
     } else {
-      el("qtyLabel").textContent = `제작 수량 (기본 ${info.stdQty}${info.unit} · 최소 100${info.unit} 추가비용)`;
+      el("qtyLabel").textContent = `제작 수량 (최소 ${info.moq}${info.unit} · 기본 단가 ${info.stdQty}${info.unit}~)`;
       renderExactTicks("qtyTicks", min, max, [100, 200, 500, 1000]);
     }
   }
 
   function buildRoadmap(c) {
-    const openStr = el("inOpenDate").value || toISO(new Date(today.getTime() + 70 * 86400000));
+    const openStr = el("inOpenDate").value || toISO(new Date(today.getTime() + 100 * 86400000));
     const daysLeft = daysBetween(today, openStr);
     const scale = c.info.leadDays / 70;
     const mk = (id, offsetDays, name, tip) => {
@@ -1645,7 +1710,9 @@ table.dm-table {
       `• 희망 원단: ${fabric}`,
       `• 조건: ${c.qty.toLocaleString("ko-KR")}${c.info.unit} · 후원가 ${fmt(c.price)} · 목표액 ${fmt(c.total)}`,
       `• 준비 점수: ${cr.score}/100 (조정 권장 ${cr.dangerCount}건 · 확인 권장 ${cr.warnCount}건)`,
-      `• 예상 현실 순수익: ${fmtSigned(c.profit)} (${c.margin.toFixed(1)}%)`,
+      `• 예상 현실 순수익: ${fmtSigned(c.profit)} (수익률 ${c.margin.toFixed(1)}% · 순수익 ÷ 총후원액)`,
+      `• 제작 원가 (수량 기준): -${fmt(c.prod)}`,
+      `• 플랫폼·결제·물류 등 공통 예상 비용: -${fmt(c.vat + c.fee + c.ship + c.mkt + c.sampleVat)}`,
       `• 제작 방식: ${rm.mode === "post" ? "펀딩 성공 후 생산" : "선생산 후 펀딩"}`,
       `• 오픈 예정일: ${rm.openStr} (D-${rm.daysLeft})`,
       topWeak ? `• 먼저 살펴볼 점: ${topWeak.title}` : `• 먼저 살펴볼 점: 현재 큰 조정 사항 없음`,
@@ -1674,10 +1741,10 @@ table.dm-table {
     meter.style.width = cr.score + "%";
     meter.style.background = cr.score >= 78 ? "var(--ok)" : cr.score >= 52 ? "var(--warn)" : "var(--danger)";
     el("verdictMsg").textContent = cr.dangerCount > 0
-      ? `먼저 살펴보면 좋은 항목이 ${cr.dangerCount}건 있어요. 아래 1번에서 편하게 확인해 보세요.`
+      ? `조정 권장 ${cr.dangerCount}건 · 확인 권장 ${cr.warnCount}건이 있어요. 1번 예상 점검에서 확인해 보세요.`
       : cr.warnCount > 0
-      ? `진행할 수 있는 상태예요. ${cr.warnCount}가지만 더 챙기면 수익과 일정이 훨씬 여유로워져요.`
-      : "수익 · 수량 · 일정 모두 안정적이에요. 샘플 상담부터 바로 시작할 수 있어요.";
+      ? `조정 권장 0건 · 확인 권장 ${cr.warnCount}건이 있어요. 이것만 챙기면 수익과 일정이 훨씬 여유로워져요.`
+      : "조정 권장 0건 · 확인 권장 0건 · 수익 · 수량 · 일정 모두 안정적이에요. 샘플 상담부터 바로 시작할 수 있어요.";
 
     // KPIs
     const kp = el("kProfit");
@@ -1701,7 +1768,7 @@ table.dm-table {
     el("qtyText").textContent = c.qty.toLocaleString("ko-KR") + c.info.unit;
     el("priceText").textContent = fmt(c.price);
     if (document.activeElement !== el("inPriceNum")) {
-      el("inPriceNum").value = String(c.price);
+      el("inPriceNum").value = fmtNum(c.price);
     }
     el("unitCostPill").textContent = c.isSmall ? "소량 제작 조건" : "기본 수량 조건";
 
@@ -1768,11 +1835,25 @@ table.dm-table {
     // Engine 4: Decision Matrix
     renderDecisionMatrix(c);
 
-    // Ledger (simplified 3 lines — no unit cost/logistics breakdown)
-    const totalCost = c.prod + c.vat + c.fee + c.ship + c.mkt + c.sampleVat;
+    // Bottom fixed bar mini summary (tap → top result card)
+    const bbProfit = el("bbProfit");
+    bbProfit.textContent = fmtSigned(c.profit);
+    bbProfit.className = c.profit < 0 ? "danger" : "ok";
+    const bbMargin = el("bbMargin");
+    bbMargin.textContent = c.margin.toFixed(1) + "%";
+    bbMargin.className = c.margin < 0 ? "danger" : c.margin < 15 ? "warn" : "ok";
+    const bbScore = el("bbScore");
+    bbScore.textContent = cr.score + "점";
+    bbScore.className = cr.score >= 78 ? "ok" : cr.score >= 52 ? "warn" : "danger";
+    el("bbSummary").classList.toggle("loss", c.profit < 0);
+    bbMargin.parentElement.title = "수익률 = 순수익 ÷ 총후원액";
+
+    // Ledger (2 cost categories only — no unit cost / detail breakdown)
+    const commonCost = c.vat + c.fee + c.ship + c.mkt + c.sampleVat;
     el("ledgerSummary").textContent = `순수익 ${fmtSigned(c.profit)}`;
     el("lTotal").textContent = fmt(c.total);
-    el("lProd").textContent = "-" + fmt(totalCost);
+    el("lProd").textContent = "-" + fmt(c.prod);
+    el("lCommon").textContent = "-" + fmt(commonCost);
     el("lProfit").textContent = fmtSigned(c.profit);
     el("lProfitRow").classList.toggle("minus", c.profit < 0);
 
@@ -1801,7 +1882,7 @@ table.dm-table {
         syncPriceBounds();
         el("inFabric").value = m.fabric;
         el("inPrice").value = String(m.price);
-        el("inPriceNum").value = String(m.price);
+        el("inPriceNum").value = fmtNum(m.price);
         el("inTitle").value = m.title;
         document.querySelectorAll(".model-card").forEach(x => x.classList.toggle("active", x.dataset.key === m.key));
         const img = el("pvImg");
@@ -1870,15 +1951,15 @@ table.dm-table {
       el("summaryBox").select();
       try {
         if (document.execCommand("copy")) {
-          showToast("요약 문구를 복사했어요! 문의 시 함께 보내 주세요.");
+          showToast("복사됨 · 카톡/문자로 붙여넣어 보내기", 3200);
           return;
         }
       } catch (_) {}
-      showToast("요약이 선택됐어요! 길게 눌러 복사 후 문의 시 보내 주세요.");
+      showToast("요약이 선택됐어요! 길게 눌러 복사한 뒤 카톡/문자로 붙여넣어 보내기", 3200);
     };
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(txt).then(() => {
-        showToast("요약 문구를 복사했어요! 문의 시 함께 보내 주세요.");
+        showToast("복사됨 · 카톡/문자로 붙여넣어 보내기", 3200);
       }).catch(fallback);
     } else {
       fallback();
@@ -1914,7 +1995,8 @@ table.dm-table {
     ctx.fillText(cr.score >= 78 ? "결과: 바로 준비 좋아요" : cr.score >= 52 ? "결과: 조금만 다듬으면 좋아요" : "결과: 함께 맞춰 보면 좋아요", 340, 206);
     ctx.fillStyle = "#5A5852"; ctx.font = "600 19px Pretendard, sans-serif";
     ctx.fillText(`수량 ${c.qty}${c.info.unit} · 후원가 ${fmt(c.price)} · 목표액 ${fmt(c.total)}`, 340, 240);
-    ctx.fillText(`순수익 ${fmtSigned(c.profit)} (${c.margin.toFixed(1)}%) · 오픈 D-${rm.daysLeft}`, 340, 270);
+    ctx.fillText(`순수익 ${fmtSigned(c.profit)} (수익률 ${c.margin.toFixed(1)}% · 순수익÷총후원액)`, 340, 268);
+    ctx.fillText(`오픈 D-${rm.daysLeft}`, 340, 298);
 
     // Image box
     ctx.fillStyle = "#FFFFFF"; ctx.fillRect(48, 324, 340, 340);
@@ -1949,7 +2031,7 @@ table.dm-table {
     ctx.fillStyle = "#FFFFFF"; ctx.fillRect(48, 690, W - 96, 200);
     ctx.strokeRect(48, 690, W - 96, 200);
     ctx.fillStyle = "#141413"; ctx.font = "800 21px Pretendard, sans-serif";
-    ctx.fillText(`2. 예상 제작 일정표 (오픈 목표: ${rm.openStr})`, 72, 730);
+    ctx.fillText(`4. 예상 제작 일정표 (오픈 목표: ${rm.openStr})`, 72, 730);
     rm.steps.forEach((s, idx) => {
       const y = 774 + idx * 38;
       ctx.fillStyle = s.late ? "#B93222" : s.done ? "#176346" : "#141413";
@@ -2000,8 +2082,9 @@ table.dm-table {
       syncQtyBounds();
       syncPriceBounds();
       el("inPrice").value = String(CATS[currentCat].defaultPrice);
-      el("inPriceNum").value = String(CATS[currentCat].defaultPrice);
+      el("inPriceNum").value = fmtNum(CATS[currentCat].defaultPrice);
       render();
+      if (prevCat !== currentCat) showToast("품목 기준 기본값으로 바뀌었어요");
     });
   });
   document.querySelectorAll(".enav-btn").forEach(btn => {
@@ -2025,14 +2108,37 @@ table.dm-table {
     });
   });
   ["inQty", "inPrice", "inFabric", "inBrand", "inTitle"].forEach(id => el(id).addEventListener("input", render));
+  function placeCaretAfterDigits(input, digitCount) {
+    const v = input.value;
+    if (digitCount <= 0) { try { input.setSelectionRange(0, 0); } catch (_) {} return; }
+    let seen = 0, pos = v.length;
+    for (let i = 0; i < v.length; i++) {
+      if (/\d/.test(v[i])) seen++;
+      if (seen === digitCount) { pos = i + 1; break; }
+    }
+    try { input.setSelectionRange(pos, pos); } catch (_) {}
+  }
   el("inPriceNum").addEventListener("input", () => {
-    const raw = Number(el("inPriceNum").value);
-    if (!Number.isFinite(raw) || raw < 5000) return;
-    const clamped = Math.min(500000, Math.round(raw));
+    const nEl = el("inPriceNum");
+    const caret = nEl.selectionStart == null ? nEl.value.length : nEl.selectionStart;
+    const digitsBefore = nEl.value.slice(0, caret).replace(/[^0-9]/g, "").length;
+    const digits = nEl.value.replace(/[^0-9]/g, "");
+    if (!digits) { nEl.value = ""; return; }
+    const raw = Number(digits);
+    if (!Number.isFinite(raw)) return;
     const pEl = el("inPrice");
+    const min = Number(pEl.min) || 5000;
+    const clamped = Math.min(500000, Math.round(raw));
+    nEl.value = fmtNum(clamped);
+    placeCaretAfterDigits(nEl, Math.min(digitsBefore, String(clamped).length));
+    if (clamped < min) return;
     if (clamped > Number(pEl.max)) pEl.max = String(clamped);
     pEl.value = String(clamped);
     render();
+  });
+  el("inPriceNum").addEventListener("blur", () => {
+    const curPrice = Number(el("inPrice").value) || CATS[currentCat].defaultPrice;
+    el("inPriceNum").value = fmtNum(curPrice);
   });
   el("inOpenDate").addEventListener("change", () => {
     localStorage.setItem("sa_pf_open_date", el("inOpenDate").value);
@@ -2045,6 +2151,14 @@ table.dm-table {
   el("mExportBtn").addEventListener("click", exportReportPng);
   el("copyBtn").addEventListener("click", copySummary);
   el("mCopyBtn").addEventListener("click", copySummary);
+  el("bbSummary").addEventListener("click", () => {
+    const card = el("railCard");
+    card.scrollIntoView({ behavior: "smooth", block: "start" });
+    card.classList.remove("flash");
+    void card.offsetWidth;
+    card.classList.add("flash");
+  });
+  el("railCard").addEventListener("animationend", e => e.currentTarget.classList.remove("flash"));
 
   initModelGallery();
   syncQtyBounds();
