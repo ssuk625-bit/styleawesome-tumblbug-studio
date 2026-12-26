@@ -912,7 +912,7 @@ table.dm-table {
       <div class="ctrl-grid two">
         <div class="field">
           <label for="inQty"><span id="qtyLabel">제작 수량 (최소 100장 · 기본 단가 200장~)</span><span class="val" id="qtyText">100장</span></label>
-          <input type="range" id="inQty" min="100" max="1000" step="50" value="100">
+          <input type="range" id="inQty" min="100" max="1000" step="50" value="100" autocomplete="off">
           <div class="ticks" id="qtyTicks"><span>100</span><span>200</span><span>500</span><span>1,000</span></div>
         </div>
         <div class="field">
@@ -924,7 +924,7 @@ table.dm-table {
               <span class="val" id="priceText" style="display:none;">198,000원</span>
             </span>
           </label>
-          <input type="range" id="inPrice" min="5000" max="500000" step="1000" value="198000">
+          <input type="range" id="inPrice" min="5000" max="500000" step="1000" value="198000" autocomplete="off">
           <div class="ticks" id="priceTicks"><span>5,000</span><span>250,000</span><span>500,000</span></div>
         </div>
       </div>
@@ -1372,6 +1372,17 @@ table.dm-table {
   let uploadedImgObj = null;
   let lastOneMove = null;
   let lastDmAction = null;
+
+  // Prevent browser form/bfcache restoration from carrying over stale slider values
+  function resetInitialInputs() {
+    el("inQty").value = String(CATS[currentCat].moq);
+    el("inPrice").value = String(CATS[currentCat].defaultPrice);
+    el("inPriceNum").value = fmtNum(CATS[currentCat].defaultPrice);
+  }
+  resetInitialInputs();
+  window.addEventListener("pageshow", (e) => {
+    if (e.persisted) { resetInitialInputs(); render(); }
+  });
 
   // Restore saved open date if it is today or later; otherwise default to today + 100 days
   const today = new Date();
