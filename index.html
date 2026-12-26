@@ -923,9 +923,13 @@ table.dm-table {
       <div class="card-head">
         <div>
           <h2 class="card-title">2. 예상 제작 일정표</h2>
-          <div class="card-sub">오픈일 기준 자동 계산 · 단계를 눌러 완료 표시할 수 있습니다.</div>
+          <div class="card-sub" id="roadmapSub">오픈일 기준 자동 계산 · 단계를 눌러 완료 표시할 수 있습니다.</div>
         </div>
-        <span class="pill neutral mono" id="roadmapPill">0/3 완료</span>
+        <span class="pill neutral mono" id="roadmapPill">0/4 완료</span>
+      </div>
+      <div class="dm-tabs" id="rmModeTabs" style="margin-bottom:10px;">
+        <button type="button" class="dm-tab active" data-rmmode="pre">선생산 후 펀딩</button>
+        <button type="button" class="dm-tab" data-rmmode="post">펀딩 성공 후 생산</button>
       </div>
       <div class="roadmap" id="roadmapList"></div>
     </article>
@@ -1249,6 +1253,7 @@ table.dm-table {
 
   let currentCat = "jacket";
   let currentDm = "qty";
+  let currentRmMode = localStorage.getItem("sa_pf_rm_mode") === "post" ? "post" : "pre";
   let currentView = "all";
   let uploadedImgObj = null;
   let lastOneMove = null;
@@ -1353,22 +1358,27 @@ table.dm-table {
   function buildRoadmap(c) {
     const openStr = el("inOpenDate").value || toISO(new Date(today.getTime() + 70 * 86400000));
     const daysLeft = daysBetween(today, openStr);
-    const t = c.info.stageTips;
     const scale = c.info.leadDays / 70;
-    const mk = (id, offsetBase, name, tip) => {
-      const off = Math.round(offsetBase * scale);
-      const dt = addDays(openStr, -off);
+    const mk = (id, offsetDays, name, tip) => {
+      const dt = addDays(openStr, -offsetDays);
       const diff = daysBetween(today, toISO(dt));
-      const done = localStorage.getItem("sa_pf_rm_" + c.catKey + "_" + id) === "1";
-      return { id, off, dateLabel: fmtShortDate(dt), dLabel: off === 0 ? "오픈일" : `오픈 ${off}일 전`, name, tip, late: !done && diff < 0, done };
+      const done = localStorage.getItem("sa_pf_rm_" + currentRmMode + "_" + c.catKey + "_" + id) === "1";
+      const dLabel = offsetDays === 0 ? "오픈일" : offsetDays > 0 ? `오픈 ${offsetDays}일 전` : `오픈 +${Math.abs(offsetDays)}일`;
+      return { id, off: offsetDays, dateLabel: fmtShortDate(dt), dLabel, name, tip, late: !done && diff < 0, done };
     };
-    const steps = [
-      mk("s1", 63, "1. 샘플 기간 (완료 목표)", "소재 상담 · 초기 샘플 제작 및 수정 완료 목표일."),
-      mk("s2", 42, "2. 촬영용 샘플 확인 (마감)", "상세페이지·홍보 촬영용 샘플 최종 확인 마감일."),
-      mk("s3", 14, "3. QC OK 후 본생산 (출고 목표)", "본생산 진행 · 품질 검수 · 포장 출고 목표일."),
-      mk("s4", 0,  "4. 펀딩 오픈 (오픈일)", "텀블벅 프로젝트 공개 및 후원 접수 시작일.")
+    const steps = currentRmMode === "post" ? [
+      mk("p1", Math.round(42 * scale), "1. 샘플 제작 (완료 목표)", "소재 상담 · 초기 샘플 제작 및 수정 완료 목표일."),
+      mk("p2", Math.round(14 * scale), "2. 촬영용 샘플 확인 (마감)", "상세페이지·홍보 촬영용 샘플 최종 확인 마감일."),
+      mk("p3", 0, "3. 펀딩 오픈 (30일 진행)", "텀블벅 프로젝트 공개 및 후원 접수 시작일."),
+      mk("p4", -37, "4. 결제 · 정산 확인 (예상)", "펀딩 종료(30일) 후 결제 마감·정산 확정 시점."),
+      mk("p5", -(37 + Math.round(c.info.leadDays * 0.7)), "5. 본생산 · 품질 검수 · 순차 발송", "초기 재고 부담 없이 확정 수량으로 생산 후 발송합니다.")
+    ] : [
+      mk("s1", Math.round(63 * scale), "1. 샘플 기간 (완료 목표)", "소재 상담 · 초기 샘플 제작 및 수정 완료 목표일."),
+      mk("s2", Math.round(42 * scale), "2. 촬영용 샘플 확인 (마감)", "상세페이지·홍보 촬영용 샘플 최종 확인 마감일."),
+      mk("s3", Math.round(14 * scale), "3. QC OK 후 본생산 (출고 목표)", "본생산 진행 · 품질 검수 · 포장 출고 목표일."),
+      mk("s4", 0, "4. 펀딩 오픈 (오픈일)", "텀블벅 프로젝트 공개 및 후원 접수 시작일.")
     ];
-    return { openStr, daysLeft, steps };
+    return { openStr, daysLeft, mode: currentRmMode, steps };
   }
 
   function runCritic(c, rm) {
@@ -1607,8 +1617,9 @@ table.dm-table {
       `• 품목 / 협력 공장: ${c.info.label} / ${c.info.factory}`,
       `• 희망 원단: ${fabric}`,
       `• 조건: ${c.qty.toLocaleString("ko-KR")}${c.info.unit} · 후원가 ${fmt(c.price)} · 목표액 ${fmt(c.total)}`,
-      `• 준비 점수: ${cr.score}/100 (확인 권장 ${cr.dangerCount}건 · 참고 ${cr.warnCount}건)`,
+      `• 준비 점수: ${cr.score}/100 (조정 권장 ${cr.dangerCount}건 · 확인 권장 ${cr.warnCount}건)`,
       `• 예상 현실 순수익: ${fmtSigned(c.profit)} (${c.margin.toFixed(1)}%)`,
+      `• 제작 방식: ${rm.mode === "post" ? "펀딩 성공 후 생산" : "선생산 후 펀딩"}`,
       `• 오픈 예정일: ${rm.openStr} (D-${rm.daysLeft})`,
       topWeak ? `• 먼저 살펴볼 점: ${topWeak.title}` : `• 먼저 살펴볼 점: 현재 큰 조정 사항 없음`,
       `※ 이 현황표는 보기 쉽게 일반적인 기준 단가로 적용한 참고용이며, 각 원단 · 디자인 · 스타일 · 디테일(수량 · 납기 포함)에 따라 원가는 현저하게 차이 날 수 있습니다. (소재 확정 + 샘플비 ${fmt(c.sample)}, VAT별도 입금 후 최종 확정)`,
@@ -1684,6 +1695,10 @@ table.dm-table {
     }).join("");
 
     // Engine 2: Reverse Roadmap
+    document.querySelectorAll("#rmModeTabs .dm-tab").forEach(b => b.classList.toggle("active", b.dataset.rmmode === currentRmMode));
+    el("roadmapSub").textContent = currentRmMode === "post"
+      ? "초기 투자·재고 부담을 줄이는 방식 (펀딩 30일 + 정산 7일 가정)"
+      : "오픈일 기준 역산 일정 · 단계를 눌러 완료 표시할 수 있습니다.";
     const doneCnt = rm.steps.filter(s => s.done).length;
     el("roadmapPill").textContent = `${doneCnt}/${rm.steps.length} 완료`;
     el("roadmapList").innerHTML = rm.steps.map(s => {
@@ -1700,7 +1715,7 @@ table.dm-table {
     }).join("");
     el("roadmapList").querySelectorAll(".rm-step").forEach(node => {
       node.addEventListener("click", () => {
-        const key = "sa_pf_rm_" + c.catKey + "_" + node.dataset.rmid;
+        const key = "sa_pf_rm_" + currentRmMode + "_" + c.catKey + "_" + node.dataset.rmid;
         const next = localStorage.getItem(key) === "1" ? "0" : "1";
         localStorage.setItem(key, next);
         render();
@@ -1972,6 +1987,13 @@ table.dm-table {
     btn.addEventListener("click", () => {
       currentDm = btn.dataset.dm;
       document.querySelectorAll("#dmTabs .dm-tab").forEach(b => b.classList.toggle("active", b.dataset.dm === currentDm));
+      render();
+    });
+  });
+  document.querySelectorAll("#rmModeTabs .dm-tab").forEach(btn => {
+    btn.addEventListener("click", () => {
+      currentRmMode = btn.dataset.rmmode;
+      localStorage.setItem("sa_pf_rm_mode", currentRmMode);
       render();
     });
   });
