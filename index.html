@@ -1367,18 +1367,20 @@ table.dm-table {
 
     // 1. 수익 한 줄 요약 (단가·세부 항목 미노출)
     if (c.profit < 0) {
+      const targetQ = c.isSmall ? stdQ : Math.min(1000, c.qty + 100);
       items.push({
         sev: "danger", scorePenalty: 30,
-        title: "수익 구조 조정 권장",
-        body: `수량을 ${stdQ}${c.info.unit} 이상으로 늘리거나 후원가를 조정하면 더 여유로워져요.`,
-        impact: `권장 후원가 약 ${fmt(c.safePrice)}`
+        title: "제작 수량을 늘려 보세요",
+        body: `수량을 ${targetQ}${c.info.unit} 이상으로 늘리면 개당 단가가 내려가 수익이 좋아져요.`,
+        impact: `권장 수량: ${targetQ}${c.info.unit} 이상`
       });
     } else if (c.margin < 15) {
+      const targetQ = c.isSmall ? stdQ : Math.min(1000, c.qty + 100);
       items.push({
         sev: "warn", scorePenalty: 14,
-        title: "여유 마진을 조금 더 두면 좋아요",
+        title: "수량을 조금 늘리면 여유로워요",
         body: `현재 예상 순수익률은 약 ${c.margin.toFixed(1)}%입니다.`,
-        impact: `권장 후원가 약 ${fmt(c.safePrice)}`
+        impact: `권장 수량: ${targetQ}${c.info.unit} 이상`
       });
     } else {
       items.push({
@@ -1445,24 +1447,28 @@ table.dm-table {
   }
 
   function pickOneMove(c, rm) {
-    const fabric = (el("inFabric").value || "").trim();
-    if (c.profit < 0 || c.margin < 15) {
-      return {
-        title: `후원가를 ${fmt(c.safePrice)}으로 올리기`,
-        desc: `현재가(${fmt(c.price)}) → ${fmt(c.safePrice)} 조정 시 순수익이 ${fmtSigned(calcScenario(c.catKey, c.qty, c.safePrice).profit - c.profit)} 개선됩니다.`,
-        btn: "안전가 적용",
-        action: () => { el("inPrice").value = String(c.safePrice); render(); showToast("안전 마진 후원가로 조정했어요!"); }
-      };
-    }
+    const stdQ = c.info.stdQty || 200;
     if (c.isSmall) {
-      const stdQ = c.info.stdQty || 200;
       const reg = calcScenario(c.catKey, stdQ, c.price);
       return {
-        title: `수량을 ${stdQ}${c.info.unit}으로 맞추기 (기본 단가 적용)`,
+        title: `제작 수량을 ${stdQ}${c.info.unit}으로 늘리기 (기본 단가 적용)`,
         desc: `${stdQ}${c.info.unit}부터 기본 단가가 적용돼 예상 순수익이 ${fmtSigned(reg.profit - c.profit)} 늘어납니다.`,
         btn: `${stdQ}${c.info.unit} 적용`,
         action: () => { el("inQty").value = String(stdQ); render(); showToast(`${stdQ}${c.info.unit} 기본 단가 구간으로 맞췄어요!`); }
       };
+    }
+    if (c.profit < 0 || c.margin < 15) {
+      const maxQ = Number(el("inQty").max) || 1000;
+      const nextQ = Math.min(maxQ, c.qty + 100);
+      if (nextQ > c.qty) {
+        const grown = calcScenario(c.catKey, nextQ, c.price);
+        return {
+          title: `제작 수량을 ${nextQ}${c.info.unit}으로 늘리기`,
+          desc: `${c.qty}${c.info.unit} → ${nextQ}${c.info.unit}으로 늘리면 단가가 내려가 순수익이 ${fmtSigned(grown.profit - c.profit)} 개선됩니다.`,
+          btn: `${nextQ}${c.info.unit} 적용`,
+          action: () => { el("inQty").value = String(nextQ); render(); showToast(`제작 수량을 ${nextQ}${c.info.unit}으로 늘렸어요!`); }
+        };
+      }
     }
     if (rm.steps.some(s => s.late)) {
       const safeDate = toISO(new Date(today.getTime() + c.info.leadDays * 86400000));
