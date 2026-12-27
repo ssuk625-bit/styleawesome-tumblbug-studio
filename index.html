@@ -7,9 +7,10 @@
 <meta name="description" content="내 제품으로 텀블벅을 열면 실제로 남는지, 언제 시작해야 하는지, 무엇을 고쳐야 하는지 바로 확인하는 스튜디오">
 <!-- v54: 대표 포스터 히어로(라이트박스) + 공유 카드(OG/Twitter) -->
 <!-- v55: 굿즈 세트(의상 1 + 굿즈 1) — 광고 이미지·상세페이지 제작 포함 -->
+<!-- v56: 대표 룩 갤러리에 플떡랜드 실제 제작 굿즈 6종 참조 사진 추가 (클릭 → 굿즈 세트 연결) -->
 <meta property="og:title" content="스타일 어썸 · 텀블벅 펀딩 스튜디오">
 <meta property="og:description" content="내 브랜드 첫 옷, 100장부터 펀딩으로 함께 만듭니다. 샘플 제작부터 펀딩, 생산까지 한눈에 점검해 보세요.">
-<meta property="og:image" content="https://ssuk625-bit.github.io/styleawesome-tumblbug-studio/og-poster.jpg?v=55">
+<meta property="og:image" content="https://ssuk625-bit.github.io/styleawesome-tumblbug-studio/og-poster.jpg?v=56">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="스타일 어썸 — 내 브랜드를 만들고, 펀딩으로 시작하다. 100장부터 제작">
@@ -20,7 +21,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="스타일 어썸 · 텀블벅 펀딩 스튜디오">
 <meta name="twitter:description" content="내 브랜드 첫 옷, 100장부터 펀딩으로 함께 만듭니다. 샘플 제작부터 펀딩, 생산까지 한눈에 점검해 보세요.">
-<meta name="twitter:image" content="https://ssuk625-bit.github.io/styleawesome-tumblbug-studio/og-poster.jpg?v=55">
+<meta name="twitter:image" content="https://ssuk625-bit.github.io/styleawesome-tumblbug-studio/og-poster.jpg?v=56">
 <style>
 :root {
   --bg: #F5F5F2;
@@ -493,9 +494,25 @@ details.compact .inner { padding: 0 10px 10px; }
 .model-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
+  align-items: start;
   gap: 7px;
 }
 @media (min-width: 600px) { .model-grid { grid-template-columns: repeat(6, 1fr); } }
+/* v56: 플떡랜드 굿즈 카드 라벨 (제품명 아래 플떡랜드 · 1개~ / 300개~) */
+.model-card em.mc-tag {
+  display: block;
+  margin-top: -2px;
+  padding: 0 5px 5px;
+  font-style: normal;
+  font-size: 9.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--warn);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 .model-card {
   padding: 0;
   border: 1.5px solid var(--line);
@@ -1230,7 +1247,7 @@ table.dm-table {
 
       <details class="compact">
         <summary>
-          <span>대표 룩 14종 (아웬·벨룬 착용 예시 · 굿즈 포함) · 프로젝트명 편집</span>
+          <span>대표 룩 20종 (아웬·벨룬 착용 예시 · 플떡랜드 굿즈 포함) · 프로젝트명 편집</span>
           <span class="mono" style="font-size:11px;color:var(--ink-soft);">열기/닫기</span>
         </summary>
         <div class="inner">
@@ -1634,7 +1651,15 @@ table.dm-table {
     { key: "gonryongpo_jumper",   name: "곤룡포 자수 점퍼",   cat: "jacket", fabric: "스웨이드 + 골드 자수",               price: 119000, title: "스웨이드 곤룡포 자수 점퍼" },
     { key: "mokpo_coach",         name: "목포 코치자켓",     cat: "jacket", fabric: "매트 블랙 등판 프린트",              price: 119000, title: "쿠레레 목포 코치자켓" },
     { key: "nunu_doll",           name: "누누 캐릭터 인형",   cat: "doll",   fabric: "봉제 인형 원단 (벨보아)",              price: 29000,  title: "누누(Nunu) 캐릭터 봉제 인형" },
-    { key: "nunu_socks",          name: "누누 립 니트양말",   cat: "socks",  fabric: "코마사 면/폴리 골지 니트",             price: 15000,  title: "누누 시그니처 립 니트 양말" }
+    { key: "nunu_socks",          name: "누누 립 니트양말",   cat: "socks",  fabric: "코마사 면/폴리 골지 니트",             price: 15000,  title: "누누 시그니처 립 니트 양말" },
+    // v56: 플떡랜드 실제 제작 굿즈 6종 — 클릭하면 「굿즈 세트 함께 만들기」를 켜고 해당 굿즈를 담는다
+    //      (예시 후원가는 플떡랜드 스마트스토어 시세를 참고한 예시값 · 소량 굿즈 100개 / 인형 500개 기본)
+    { key: "pd_nfc_keyring", name: "NFC LP 키링",    tag: "플떡랜드 · 1개~",   goods: "small", gqty: 100, gprice: 12000, title: "플떡랜드 NFC LP·CD·비디오테이프 키링", alt: "플떡랜드 NFC LP·CD·비디오테이프 키링 (소량 굿즈 1개~)" },
+    { key: "pd_minibook",    name: "미니책 키링",     tag: "플떡랜드 · 1개~",   goods: "small", gqty: 100, gprice: 9000,  title: "플떡랜드 미니책 키링", alt: "플떡랜드 미니책 키링 (소량 굿즈 1개~)" },
+    { key: "pd_memobook",    name: "메모북 키링",     tag: "플떡랜드 · 1개~",   goods: "small", gqty: 100, gprice: 9000,  title: "플떡랜드 쁘띠 메모북 키링", alt: "플떡랜드 쁘띠 메모북 키링 (소량 굿즈 1개~)" },
+    { key: "pd_clicker",     name: "책 클리커",       tag: "플떡랜드 · 1개~",   goods: "small", gqty: 100, gprice: 12000, title: "플떡랜드 소반 책 클리커", alt: "플떡랜드 소반 책 클리커 (소량 굿즈 1개~)" },
+    { key: "pd_photoholder", name: "카메라 포토홀더", tag: "플떡랜드 · 1개~",   goods: "small", gqty: 100, gprice: 12000, title: "플떡랜드 카메라 포토홀더", alt: "플떡랜드 카메라 포토홀더 (소량 굿즈 1개~)" },
+    { key: "pd_mascot_doll", name: "마냥이 인형",     tag: "플떡랜드 · 300개~", goods: "doll",  gqty: 500, gprice: 29000, title: "플떡랜드 마냥이 캐릭터 인형", alt: "플떡랜드 마냥이 캐릭터 인형 (봉제 인형 300개~)" }
   ];
 
   const el = id => document.getElementById(id);
@@ -2364,15 +2389,53 @@ table.dm-table {
     });
   }
 
+  // v56: 플떡랜드 굿즈 카드 — 기존 의상 프로젝트에 「굿즈 세트 함께 만들기」를 켜고 굿즈 종류 · 수량 · 예시 후원가를 담는다
+  function applyGoodsModel(m) {
+    let switched = false;
+    if (!goodsSetAllowed()) {
+      // 인형 · 양말(단품) 품목에서는 굿즈 세트를 켤 수 없으므로 고급 코트 기본 조건으로 바꾼다
+      currentCat = "coat";
+      syncQtyBounds();
+      syncPriceBounds();
+      el("inPrice").value = String(CATS.coat.defaultPrice);
+      el("inPriceNum").value = fmtNum(CATS.coat.defaultPrice);
+      el("inFabric").value = "";
+      switched = true;
+    }
+    goodsSet.on = true;
+    goodsSet.key = m.goods;
+    goodsSet.qty[m.goods] = m.gqty;
+    goodsSet.price[m.goods] = m.gprice;
+    syncGoodsControls();
+    el("inTitle").value = m.title;
+    document.querySelectorAll(".model-card").forEach(x => x.classList.toggle("active", x.dataset.key === m.key));
+    const img = el("pvImg");
+    img.onload = () => {
+      uploadedImgObj = img;
+      el("photoStage").classList.add("has-img");
+      el("photoAlert").style.display = "none";
+      showToast(switched
+        ? `「${m.name}」 플떡랜드 굿즈 세트 — 의상은 고급 코트 기본 조건으로 맞췄어요`
+        : `「${m.name}」 플떡랜드 굿즈를 굿즈 세트에 담았어요!`);
+    };
+    img.src = "models/" + m.key + ".jpg";
+    render();
+  }
+
   function initModelGallery() {
     const grid = el("modelGrid");
     MODELS.forEach(m => {
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "model-card";
+      btn.className = "model-card" + (m.goods ? " goods-card" : "");
       btn.dataset.key = m.key;
-      btn.innerHTML = `<img src="models/${m.key}.jpg" alt="${m.name}" loading="lazy"><span>${m.name}</span>`;
+      if (m.goods) {
+        btn.title = `${m.name} — ${m.tag} · 예시 후원가 ${fmt(m.gprice)}`;
+        btn.setAttribute("aria-label", `${m.alt || m.name} · ${m.tag} · 예시 후원가 ${fmt(m.gprice)}`);
+      }
+      btn.innerHTML = `<img src="models/${m.key}.jpg" alt="${m.alt || m.name}" loading="lazy"><span>${m.name}</span>` + (m.goods ? `<em class="mc-tag">${m.tag}</em>` : "");
       btn.addEventListener("click", () => {
+        if (m.goods) { applyGoodsModel(m); return; }
         currentCat = m.cat;
         if (!goodsSetAllowed()) goodsSet.on = false;
         syncQtyBounds();
