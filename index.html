@@ -8,9 +8,10 @@
 <!-- v54: 대표 포스터 히어로(라이트박스) + 공유 카드(OG/Twitter) -->
 <!-- v55: 굿즈 세트(의상 1 + 굿즈 1) — 광고 이미지·상세페이지 제작 포함 -->
 <!-- v56: 대표 룩 갤러리에 플떡랜드 실제 제작 굿즈 6종 참조 사진 추가 (클릭 → 굿즈 세트 연결) -->
+<!-- v57: 형님 실물 굿즈 4종 추가 — KORAIL 서울역 여권케이스 · 문화재청 홀로그램 북마크 (사진) / 캐릭터 여권케이스 · 캐릭터 네임택 (플떡랜드 굿즈 영상 프레임) -->
 <meta property="og:title" content="스타일 어썸 · 텀블벅 펀딩 스튜디오">
 <meta property="og:description" content="내 브랜드 첫 옷, 100장부터 펀딩으로 함께 만듭니다. 샘플 제작부터 펀딩, 생산까지 한눈에 점검해 보세요.">
-<meta property="og:image" content="https://ssuk625-bit.github.io/styleawesome-tumblbug-studio/og-poster.jpg?v=56">
+<meta property="og:image" content="https://ssuk625-bit.github.io/styleawesome-tumblbug-studio/og-poster.jpg?v=57">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="스타일 어썸 — 내 브랜드를 만들고, 펀딩으로 시작하다. 100장부터 제작">
@@ -21,7 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="스타일 어썸 · 텀블벅 펀딩 스튜디오">
 <meta name="twitter:description" content="내 브랜드 첫 옷, 100장부터 펀딩으로 함께 만듭니다. 샘플 제작부터 펀딩, 생산까지 한눈에 점검해 보세요.">
-<meta name="twitter:image" content="https://ssuk625-bit.github.io/styleawesome-tumblbug-studio/og-poster.jpg?v=56">
+<meta name="twitter:image" content="https://ssuk625-bit.github.io/styleawesome-tumblbug-studio/og-poster.jpg?v=57">
 <style>
 :root {
   --bg: #F5F5F2;
@@ -1248,7 +1249,7 @@ table.dm-table {
 
       <details class="compact">
         <summary>
-          <span>대표 룩 20종 (아웬·벨룬 착용 예시 · 플떡랜드 굿즈 포함) · 프로젝트명 편집</span>
+          <span>대표 룩 24종 (아웬·벨룬 착용 예시 · 플떡랜드 굿즈 포함) · 프로젝트명 편집</span>
           <span class="mono" style="font-size:11px;color:var(--ink-soft);">열기/닫기</span>
         </summary>
         <div class="inner">
@@ -1660,7 +1661,12 @@ table.dm-table {
     { key: "pd_memobook",    name: "메모북 키링",     tag: "플떡랜드 · 1개~",   goods: "small", gqty: 100, gprice: 9000,  title: "플떡랜드 쁘띠 메모북 키링", alt: "플떡랜드 쁘띠 메모북 키링 (소량 굿즈 1개~)" },
     { key: "pd_clicker",     name: "책 클리커",       tag: "플떡랜드 · 1개~",   goods: "small", gqty: 100, gprice: 12000, title: "플떡랜드 소반 책 클리커", alt: "플떡랜드 소반 책 클리커 (소량 굿즈 1개~)" },
     { key: "pd_photoholder", name: "카메라 포토홀더", tag: "플떡랜드 · 1개~",   goods: "small", gqty: 100, gprice: 12000, title: "플떡랜드 카메라 포토홀더", alt: "플떡랜드 카메라 포토홀더 (소량 굿즈 1개~)" },
-    { key: "pd_mascot_doll", name: "마냥이 인형",     tag: "플떡랜드 · 300개~", goods: "doll",  gqty: 500, gprice: 29000, title: "플떡랜드 마냥이 캐릭터 인형", alt: "플떡랜드 마냥이 캐릭터 인형 (봉제 인형 300개~)" }
+    { key: "pd_mascot_doll", name: "마냥이 인형",     tag: "플떡랜드 · 300개~", goods: "doll",  gqty: 500, gprice: 29000, title: "플떡랜드 마냥이 캐릭터 인형", alt: "플떡랜드 마냥이 캐릭터 인형 (봉제 인형 300개~)" },
+    // v57: 형님 보내주신 실물 굿즈 사진 4종 — 여권케이스 시세 15,000원 · 북마크/네임택 8,000원 기준 예시 후원가
+    { key: "pd_korail_case",       name: "서울역 여권케이스", tag: "플떡랜드 · 1개~", goods: "small", gqty: 100, gprice: 15000, title: "KORAIL 한국철도 구 서울역 스케치 여권·카드케이스", alt: "KORAIL 한국철도 구 서울역 스케치 인쇄 화이트 사피아노 여권·카드케이스 (소량 굿즈 1개~)" },
+    { key: "pd_heritage_bookmark", name: "문화재청 북마크",   tag: "플떡랜드 · 1개~", goods: "small", gqty: 100, gprice: 8000,  title: "문화재청 전통문양 홀로그램 다이컷 북마크", alt: "문화재청 은색 홀로그램 전통문양 다이컷 북마크 (소량 굿즈 1개~)" },
+    { key: "pd_char_passport",     name: "캐릭터 여권케이스", tag: "플떡랜드 · 1개~", goods: "small", gqty: 100, gprice: 15000, title: "플떡랜드 캐릭터 여권케이스 (크리에이터 굿즈)", alt: "캐릭터 일러스트 풀컬러 인쇄 여권케이스 실물 (소량 굿즈 1개~)" },
+    { key: "pd_nametag",           name: "캐릭터 네임택",     tag: "플떡랜드 · 1개~", goods: "small", gqty: 100, gprice: 8000,  title: "플떡랜드 캐릭터 네임택 (크리에이터 굿즈)", alt: "캐릭터 일러스트 캐릭터 네임택 실물 (소량 굿즈 1개~)" }
   ];
 
   const el = id => document.getElementById(id);
