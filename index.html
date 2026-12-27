@@ -11,6 +11,7 @@
 <!-- v57: 형님 실물 굿즈 4종 추가 — KORAIL 서울역 여권케이스 · 문화재청 홀로그램 북마크 (사진) / 캐릭터 여권케이스 · 캐릭터 네임택 (플떡랜드 굿즈 영상 프레임) -->
 <!-- v58: 굿즈 세트 요약 박스에 의상·굿즈 단가 내역 2줄 표시 + 모바일 슬라이더 오터치 완화(touch-action: pan-y) -->
 <!-- v59: 굿즈 세트 토글 시인성 수정 — 다크·라이트 고대비 스위치 + 상태 배지(계산 열기/적용 중) + 헤더 줄 전체 클릭 토글 -->
+<!-- v59.1: 굿즈 칩 순서 · 기본값을 소량 굿즈(1~)로 — 100개 소량 굿즈와 묶여 자연스럽게 (소량 굿즈 100개 · 12,000원) -->
 <meta property="og:title" content="스타일 어썸 · 텀블벅 펀딩 스튜디오">
 <meta property="og:description" content="내 브랜드 첫 옷, 100장부터 펀딩으로 함께 만듭니다. 샘플 제작부터 펀딩, 생산까지 한눈에 점검해 보세요.">
 <meta property="og:image" content="https://ssuk625-bit.github.io/styleawesome-tumblbug-studio/og-poster.jpg?v=59">
@@ -1242,27 +1243,27 @@ table.dm-table {
 
         <div class="gs-body" id="goodsSetBody" hidden>
           <div class="chip-grid" id="goodsChips">
-            <button type="button" class="chip active" data-goods="doll">봉제 인형(300~)</button>
+            <button type="button" class="chip active" data-goods="small">소량 굿즈(1~)</button>
+            <button type="button" class="chip" data-goods="doll">봉제 인형(300~)</button>
             <button type="button" class="chip" data-goods="socks">양말(300~)</button>
-            <button type="button" class="chip" data-goods="small">소량 굿즈(1~)</button>
           </div>
           <div class="field-note" id="goodsNote"></div>
 
           <div class="ctrl-grid two">
             <div class="field">
-              <label for="gQty"><span id="gQtyLabel">굿즈 수량</span><span class="val" id="gQtyText">500개</span></label>
-              <input type="range" id="gQty" min="300" max="1000" step="50" value="500" autocomplete="off">
+              <label for="gQty"><span id="gQtyLabel">굿즈 수량</span><span class="val" id="gQtyText">100개</span></label>
+              <input type="range" id="gQty" min="1" max="1000" step="1" value="100" autocomplete="off">
               <div class="ticks" id="gQtyTicks"></div>
             </div>
             <div class="field">
               <label for="gPrice">
                 <span>굿즈 예상 후원가</span>
                 <span class="price-direct">
-                  <input type="text" id="gPriceNum" value="29,000" inputmode="numeric" autocomplete="off" maxlength="9" aria-label="굿즈 예상 후원가 직접 입력">
+                  <input type="text" id="gPriceNum" value="12,000" inputmode="numeric" autocomplete="off" maxlength="9" aria-label="굿즈 예상 후원가 직접 입력">
                   <span>원</span>
                 </span>
               </label>
-              <input type="range" id="gPrice" min="5000" max="100000" step="1000" value="29000" autocomplete="off">
+              <input type="range" id="gPrice" min="5000" max="50000" step="500" value="12000" autocomplete="off">
               <div class="ticks" id="gPriceTicks"></div>
             </div>
           </div>
@@ -1684,7 +1685,8 @@ table.dm-table {
   const goodsSpec = key => key === "small" ? GOODS_SMALL : CATS[key];
   const goodsSet = {
     on: false,
-    key: "doll",
+    // v59.1: 형님 지시 — 소량 굿즈(1~)가 맨 앞이자 기본값 (의상 100장 + 소량 굿즈 100개가 자연스럽게 맞도록)
+    key: "small",
     qty:   { doll: 500, socks: 500, small: 100 },
     price: { doll: 29000, socks: 12000, small: 12000 }
   };
