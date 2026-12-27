@@ -5,6 +5,21 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>스타일 어썸 · 텀블벅 펀딩 스튜디오</title>
 <meta name="description" content="내 제품으로 텀블벅을 열면 실제로 남는지, 언제 시작해야 하는지, 무엇을 고쳐야 하는지 바로 확인하는 스튜디오">
+<!-- v54: 대표 포스터 히어로(라이트박스) + 공유 카드(OG/Twitter) -->
+<meta property="og:title" content="스타일 어썸 · 텀블벅 펀딩 스튜디오">
+<meta property="og:description" content="내 브랜드 첫 옷, 100장부터 펀딩으로 함께 만듭니다. 샘플 제작부터 펀딩, 생산까지 한눈에 점검해 보세요.">
+<meta property="og:image" content="https://ssuk625-bit.github.io/styleawesome-tumblbug-studio/og-poster.jpg?v=54">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="스타일 어썸 — 내 브랜드를 만들고, 펀딩으로 시작하다. 100장부터 제작">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ssuk625-bit.github.io/styleawesome-tumblbug-studio/">
+<meta property="og:site_name" content="스타일 어썸 · 텀블벅 펀딩 스튜디오">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="스타일 어썸 · 텀블벅 펀딩 스튜디오">
+<meta name="twitter:description" content="내 브랜드 첫 옷, 100장부터 펀딩으로 함께 만듭니다. 샘플 제작부터 펀딩, 생산까지 한눈에 점검해 보세요.">
+<meta name="twitter:image" content="https://ssuk625-bit.github.io/styleawesome-tumblbug-studio/og-poster.jpg?v=54">
 <style>
 :root {
   --bg: #F5F5F2;
@@ -806,6 +821,102 @@ table.dm-table {
 
 .hidden { display: none !important; }
 
+/* v54: 대표 포스터 히어로 */
+.hero-bar {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 16px 14px 0;
+}
+@media (min-width: 900px) {
+  .hero-bar { padding: 20px 22px 0; }
+}
+.hero-poster {
+  position: relative;
+  display: block;
+  margin: 0 auto;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  overflow: hidden;
+  cursor: zoom-in;
+  max-width: 100%;
+  line-height: 0;
+  font: inherit;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.hero-poster:active { opacity: .94; }
+.hero-poster:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.hero-poster img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 440px;
+}
+.hero-poster-zoom {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  background: rgba(20,20,19,0.68);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 6px 10px;
+  border-radius: 999px;
+  letter-spacing: -0.01em;
+  pointer-events: none;
+}
+@media (max-width: 640px) {
+  .hero-bar { padding: 12px 12px 0; }
+  .hero-poster img { max-height: 330px; }
+  .hero-poster-zoom { right: 8px; bottom: 8px; }
+}
+
+/* v54: 대표 포스터 라이트박스 */
+.poster-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(16,15,13,0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(56px + env(safe-area-inset-top)) 14px calc(20px + env(safe-area-inset-bottom));
+  cursor: zoom-out;
+}
+.poster-lightbox[hidden] { display: none !important; }
+.poster-lightbox img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 10px;
+  box-shadow: 0 18px 60px rgba(0,0,0,0.45);
+  cursor: default;
+}
+.poster-lightbox-close {
+  position: fixed;
+  top: calc(8px + env(safe-area-inset-top));
+  right: 12px;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.3);
+  background: rgba(20,20,19,0.6);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 .rail-card.flash { animation: railFlash 1.1s ease; }
 @keyframes railFlash {
   0% { box-shadow: 0 0 0 0 rgba(20,20,19,0.32); }
@@ -825,6 +936,18 @@ table.dm-table {
   </div>
   <p class="support-strip">어떤 제품을 만들지 함께 상담 <span class="sep" aria-hidden="true">·</span> 100장 기준 예상 제작 조건 확인 <span class="sep" aria-hidden="true">·</span> 펀딩 준비 과정 안내</p>
 </header>
+
+<section class="hero-bar" aria-label="스타일 어썸 대표 포스터">
+  <button type="button" class="hero-poster" id="heroPosterBtn" aria-label="대표 포스터 크게 보기">
+    <img src="poster.jpg" alt="스타일 어썸 — 내 브랜드를 만들고, 펀딩으로 시작하다. 100장부터 제작, 샘플 제작 → 펀딩 → 생산" width="1080" height="1440" decoding="async">
+    <span class="hero-poster-zoom" aria-hidden="true">크게 보기</span>
+  </button>
+</section>
+
+<div class="poster-lightbox" id="posterLightbox" role="dialog" aria-modal="true" aria-label="대표 포스터 크게 보기" hidden>
+  <img src="poster.jpg" alt="스타일 어썸 대표 포스터 — 내 브랜드를 만들고, 펀딩으로 시작하다. 100장부터 제작, 샘플 제작 → 펀딩 → 생산">
+  <button type="button" class="poster-lightbox-close" id="posterLightboxClose" aria-label="닫기">&#10005;</button>
+</div>
 
 <main class="wrap">
   <!-- Left Rail: Live Verdict + Preview -->
@@ -2265,6 +2388,31 @@ table.dm-table {
     card.classList.add("flash");
   });
   el("railCard").addEventListener("animationend", e => e.currentTarget.classList.remove("flash"));
+
+  // v54: 대표 포스터 라이트박스 (탭하면 원본 크기로 크게 보기)
+  (function initPosterLightbox() {
+    const btn = el("heroPosterBtn");
+    const box = el("posterLightbox");
+    const closeBtn = el("posterLightboxClose");
+    if (!btn || !box || !closeBtn) return;
+    const openBox = () => {
+      box.hidden = false;
+      document.documentElement.style.overflow = "hidden";
+      closeBtn.focus();
+    };
+    const closeBox = () => {
+      box.hidden = true;
+      document.documentElement.style.overflow = "";
+      btn.focus();
+    };
+    btn.addEventListener("click", openBox);
+    box.addEventListener("click", e => {
+      if (e.target === box || e.target === closeBtn) closeBox();
+    });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && !box.hidden) closeBox();
+    });
+  })();
 
   initModelGallery();
   syncQtyBounds();
