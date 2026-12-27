@@ -10,9 +10,10 @@
 <!-- v56: 대표 룩 갤러리에 플떡랜드 실제 제작 굿즈 6종 참조 사진 추가 (클릭 → 굿즈 세트 연결) -->
 <!-- v57: 형님 실물 굿즈 4종 추가 — KORAIL 서울역 여권케이스 · 문화재청 홀로그램 북마크 (사진) / 캐릭터 여권케이스 · 캐릭터 네임택 (플떡랜드 굿즈 영상 프레임) -->
 <!-- v58: 굿즈 세트 요약 박스에 의상·굿즈 단가 내역 2줄 표시 + 모바일 슬라이더 오터치 완화(touch-action: pan-y) -->
+<!-- v59: 굿즈 세트 토글 시인성 수정 — 다크·라이트 고대비 스위치 + 상태 배지(계산 열기/적용 중) + 헤더 줄 전체 클릭 토글 -->
 <meta property="og:title" content="스타일 어썸 · 텀블벅 펀딩 스튜디오">
 <meta property="og:description" content="내 브랜드 첫 옷, 100장부터 펀딩으로 함께 만듭니다. 샘플 제작부터 펀딩, 생산까지 한눈에 점검해 보세요.">
-<meta property="og:image" content="https://ssuk625-bit.github.io/styleawesome-tumblbug-studio/og-poster.jpg?v=58">
+<meta property="og:image" content="https://ssuk625-bit.github.io/styleawesome-tumblbug-studio/og-poster.jpg?v=59">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="스타일 어썸 — 내 브랜드를 만들고, 펀딩으로 시작하다. 100장부터 제작">
@@ -23,7 +24,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="스타일 어썸 · 텀블벅 펀딩 스튜디오">
 <meta name="twitter:description" content="내 브랜드 첫 옷, 100장부터 펀딩으로 함께 만듭니다. 샘플 제작부터 펀딩, 생산까지 한눈에 점검해 보세요.">
-<meta name="twitter:image" content="https://ssuk625-bit.github.io/styleawesome-tumblbug-studio/og-poster.jpg?v=58">
+<meta name="twitter:image" content="https://ssuk625-bit.github.io/styleawesome-tumblbug-studio/og-poster.jpg?v=59">
 <style>
 :root {
   --bg: #F5F5F2;
@@ -43,6 +44,8 @@
   --ok: #176346;
   --ok-bg: #EDF6F2;
   --ok-line: #BFE0D2;
+  --toggle-on: #141413;
+  --toggle-on-knob: #FFFFFF;
   --radius: 12px;
   --font-body: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -67,6 +70,9 @@
     --ok: #5BC496;
     --ok-bg: rgba(91,196,150,0.12);
     --ok-line: rgba(91,196,150,0.32);
+    /* v59: 다크모드에서 켜짐 트랙이 배경에 묻히지 않도록 밝은 트랙 + 어두운 손잡이 */
+    --toggle-on: #F2F1EC;
+    --toggle-on-knob: #141413;
   }
 }
 
@@ -941,7 +947,9 @@ table.dm-table {
   border-radius: 10px;
   background: var(--surface-sub);
 }
-.gs-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+/* v59: 굿즈 세트 토글 시인성 — 다크·라이트 고대비 스위치 + 상태 배지 + 헤더 전체 클릭 */
+.gs-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; cursor: pointer; }
+.gs-head.is-disabled { cursor: default; }
 .gs-head-txt { min-width: 0; }
 .gs-title { font-size: 14.5px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.35; }
 .gs-sub { font-size: 12px; color: var(--ink-muted); margin-top: 3px; line-height: 1.5; }
@@ -959,27 +967,52 @@ table.dm-table {
   flex: 0 0 auto;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-end;
+  gap: 7px;
   min-width: 58px;
   min-height: 44px;
   cursor: pointer;
   position: relative;
 }
 .gs-toggle input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+.gs-state {
+  order: -1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--ink-muted);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.gs-state-on { display: none; }
+.gs-toggle input:checked ~ .gs-state-off { display: none; }
+.gs-toggle input:checked ~ .gs-state-on { display: inline-flex; background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.gs-toggle input:disabled ~ .gs-state { opacity: 0.55; }
 .gs-switch {
+  flex: 0 0 auto;
   width: 46px; height: 28px; border-radius: 999px;
-  background: var(--line-strong);
+  background: rgba(128,128,128,0.28);
+  border: 1.5px solid var(--ink-muted);
   position: relative;
-  transition: background 0.15s ease;
+  transition: background 0.15s ease, border-color 0.15s ease;
 }
 .gs-switch::after {
-  content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px;
-  border-radius: 50%; background: var(--surface);
-  box-shadow: 0 1px 3px rgba(0,0,0,0.28);
+  content: ""; position: absolute; top: 1.5px; left: 1.5px; width: 22px; height: 22px;
+  border-radius: 50%; background: #FFFFFF;
+  border: 1px solid rgba(0,0,0,0.28);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.32);
   transition: transform 0.15s ease;
 }
-.gs-toggle input:checked + .gs-switch { background: var(--ink); }
-.gs-toggle input:checked + .gs-switch::after { transform: translateX(18px); }
+.gs-toggle input:checked + .gs-switch { background: var(--toggle-on); border-color: var(--toggle-on); }
+.gs-toggle input:checked + .gs-switch::after { transform: translateX(18px); background: var(--toggle-on-knob); }
 .gs-toggle input:focus-visible + .gs-switch { outline: 2px solid var(--ink); outline-offset: 2px; }
 .gs-toggle input:disabled + .gs-switch { opacity: 0.45; }
 .gs-toggle input:disabled ~ .gs-switch { cursor: not-allowed; }
@@ -1192,7 +1225,7 @@ table.dm-table {
 
       <!-- v55: 굿즈 세트 (의상 1 + 굿즈 1) -->
       <div class="gs-box" id="goodsSetBox">
-        <div class="gs-head">
+        <div class="gs-head" id="goodsSetHead">
           <div class="gs-head-txt">
             <div class="gs-title" id="goodsSetTitle">굿즈 세트 함께 만들기</div>
             <div class="gs-sub">의상 1종 + 굿즈 1종을 세트로 · <strong>광고 이미지 · 상세페이지 제작 포함</strong> (별도 제작비 없음)</div>
@@ -1200,6 +1233,8 @@ table.dm-table {
           <label class="gs-toggle" for="goodsSetToggle" aria-label="굿즈 세트 함께 만들기">
             <input type="checkbox" id="goodsSetToggle">
             <span class="gs-switch" aria-hidden="true"></span>
+            <span class="gs-state gs-state-off" aria-hidden="true">계산 열기</span>
+            <span class="gs-state gs-state-on" aria-hidden="true">적용 중</span>
           </label>
         </div>
         <p class="gs-partner">굿즈 20년 경력의 플떡랜드와 함께 만듭니다</p>
@@ -1927,6 +1962,7 @@ table.dm-table {
     const allowed = goodsSetAllowed();
     const tg = el("goodsSetToggle");
     el("goodsDisabledNote").hidden = allowed;
+    el("goodsSetHead").classList.toggle("is-disabled", !allowed);
     tg.disabled = !allowed;
     tg.checked = goodsSet.on && allowed;
     const on = goodsSet.on && allowed && c && c.isSet;
@@ -2684,6 +2720,14 @@ table.dm-table {
     goodsSet.on = el("goodsSetToggle").checked;
     render();
     if (goodsSet.on) showToast("굿즈 세트를 함께 계산했어요!");
+  });
+  // v59: 헤더 줄 전체를 눌러도 토글 (스위치 자체 클릭은 이중 토글되지 않게 제외)
+  el("goodsSetHead").addEventListener("click", (e) => {
+    if (e.target.closest(".gs-toggle")) return;
+    const tg = el("goodsSetToggle");
+    if (tg.disabled) return;
+    tg.checked = !tg.checked;
+    tg.dispatchEvent(new Event("change", { bubbles: true }));
   });
   document.querySelectorAll("#goodsChips .chip").forEach(btn => {
     btn.addEventListener("click", () => {
