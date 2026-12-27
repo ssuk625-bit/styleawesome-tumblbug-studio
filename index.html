@@ -2484,7 +2484,7 @@ table.dm-table {
 
     // Preview card
     el("pvCat").textContent = c.isSet ? `${c.info.label} + ${GOODS[goodsSet.key].shortLabel} 세트` : c.info.label;
-    el("pvTitle").textContent = (el("inTitle").value || "프로젝트").trim();
+    el("pvTitle").textContent = currentProjTitle(c);
     el("pvSub").textContent = `${(el("inBrand").value || "내 브랜드").trim()} × 스타일 어썸 · ${fabric || "소재 상담 예정"}`;
     el("pvQtyMeta").textContent = c.isSet
       ? `${c.qty.toLocaleString("ko-KR")}${c.info.unit} + ${GOODS[goodsSet.key].shortLabel} ${c.goods.qty.toLocaleString("ko-KR")}${c.goods.info.unit}`
