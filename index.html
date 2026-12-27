@@ -1431,9 +1431,10 @@ table.dm-table {
     // Unit contribution (after variable costs: prod + vat + fee + ship + mkt)
     const contribPerUnit = price - unit - (price / 11) - (price * 0.10) - info.shipUnit - (price * mktRate);
     const bep = contribPerUnit > 0 ? Math.ceil(sampleVat / contribPerUnit) : 9999;
-    // Safe price for ~22% net margin (approx at current qty)
+    // Safe price for ~15% net margin (approx at current qty; realistic against Musinsa coat market prices)
+    const SAFE_TARGET_MARGIN = 0.15;
     const fixedPerUnit = sampleVat / qty;
-    const safeRaw = (unit + info.shipUnit + fixedPerUnit) / (1 - (1 / 11) - 0.10 - mktRate - 0.22);
+    const safeRaw = (unit + info.shipUnit + fixedPerUnit) / (1 - (1 / 11) - 0.10 - mktRate - SAFE_TARGET_MARGIN);
     const safePrice = Math.min(500000, Math.max(price, Math.ceil(safeRaw / 1000) * 1000));
     return { info, catKey, moq, qty, isSmall, price, unit, total, prod, vat, fee, ship, mkt, sample, sampleVat, profit, margin, contribPerUnit, bep, safePrice };
   }
@@ -1577,7 +1578,7 @@ table.dm-table {
         sev: "warn", scorePenalty: 12,
         title: "소량 제작 구간",
         body: `기본 수량 ${stdQ}${c.info.unit} 전량 후원 기준으로는 개당 단가가 낮아져 수익에 유리합니다. (추가 수요 확보가 전제됩니다)`,
-        impact: `${withRo((stdQ - c.qty) + c.info.unit)} 늘리면 기본 단가 적용 · 전량 후원 시 예상 수익 ${fmtSigned(stdScen.profit)}`
+        impact: `${withRo(stdQ + c.info.unit)} 늘리면 기본 단가 적용 · 전량 후원 시 예상 수익 ${fmtSigned(stdScen.profit)}`
       });
     } else {
       items.push({
@@ -1724,13 +1725,13 @@ table.dm-table {
       const b = calcScenario(c.catKey, c.qty, c.safePrice);
       // 같은 가격인지, 가격을 올려야 하는지 + 실제 수익률로 문구를 정한다
       const raised = b.price > a.price;
-      const marginWord = m => m >= 22 ? "여유 마진 확보" : m >= 15 ? "마진 여유 보통" : m >= 0 ? "여유 마진은 얇음" : "손실 구간";
-      const aSafe = a.margin >= 22;
+      const marginWord = m => m >= 15 ? "여유 마진 확보" : m >= 8 ? "마진 여유 보통" : m >= 0 ? "여유 마진은 얇음" : "손실 구간";
+      const aSafe = a.margin >= 15;
       const aNote = aSafe
         ? `여유 마진 확보 (${a.margin.toFixed(1)}%) · 가격 설명 포인트 필요`
         : `${marginWord(a.margin)} (${a.margin.toFixed(1)}%) · 후원 진입 부담이 적음`;
       const bNote = `${marginWord(b.margin)} (${b.margin.toFixed(1)}%) · 가격 설명 포인트 필요`;
-      const aPoint = aSafe ? "이미 안전 마진선(22%+) 이상" : a.margin < 0 ? "손실 구간 — 비용 회수 불가" : "광고·변동비에 민감";
+      const aPoint = aSafe ? "이미 안전 마진선(15%+) 이상" : a.margin < 0 ? "손실 구간 — 비용 회수 불가" : "광고·변동비에 민감";
       const aLong = aSafe ? "할인 판매 여력 확보 · 정가 방어 가능" : a.margin < 0 ? "할인 판매 여력 없음 · 손실 위험" : "할인 판매 여력 없음";
       const aWin = a.margin > b.margin;
       const bWin = b.margin > a.margin;
@@ -1740,14 +1741,14 @@ table.dm-table {
           <tr><td class="k">예상 수익률(부가세 감안)</td><td class="mono ${aWin ? "win" : ""}">${a.margin.toFixed(1)}%</td><td class="mono ${bWin ? "win" : ""}">${b.margin.toFixed(1)}%</td></tr>
           <tr><td class="k">전량 후원 시 예상 순수익</td><td class="mono ${aWin ? "win" : ""}">${fmtSigned(a.profit)}</td><td class="mono ${bWin ? "win" : ""}">${fmtSigned(b.profit)}</td></tr>
           <tr><td class="k">장점 · 유의점</td><td>${aNote}</td><td>${raised ? bNote : "A안과 같은 가격"}</td></tr>
-          <tr><td class="k">비교 포인트</td><td>${!raised && !aSafe ? "가격 상한에서도 안전 마진선 미달" : aPoint}</td><td>${raised ? "상세페이지 가치 전달이 중요" : (aSafe ? "이미 안전 마진선(22%+) 이상" : "가격만으로는 안전 마진(22%) 확보 어려움")}</td></tr>
+          <tr><td class="k">비교 포인트</td><td>${!raised && !aSafe ? "가격 상한에서도 안전 마진선 미달" : aPoint}</td><td>${raised ? "상세페이지 가치 전달이 중요" : (aSafe ? "이미 안전 마진선(15%+) 이상" : "가격만으로는 안전 마진(15%) 확보 어려움")}</td></tr>
           <tr><td class="k">장기 결과</td><td>${aLong}</td><td>${raised ? "2차 펀딩·자사몰 정가 방어 가능" : aLong}</td></tr>
         </tbody>`;
       if (!raised && aSafe) {
-        conc.innerHTML = `<strong>결론: 현재가(A안) 유지</strong> — 이미 안전 마진선(22%+)을 확보했습니다. 올리지 말고 전환율에 집중하세요.`;
+        conc.innerHTML = `<strong>결론: 현재가(A안) 유지</strong> — 이미 안전 마진선(15%+)을 확보했습니다. 올리지 말고 전환율에 집중하세요.`;
         applyBtn.classList.add("hidden");
       } else if (!raised) {
-        conc.innerHTML = `<strong>결론: 가격만으로는 안전 마진(22%) 확보가 어렵습니다</strong> — 후원가 상한(${fmt(500000)})에서도 전량 후원 기준 예상 수익률은 ${a.margin.toFixed(1)}%입니다. 수량 확대나 원가·사양 조정을 함께 검토해 주세요.`;
+        conc.innerHTML = `<strong>결론: 가격만으로는 안전 마진(15%) 확보가 어렵습니다</strong> — 후원가 상한(${fmt(500000)})에서도 전량 후원 기준 예상 수익률은 ${a.margin.toFixed(1)}%입니다. 수량 확대나 원가·사양 조정을 함께 검토해 주세요.`;
         applyBtn.classList.add("hidden");
       } else {
         conc.innerHTML = `<strong>참고 비교: B안(${fmt(b.price)})</strong> — 전량 후원 기준, A안 대비 예상 순수익이 <strong>${fmt(b.profit - a.profit)}</strong> 여유로워집니다. 가격별 전량 판매 시나리오이며, 섞어 팔지 않는 기준입니다.`;
