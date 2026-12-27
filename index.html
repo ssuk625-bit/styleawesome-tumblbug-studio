@@ -2024,7 +2024,7 @@ table.dm-table {
         sev: "ok", scorePenalty: 0,
         title: "굿즈 세트 포함",
         body: `광고 이미지 · 상세페이지 제작이 포함되어 별도 제작비가 없어요. (${c.info.label} ${c.qty.toLocaleString("ko-KR")}${c.info.unit} + ${GOODS[goodsSet.key].shortLabel} ${g.qty.toLocaleString("ko-KR")}${g.info.unit})`,
-        impact: `세트 원가 ${fmt(c.prod)} · 세트 후원가 합계 ${fmt(c.total)} · 세트 예상 순수익 ${fmtSigned(c.profit)}`
+        impact: `세트 원가 ${fmt(c.prod)} · 순수익 ${fmtSigned(c.profit)}`
       });
     }
 
@@ -2489,7 +2489,12 @@ table.dm-table {
       ? `세트 ${c.info.label} ${c.qty}${c.info.unit} + ${GOODS[goodsSet.key].shortLabel} ${c.goods.qty}${c.goods.info.unit} · 후원가 합계 ${fmt(c.total)}`
       : `수량 ${c.qty}${c.info.unit} · 후원가 ${fmt(c.price)} · 목표액 ${fmt(c.total)}`, 340, 240);
     ctx.fillText(`전량 후원 기준 순수익 ${fmtSigned(c.profit)} (수익률 ${c.margin.toFixed(1)}% · 참고용)`, 340, 268);
-    ctx.fillText(c.isSet ? `광고 이미지·상세페이지 제작 포함 · 오픈 D-${rm.daysLeft}` : `부가세 감안·참고용 · 오픈 D-${rm.daysLeft}`, 340, 298);
+    if (c.isSet) {
+      ctx.font = "600 17px Pretendard, sans-serif";
+      ctx.fillText(`광고 이미지·상세페이지 제작 포함 · 오픈 D-${rm.daysLeft}`, 340, 292);
+    } else {
+      ctx.fillText(`부가세 감안·참고용 · 오픈 D-${rm.daysLeft}`, 340, 298);
+    }
 
     // Image box
     ctx.fillStyle = "#FFFFFF"; ctx.fillRect(48, 324, 340, 340);
