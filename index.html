@@ -806,7 +806,6 @@ table.dm-table {
   100% { box-shadow: 0 0 0 12px rgba(20,20,19,0); }
 }
 </style>
-<script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js" defer></script>
 </head>
 <body>
 
@@ -957,7 +956,7 @@ table.dm-table {
 
       <details class="compact">
         <summary>
-          <span>대표 모델 12종 (전 품목 예시) · 프로젝트명 편집</span>
+          <span>대표 룩 14종 (아웬·벨룬 착용 예시 · 굿즈 포함) · 프로젝트명 편집</span>
           <span class="mono" style="font-size:11px;color:var(--ink-soft);">열기/닫기</span>
         </summary>
         <div class="inner">
@@ -1317,18 +1316,20 @@ table.dm-table {
   };
 
   const MODELS = [
-    { key: "washed_black",    name: "워싱 레더 보머",   cat: "leather",      fabric: "리얼 소가죽 워싱",           price: 399000, title: "워시드 차콜 리얼 레더 보머 자켓" },
-    { key: "cognac_leather",  name: "꼬냑 가죽 블루종", cat: "leather",      fabric: "빈티지 카우하이드 리얼가죽", price: 449000, title: "빈티지 꼬냑 워싱 가죽 블루종" },
-    { key: "blazer",          name: "이지 양복 자켓",   cat: "jacket",       fabric: "TR / 울 혼방 수트지",        price: 159000, title: "에스프레소 오버핏 이지 블레이져" },
-    { key: "coat",            name: "건플랩 울 롱코트", cat: "coat",         fabric: "울 / 캐시미어 혼방",         price: 239000, title: "슬레이트 차콜 건플랩 울 롱코트" },
-    { key: "shortdown",       name: "올리브 숏다운",    cat: "jacket",       fabric: "매트 나일론 + 덕다운",       price: 189000, title: "애쉬 올리브 비대칭 숏다운" },
-    { key: "lightdown",       name: "물결 경량 다운",   cat: "jacket",       fabric: "초경량 시어 나일론",         price: 129000, title: "아이스 그레이 물결 경량 다운" },
-    { key: "padvest",         name: "카고 패딩 조끼",   cat: "jacket",       fabric: "나일론 립스탑 투톤",         price: 99000,  title: "세이지 카키 카고 패딩 조끼" },
-    { key: "knitvest",        name: "지퍼 니트 조끼",   cat: "knit",         fabric: "니트 (울·아크릴·면 혼방)",   price: 99000,  title: "워시드 차콜 지퍼 니트 조끼" },
-    { key: "cardigan",        name: "스웨이드 가디건",  cat: "knit",         fabric: "니트 + 스웨이드 배색",       price: 109000, title: "딥 네이비 스웨이드 가디건" },
-    { key: "nunu_doll",       name: "누누 캐릭터 인형", cat: "doll",         fabric: "봉제 인형 원단 (벨보아)",    price: 29000,  title: "누누(Nunu) 캐릭터 봉제 인형" },
-    { key: "gonryongpo_wind", name: "용 배색 바람막이", cat: "jacket",       fabric: "나일론 / 실버 프린트",       price: 119000, title: "성수드래곤 배색 바람막이" },
-    { key: "nunu_socks",      name: "누누 립 니트양말", cat: "socks",        fabric: "코마사 면/폴리 골지 니트",   price: 15000,  title: "누누 시그니처 립 니트 양말" }
+    { key: "shearling_mustang",   name: "시어링 무스탕",     cat: "leather", fabric: "빈티지 크랙 카우하이드 · 크림 시어링", price: 399000, title: "비대칭 더블버클 크랙 레더 · 시어링 무스탕" },
+    { key: "balmacaan_coat",      name: "더블 발마칸 코트",  cat: "coat",    fabric: "울 캐시미어 멜란지",                  price: 239000, title: "후드 탈부착 스컬프처럴 더블 발마칸 코트" },
+    { key: "pearl_lightdown",     name: "시어 펄 라이트 다운", cat: "jacket",  fabric: "반투명 시어 립스탑 + 덕다운",           price: 129000, title: "반투명 시어 펄 화이트 후디드 라이트 다운" },
+    { key: "sheer_shortdown",     name: "시어 스모크 숏다운", cat: "jacket",  fabric: "반투명 시어 나일론 + 덕다운",           price: 189000, title: "반투명 시어 스모크 차콜 볼륨 숏다운" },
+    { key: "knit_leather_blouson", name: "레더 하이브리드 블루종", cat: "jacket", fabric: "매트 레더 + 와플 니트",             price: 169000, title: "에스프레소 와플 · 매트 레더 하이브리드 블루종" },
+    { key: "unstructured_blazer", name: "언스트럭쳐드 블레이저", cat: "jacket", fabric: "울·레이온 타우프 트위드",           price: 159000, title: "올리브 타우프 텍스처드 언스트럭쳐드 블레이저" },
+    { key: "pin_tuck_overshirt",  name: "핀턱 헨리넥 오버셔츠", cat: "woven",  fabric: "워시드 코튼 포플린",                  price: 69000,  title: "스모크 차콜 워시드 포플린 핀턱 헨리넥 오버셔츠" },
+    { key: "curved_denim",        name: "커브드 와이드 데님", cat: "woven",   fabric: "워시드 블랙 · 커브드 다트",            price: 69000,  title: "워시드 블랙 커브드 다트 와이드 데님" },
+    { key: "navy_polo_knit",      name: "캐시미어 폴로 풀오버", cat: "knit",   fabric: "울 캐시미어 · 3버튼 플래킷",           price: 109000, title: "딥 네이비 울 캐시미어 폴로 버튼 풀오버" },
+    { key: "alpaca_knit",         name: "헤어리 알파카 크루넥", cat: "knit",   fabric: "알파카 · 모헤어 브러시드",             price: 109000, title: "올리브 · 에스프레소 헤어리 알파카 크루넥" },
+    { key: "gonryongpo_jumper",   name: "곤룡포 자수 점퍼",   cat: "jacket", fabric: "스웨이드 + 골드 자수",               price: 119000, title: "스웨이드 곤룡포 자수 점퍼" },
+    { key: "mokpo_coach",         name: "목포 코치자켓",     cat: "jacket", fabric: "매트 블랙 등판 프린트",              price: 119000, title: "쿠레레 목포 코치자켓" },
+    { key: "nunu_doll",           name: "누누 캐릭터 인형",   cat: "doll",   fabric: "봉제 인형 원단 (벨보아)",              price: 29000,  title: "누누(Nunu) 캐릭터 봉제 인형" },
+    { key: "nunu_socks",          name: "누누 립 니트양말",   cat: "socks",  fabric: "코마사 면/폴리 골지 니트",             price: 15000,  title: "누누 시그니처 립 니트 양말" }
   ];
 
   const el = id => document.getElementById(id);
@@ -1970,49 +1971,43 @@ table.dm-table {
     });
   }
 
-  async function handleFile(file) {
+  function handleFile(file) {
     if (!file) return;
     const isHeic = /heic|heif/i.test(file.type || "") || /\.hei[cf]$/i.test(file.name || "");
     const alertBox = el("photoAlert");
-    alertBox.style.display = "none";
-    try {
-      let target = file;
-      if (isHeic) {
-        if (!window.heic2any) {
-          alertBox.innerHTML = "HEIC 변환 모듈을 불러오는 중입니다. 잠시 후 다시 시도해 주세요.";
-          alertBox.style.display = "block";
-          return;
-        }
-        showToast("HEIC 고화질 사진 자동 변환 중…");
-        const converted = await window.heic2any({ blob: file, toType: "image/jpeg", quality: 0.9 });
-        target = Array.isArray(converted) ? converted[0] : converted;
-      }
-      const img = el("pvImg");
-      const showImg = (src) => {
-        img.onload = () => {
-          uploadedImgObj = img;
-          el("photoStage").classList.add("has-img");
-          alertBox.style.display = "none";
-          showToast("사진을 전체 비율로 반영했어요!");
-        };
-        img.onerror = () => {
-          alertBox.textContent = "이 사진 형식은 바로 표시하지 못했어요. 화면 캡처(JPG/PNG)로 올려 주세요.";
-          alertBox.style.display = "block";
-        };
-        img.src = src;
-      };
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        if (ev.target && ev.target.result) showImg(ev.target.result);
-      };
-      reader.onerror = () => {
-        showImg(URL.createObjectURL(target));
-      };
-      reader.readAsDataURL(target);
-    } catch (err) {
-      alertBox.textContent = "사진을 불러오지 못했어요. JPG·PNG 캡처로 다시 시도해 주세요.";
+    if (isHeic) {
+      alertBox.innerHTML = "HEIC 고화질 원본은 피클 오프라인 환경에서 자동 변환이 안 됩니다. <strong>JPG·PNG 캡처</strong>를 올리시거나 <strong>외부 웹 버전</strong>을 이용해 주세요.";
       alertBox.style.display = "block";
+      return;
     }
+    alertBox.style.display = "none";
+    const img = el("pvImg");
+    const showImg = (src) => {
+      img.onload = () => {
+        uploadedImgObj = img;
+        el("photoStage").classList.add("has-img");
+        alertBox.style.display = "none";
+        showToast("사진을 전체 비율로 반영했어요!");
+      };
+      img.onerror = () => {
+        alertBox.textContent = "이 사진 형식은 바로 표시하지 못했어요. 화면 캡처(JPG/PNG)로 올려 주세요.";
+        alertBox.style.display = "block";
+      };
+      img.src = src;
+    };
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      if (ev.target && ev.target.result) showImg(ev.target.result);
+    };
+    reader.onerror = () => {
+      try {
+        showImg(URL.createObjectURL(file));
+      } catch (_) {
+        alertBox.textContent = "사진을 불러오지 못했어요. 다시 선택해 주세요.";
+        alertBox.style.display = "block";
+      }
+    };
+    reader.readAsDataURL(file);
   }
 
   function copySummary() {
