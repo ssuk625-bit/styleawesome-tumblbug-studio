@@ -1562,21 +1562,15 @@ table.dm-table {
         });
       }
     } else if (c.margin < 15) {
-      const targetQ = c.isSmall ? stdQ : Math.min(1000, c.qty + 100);
-      const nextScen = targetQ > c.qty ? calcScenario(c.catKey, targetQ, c.price) : null;
-      if (nextScen && nextScen.profit > c.profit) {
+      // 소량 구간은 아래 '소량 제작 구간' 카드에서 한 번만 안내한다 (같은 말 두 번 X)
+      if (!c.isSmall) {
+        const targetQ = Math.min(1000, c.qty + 100);
+        const nextScen = targetQ > c.qty ? calcScenario(c.catKey, targetQ, c.price) : null;
         items.push({
           sev: "warn", scorePenalty: 14,
-          title: "수량을 조금 늘려 보면 여유로워질 수 있어요",
-          body: `현재 조건 전량 후원 기준 예상 수익률은 약 ${c.margin.toFixed(1)}%입니다. ${targetQ}${c.info.unit} 전량 후원 시 예상 수익은 ${fmtSigned(nextScen.profit)}입니다.`,
-          impact: `권장 수량: ${targetQ}${c.info.unit} 이상 (전량 후원 가정)`
-        });
-      } else {
-        items.push({
-          sev: "warn", scorePenalty: 14,
-          title: "여유 마진이 얇은 편이에요",
-          body: `현재 조건 전량 후원 기준 예상 수익률은 약 ${c.margin.toFixed(1)}%입니다. 후원가나 사양을 함께 검토해 보세요.`,
-          impact: `마진 여유 확보 권장`
+          title: "예상 수익률이 얇은 편이에요",
+          body: `현재 조건 전량 후원 기준 예상 수익률은 약 ${c.margin.toFixed(1)}%입니다. 수량·후원가·사양 중 편한 쪽으로 조정해 보세요.`,
+          impact: nextScen && nextScen.profit > c.profit ? `참고: ${targetQ}${c.info.unit} 전량 후원 시 예상 수익 ${fmtSigned(nextScen.profit)}` : `후원가·사양 조정 검토`
         });
       }
     } else {
@@ -1594,8 +1588,8 @@ table.dm-table {
       items.push({
         sev: "warn", scorePenalty: 12,
         title: "소량 제작 구간",
-        body: `기본 수량 ${stdQ}${c.info.unit} 전량 후원 기준으로는 개당 단가가 낮아져 수익에 유리합니다. (추가 수요 확보가 전제됩니다)`,
-        impact: `${withRo(stdQ + c.info.unit)} 늘리면 기본 단가 적용 · 전량 후원 시 예상 수익 ${fmtSigned(stdScen.profit)}`
+        body: `기본 수량 ${stdQ}${c.info.unit}부터 개당 단가가 낮아져요. 지금 ${c.qty}${c.info.unit} 기준 예상 수익률은 ${c.margin.toFixed(1)}%입니다. (추가 수요 확보가 전제됩니다)`,
+        impact: `${stdQ}${c.info.unit} 전량 후원 시 예상 수익 ${fmtSigned(stdScen.profit)} · 수익률 ${stdScen.margin.toFixed(1)}%`
       });
     } else {
       items.push({
@@ -1652,10 +1646,10 @@ table.dm-table {
       const reg = calcScenario(c.catKey, stdQ, c.price);
       if (reg.profit > c.profit) {
         return {
-          title: `제작 수량을 ${withRo(stdQ + c.info.unit)} 늘리기 (기본 단가 적용)`,
+          title: `${stdQ}${c.info.unit} 기준으로 비교해 보기 (기본 단가 적용)`,
           desc: `${stdQ}${c.info.unit} 전량 후원 시 예상 수익 ${fmtSigned(reg.profit)} (지금 ${c.qty}${c.info.unit} 기준 ${fmtSigned(c.profit)}보다 ${fmtSigned(reg.profit - c.profit)}). ${stdQ}${c.info.unit}부터 기본 단가가 적용되며, 추가 수요를 확보했을 때의 참고치예요.`,
-          btn: `${stdQ}${c.info.unit} 적용`,
-          action: () => { el("inQty").value = String(stdQ); render(); showToast(`${stdQ}${c.info.unit} 기본 단가 구간으로 맞췄어요!`); }
+          btn: `${stdQ}${c.info.unit} 기준 보기`,
+          action: () => { el("inQty").value = String(stdQ); render(); showToast(`${stdQ}${c.info.unit} 기준으로 계산해 봤어요!`); }
         };
       }
     }
@@ -1665,10 +1659,10 @@ table.dm-table {
       const grown = nextQ > c.qty ? calcScenario(c.catKey, nextQ, c.price) : null;
       if (grown && grown.profit > c.profit) {
         return {
-          title: `제작 수량을 ${withRo(nextQ + c.info.unit)} 늘리기`,
+          title: `${nextQ}${c.info.unit} 기준으로 비교해 보기`,
           desc: `${nextQ}${c.info.unit} 전량 후원 시 예상 수익 ${fmtSigned(grown.profit)} (지금 ${c.qty}${c.info.unit} 기준 ${fmtSigned(c.profit)}). 전량 후원을 가정한 비교이며, 추가 수요와 제작비·재고 부담을 함께 검토해 주세요.`,
-          btn: `${nextQ}${c.info.unit} 적용`,
-          action: () => { el("inQty").value = String(nextQ); render(); showToast(`제작 수량을 ${withRo(nextQ + c.info.unit)} 늘렸어요!`); }
+          btn: `${nextQ}${c.info.unit} 기준 보기`,
+          action: () => { el("inQty").value = String(nextQ); render(); showToast(`${nextQ}${c.info.unit} 기준으로 계산해 봤어요!`); }
         };
       }
       return {
