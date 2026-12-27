@@ -2525,7 +2525,7 @@ table.dm-table {
     const bbScore = el("bbScore");
     bbScore.textContent = cr.score + "점";
     bbScore.className = cr.score >= 78 ? "ok" : cr.score >= 52 ? "warn" : "danger";
-    el("bbScoreLabel").textContent = sr.short === "양호" ? "오픈 점수" : "점수 · " + sr.short;
+    el("bbScoreLabel").textContent = sr.short === "양호" ? "오픈 점수" : "점수 · " + sr.short.split(" · ")[0];
     el("bbSummary").classList.toggle("loss", c.profit < 0);
     bbProfit.parentElement.title = "제작 수량 100% 전량 후원 기준 · 부가세 감안 참고용 예상치";
     bbMargin.parentElement.title = "수익률 = 순수익 ÷ 총후원액 (전량 후원·부가세 감안·참고용)";
