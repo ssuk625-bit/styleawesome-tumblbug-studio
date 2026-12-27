@@ -2010,13 +2010,13 @@ table.dm-table {
       pEl.min = "5000"; pEl.max = "50000"; pEl.step = "500";
       renderExactTicks("gPriceTicks", 5000, 50000, [5000, 25000, 50000]);
     } else if (key === "doll") {
-      qEl.min = "300"; qEl.max = "1000"; qEl.step = "50";
+      qEl.min = "300"; qEl.max = "1000"; qEl.step = "1";
       el("gQtyLabel").textContent = "굿즈 수량 (최소 300개 · 기본 단가 500개~)";
       renderExactTicks("gQtyTicks", 300, 1000, [300, 500, 750, 1000]);
       pEl.min = "5000"; pEl.max = "100000"; pEl.step = "1000";
       renderExactTicks("gPriceTicks", 5000, 100000, [5000, 50000, 100000]);
     } else {
-      qEl.min = "300"; qEl.max = "1000"; qEl.step = "50";
+      qEl.min = "300"; qEl.max = "1000"; qEl.step = "1";
       el("gQtyLabel").textContent = "굿즈 수량 (최소 300켤레 · 기본 단가 500켤레~)";
       renderExactTicks("gQtyTicks", 300, 1000, [300, 500, 750, 1000]);
       pEl.min = "5000"; pEl.max = "50000"; pEl.step = "500";
