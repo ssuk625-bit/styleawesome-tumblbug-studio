@@ -14,9 +14,10 @@
 <!-- v59.1: 굿즈 칩 순서 · 기본값을 소량 굿즈(1~)로 — 100개 소량 굿즈와 묶여 자연스럽게 (소량 굿즈 100개 · 12,000원) -->
 <!-- v60: 외부 피드백 6건 반영 — 굿즈 단독 안내 문구 · 인형/양말 기본 수량 300 · 수량 −/숫자입력/+ · 소량 굿즈 기준 예시 문구 · 점수 핵심 이유 한 줄 · 칩 단위 라벨 · 모바일 하단 바 슬림화 -->
 <!-- v61: 대표 룩 착용 예시 모델명을 확정 공식 명칭 '에리안'으로 반영 -->
+<!-- v62: 버그 3건(대표 룩 굿즈 클릭 시 수량 유지·세트 제목, 빈 제목 요약 보완, 상단 카드 문구 충돌·비교표 B안 굿즈 기준 명시) · 토글 꺼짐 복원 힌트 · 세트 원가 의상/굿즈 분리 -->
 <meta property="og:title" content="스타일 어썸 · 텀블벅 펀딩 스튜디오">
 <meta property="og:description" content="내 브랜드 첫 옷, 100장부터 펀딩으로 함께 만듭니다. 샘플 제작부터 펀딩, 생산까지 한눈에 점검해 보세요.">
-<meta property="og:image" content="https://ssuk625-bit.github.io/styleawesome-tumblbug-studio/og-poster.jpg?v=61">
+<meta property="og:image" content="https://ssuk625-bit.github.io/styleawesome-tumblbug-studio/og-poster.jpg?v=62">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="스타일 어썸 — 내 브랜드를 만들고, 펀딩으로 시작하다. 100장부터 제작">
@@ -27,7 +28,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="스타일 어썸 · 텀블벅 펀딩 스튜디오">
 <meta name="twitter:description" content="내 브랜드 첫 옷, 100장부터 펀딩으로 함께 만듭니다. 샘플 제작부터 펀딩, 생산까지 한눈에 점검해 보세요.">
-<meta name="twitter:image" content="https://ssuk625-bit.github.io/styleawesome-tumblbug-studio/og-poster.jpg?v=61">
+<meta name="twitter:image" content="https://ssuk625-bit.github.io/styleawesome-tumblbug-studio/og-poster.jpg?v=62">
 <style>
 :root {
   --bg: #F5F5F2;
@@ -732,6 +733,9 @@ table.dm-table {
 }
 .dm-table td.k { width: 22%; font-weight: 700; color: var(--ink-muted); }
 .dm-table td.win { background: var(--ok-bg); color: var(--ink); font-weight: 700; }
+/* v62: 비교표 보조 문구 (굿즈 세트 포함 시 굿즈 수량 유지 기준 명시) */
+.dm-basis { font-size: 11.5px; color: var(--ink-muted); margin-top: 8px; line-height: 1.45; }
+.dm-basis[hidden] { display: none; }
 
 .dm-conclusion {
   margin-top: 10px;
@@ -973,6 +977,9 @@ table.dm-table {
 .gs-title { font-size: 14.5px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.35; }
 .gs-sub { font-size: 12px; color: var(--ink-muted); margin-top: 3px; line-height: 1.5; }
 .gs-sub strong { color: var(--ink); font-weight: 800; }
+/* v62: 토글 꺼짐 상태 복원 힌트 (켜면 소량 굿즈 100개 복원) */
+.gs-restore { display: inline-block; margin-top: 5px; padding: 2px 8px; border: 1px dashed var(--line-strong); border-radius: 999px; font-size: 11px; font-weight: 700; color: var(--ink-muted); line-height: 1.4; }
+.gs-restore[hidden] { display: none; }
 .gs-partner {
   margin: 9px 0 0;
   font-family: "Hahmlet", "Nanum Myeongjo", Georgia, serif;
@@ -1158,7 +1165,7 @@ table.dm-table {
           <div class="kpi-v" id="kDays">D-100</div>
         </div>
       </div>
-      <div style="font-size:11.5px;color:var(--ink-muted);margin:6px 0 10px 2px;line-height:1.45;">
+      <div id="fundingBasisNote" style="font-size:11.5px;color:var(--ink-muted);margin:6px 0 10px 2px;line-height:1.45;">
         ※ 제작 수량 <strong>100% 전량 후원</strong>·부가세 감안 기준의 참고용 예상치입니다. 수익률 = 순수익 ÷ 총후원액 (일부만 판매 시 수익은 달라집니다)
       </div>
 
@@ -1249,6 +1256,7 @@ table.dm-table {
           <div class="gs-head-txt">
             <div class="gs-title" id="goodsSetTitle">굿즈 세트 함께 만들기</div>
             <div class="gs-sub">의상 1종 + 굿즈 1종을 세트로 · <strong>광고 이미지 · 상세페이지 제작 포함</strong> (별도 제작비 없음)</div>
+            <div class="gs-restore" id="gsRestoreHint" hidden></div>
           </div>
           <label class="gs-toggle" for="goodsSetToggle" aria-label="굿즈 세트 함께 만들기">
             <input type="checkbox" id="goodsSetToggle">
@@ -1297,9 +1305,11 @@ table.dm-table {
             <div class="gs-rows">
               <div class="gs-row compose"><span>세트 구성</span><span class="val" id="gsCompose">—</span></div>
               <div class="gs-row"><span>세트 원가 (수량 기준)</span><span class="val" id="gsProd">0원</span></div>
-              <div class="gs-row breakdown"><span id="gsOutfitLine">의상</span><span class="val" id="gsOutfitAmt">0원</span></div>
-              <div class="gs-row breakdown last"><span id="gsGoodsLine">굿즈</span><span class="val" id="gsGoodsAmt">0원</span></div>
+              <div class="gs-row breakdown"><span id="gsOutfitCostLine">의상 원가</span><span class="val" id="gsOutfitCost">0원</span></div>
+              <div class="gs-row breakdown last"><span id="gsGoodsCostLine">굿즈 원가</span><span class="val" id="gsGoodsCost">0원</span></div>
               <div class="gs-row total"><span>세트 후원가 합계</span><span class="val" id="gsTotal">0원</span></div>
+              <div class="gs-row breakdown"><span id="gsOutfitLine">의상 후원액</span><span class="val" id="gsOutfitAmt">0원</span></div>
+              <div class="gs-row breakdown last"><span id="gsGoodsLine">굿즈 후원액</span><span class="val" id="gsGoodsAmt">0원</span></div>
               <div class="gs-row profit" id="gsProfitRow"><span>세트 예상 순수익 (부가세 감안·참고용)</span><span class="val" id="gsProfit">0원</span></div>
             </div>
             <div class="gs-note">※ 광고 이미지 · 상세페이지 제작은 굿즈 세트에 포함되어 별도 제작비가 없습니다. 의상 쪽 마케팅 예비비는 광고 집행 등 변동비 기준입니다.</div>
@@ -1390,6 +1400,7 @@ table.dm-table {
       <div class="dm-table-wrap">
         <table class="dm-table" id="dmTable"></table>
       </div>
+      <div class="dm-basis" id="dmBasis" hidden></div>
 
       <div class="dm-conclusion">
         <div class="dm-conclusion-txt" id="dmConclusion"></div>
@@ -2043,17 +2054,31 @@ table.dm-table {
     tg.disabled = !allowed;
     tg.checked = goodsSet.on && allowed;
     const on = goodsSet.on && allowed && c && c.isSet;
+    // v62: 토글 꺼짐 상태 — 다시 켜면 이전에 고른(기본) 굿즈 설정이 돌아온다는 힌트
+    const restoreHint = el("gsRestoreHint");
+    if (restoreHint) {
+      const showHint = allowed && !on;
+      restoreHint.hidden = !showHint;
+      if (showHint) {
+        const curKey = goodsSet.key;
+        restoreHint.textContent = `켜면 ${GOODS[curKey].shortLabel} ${Number(goodsSet.qty[curKey]).toLocaleString("ko-KR")}${goodsSpec(curKey).unit} 복원`;
+      }
+    }
     el("goodsSetBody").hidden = !on;
     if (!on) return;
     const g = c.goods;
     const short = GOODS[goodsSet.key].shortLabel;
     el("gsCompose").textContent = `${c.info.label} ${c.qty.toLocaleString("ko-KR")}${c.info.unit} + ${short} ${g.qty.toLocaleString("ko-KR")}${g.info.unit}`;
-    // v58: 의상 금액 + 굿즈 금액 = 세트 후원가 합계가 한눈에 읽히도록 단가 내역 2줄 표시
-    el("gsOutfitLine").textContent = `${c.info.label} (${c.qty.toLocaleString("ko-KR")}${c.info.unit} × ${fmt(c.price)})`;
-    el("gsOutfitAmt").textContent = fmt(c.total - g.total);
-    el("gsGoodsLine").textContent = `${short} (${g.qty.toLocaleString("ko-KR")}${g.info.unit} × ${fmt(g.price)})`;
-    el("gsGoodsAmt").textContent = fmt(g.total);
+    // v62: 세트 원가 = 의상 원가 + 굿즈 원가 / 세트 후원가 합계 = 의상 후원액 + 굿즈 후원액 각각 분리 표시
+    el("gsOutfitCostLine").textContent = `의상 원가 (${c.qty.toLocaleString("ko-KR")}${c.info.unit})`;
+    el("gsOutfitCost").textContent = fmt(c.prod - g.prod);
+    el("gsGoodsCostLine").textContent = `${short} 원가 (${g.qty.toLocaleString("ko-KR")}${g.info.unit})`;
+    el("gsGoodsCost").textContent = fmt(g.prod);
     el("gsProd").textContent = fmt(c.prod);
+    el("gsOutfitLine").textContent = `의상 후원액 (${c.qty.toLocaleString("ko-KR")}${c.info.unit} × ${fmt(c.price)})`;
+    el("gsOutfitAmt").textContent = fmt(c.total - g.total);
+    el("gsGoodsLine").textContent = `${short} 후원액 (${g.qty.toLocaleString("ko-KR")}${g.info.unit} × ${fmt(g.price)})`;
+    el("gsGoodsAmt").textContent = fmt(g.total);
     el("gsTotal").textContent = fmt(c.total);
     el("gsProfit").textContent = fmtSigned(c.profit);
     el("gsProfitRow").classList.toggle("minus", c.profit < 0);
@@ -2272,6 +2297,8 @@ table.dm-table {
   function renderDecisionMatrix(c) {
     const table = el("dmTable");
     const conc = el("dmConclusion");
+    const dmBasis = el("dmBasis");
+    if (dmBasis) dmBasis.hidden = true;
     const applyBtn = el("dmApplyBtn");
     lastDmAction = null;
     const mCtl = el("marginCtl");
@@ -2291,9 +2318,15 @@ table.dm-table {
       const winB = b.profit > a.profit;
       const winA = a.profit > b.profit;
       const unitDrop = a.unit - b.unit;
-      const bHead = qB === qB0 ? `B. 정규 (${qB}${c.info.unit})` : `B. 확대 (${qB}${c.info.unit})`;
+      // v62: 굿즈 세트가 켜져 있으면 A·B안 모두 현재 굿즈 수량을 그대로 유지해 비교한다
+      const goodsBasis = c.isSet ? ` · 굿즈 ${c.goods.qty.toLocaleString("ko-KR")}${c.goods.info.unit} 유지` : "";
+      const bHead = qB === qB0 ? `B. 정규 (${qB}${c.info.unit}${goodsBasis})` : `B. 확대 (${qB}${c.info.unit}${goodsBasis})`;
+      if (dmBasis && c.isSet) {
+        dmBasis.hidden = false;
+        dmBasis.textContent = `※ 굿즈 세트 포함 기준 — A·B안 모두 현재 굿즈 수량(${GOODS[goodsSet.key].shortLabel} ${c.goods.qty.toLocaleString("ko-KR")}${c.goods.info.unit})은 그대로 유지하고 의상 수량만 비교합니다.`;
+      }
       table.innerHTML = `
-        <thead><tr><th>비교 기준</th><th>A. 최소 (${qA}${c.info.unit})</th><th>${bHead}</th></tr></thead>
+        <thead><tr><th>비교 기준</th><th>A. 최소 (${qA}${c.info.unit}${goodsBasis})</th><th>${bHead}</th></tr></thead>
         <tbody>
           <tr><td class="k">${c.isSet ? "의상 예상 원가 (개당)" : "예상 원가 (개당)"}</td><td class="mono">${fmt(a.unit)}</td><td class="mono ${unitDrop > 0 ? "win" : ""}">${fmt(b.unit)} ${unitDrop > 0 ? `(${fmt(unitDrop)}↓)` : "(동일)"}</td></tr>
           <tr><td class="k">${c.isSet ? "세트 포함 전량 후원 시 예상 순수익(참고용)" : "전량 후원 시 예상 순수익(참고용)"}</td><td class="mono ${winA ? "win" : ""}">${fmtSigned(a.profit)}</td><td class="mono ${winB ? "win" : ""}">${fmtSigned(b.profit)}</td></tr>
@@ -2306,7 +2339,7 @@ table.dm-table {
         conc.innerHTML = `<strong>두 조건 모두 재설계 필요</strong> — 현재 후원가 기준으로는 A·B안 모두 손실이 예상됩니다. (전량 후원 기준)`;
         applyBtn.classList.add("hidden");
       } else if (diffP > 0) {
-        conc.innerHTML = `<strong>참고 비교: B안(${qB}${c.info.unit})</strong> — ${qB}${c.info.unit} 전량 후원 기준, A안(${qA}${c.info.unit})보다 예상 순수익이 <strong>${fmt(diffP)}</strong> 많습니다.${qB0 <= qA ? ` (이 품목은 최소 수량과 기본 단가 수량이 같아 100${c.info.unit} 확대 기준으로 비교했어요)` : " 검증 전이면 A안으로 시작하세요."}`;
+        conc.innerHTML = `<strong>참고 비교: B안(${qB}${c.info.unit}${goodsBasis})</strong> — ${qB}${c.info.unit} 전량 후원 기준, A안(${qA}${c.info.unit})보다 예상 순수익이 <strong>${fmt(diffP)}</strong> 많습니다.${qB0 <= qA ? ` (이 품목은 최소 수량과 기본 단가 수량이 같아 100${c.info.unit} 확대 기준으로 비교했어요)` : " 검증 전이면 A안으로 시작하세요."}`;
         applyBtn.textContent = `${qB}${c.info.unit} 적용`;
         applyBtn.classList.remove("hidden");
         lastDmAction = () => { el("inQty").value = String(qB); render(); showToast(`${qB}${c.info.unit} 수량을 적용했어요!`); };
@@ -2367,12 +2400,20 @@ table.dm-table {
     }
   }
 
+  // v62: 프로젝트 제목이 비어 있으면 현재 선택 품목명으로 자동 대입 (제목 없는 요약 방지)
+  function currentProjTitle(c) {
+    const typed = (el("inTitle").value || "").trim();
+    if (typed) return typed;
+    if (c && c.isSet) return `${c.info.label} + ${GOODS[goodsSet.key].shortLabel} 세트`;
+    return c ? c.info.label : "내 프로젝트";
+  }
+
   function buildSummaryText(c, cr, rm) {
     const fabric = (el("inFabric").value || "").trim() || "(미입력)";
     const topWeak = cr.items.find(i => i.sev === "danger") || cr.items.find(i => i.sev === "warn");
     return [
       `[스타일 어썸 · 텀블벅 사전 진단 결과]`,
-      `• 프로젝트: ${(el("inTitle").value || "").trim()} (${(el("inBrand").value || "내 브랜드").trim()})`,
+      `• 프로젝트: ${currentProjTitle(c)} (${(el("inBrand").value || "내 브랜드").trim()})`,
       `• 품목 / 협력 공장: ${c.info.label}${c.isSet ? " + " + GOODS[goodsSet.key].shortLabel + " 세트" : ""} / ${c.info.factory}`,
       `• 희망 원단: ${fabric}`,
       c.isSet
@@ -2422,6 +2463,14 @@ table.dm-table {
       : "조정 권장 0건 · 확인 권장 0건 · 수익 · 수량 · 일정 모두 안정적이에요. 샘플 상담부터 바로 시작할 수 있어요.";
     el("verdictReason").className = "verdict-reason " + sr.tone;
     el("verdictReasonTxt").textContent = sr.text;
+
+    // v62: 상단 카드 문구 — 소량 굿즈 세트와 내부 충돌하지 않도록 동적 표시
+    const fbNote = el("fundingBasisNote");
+    if (fbNote) {
+      fbNote.innerHTML = (c.isSet && goodsSet.key === "small")
+        ? `※ 의상 수량 <strong>100% 전량 후원</strong> · 소량 굿즈 <strong>주문 제작</strong>(판매 수량만큼 제작)·부가세 감안 기준의 참고용 예상치입니다. 수익률 = 순수익 ÷ 총후원액 (일부만 판매 시 수익은 달라집니다)`
+        : `※ 제작 수량 <strong>100% 전량 후원</strong>·부가세 감안 기준의 참고용 예상치입니다. 수익률 = 순수익 ÷ 총후원액 (일부만 판매 시 수익은 달라집니다)`;
+    }
 
     // KPIs
     const kp = el("kProfit");
@@ -2528,7 +2577,9 @@ table.dm-table {
     bbScore.className = cr.score >= 78 ? "ok" : cr.score >= 52 ? "warn" : "danger";
     el("bbScoreLabel").textContent = sr.short === "양호" ? "오픈 점수" : "점수 · " + sr.short.split(" · ")[0];
     el("bbSummary").classList.toggle("loss", c.profit < 0);
-    bbProfit.parentElement.title = "제작 수량 100% 전량 후원 기준 · 부가세 감안 참고용 예상치";
+    bbProfit.parentElement.title = (c.isSet && goodsSet.key === "small")
+      ? "의상 전량 후원 · 소량 굿즈 주문 제작 기준 · 부가세 감안 참고용 예상치"
+      : "제작 수량 100% 전량 후원 기준 · 부가세 감안 참고용 예상치";
     bbMargin.parentElement.title = "수익률 = 순수익 ÷ 총후원액 (전량 후원·부가세 감안·참고용)";
 
     // Ledger (2 cost categories only — no unit cost / detail breakdown)
@@ -2566,10 +2617,15 @@ table.dm-table {
     }
     goodsSet.on = true;
     goodsSet.key = m.goods;
-    goodsSet.qty[m.goods] = m.gqty;
+    // v62: 이미 설정해 둔 굿즈 수량이 새 굿즈 타입의 최소 수량 이상이면 그대로 유지 (미만일 때만 최소값으로 올림)
+    const goodsMinQty = goodsSpec(m.goods).moq || 1;
+    const prevGoodsQty = Number(goodsSet.qty[m.goods]);
+    const baseGoodsQty = Number.isFinite(prevGoodsQty) && prevGoodsQty > 0 ? prevGoodsQty : m.gqty;
+    goodsSet.qty[m.goods] = Math.max(goodsMinQty, baseGoodsQty);
     goodsSet.price[m.goods] = m.gprice;
     syncGoodsControls();
-    el("inTitle").value = m.title;
+    // v62: 굿즈명만으로 덮어쓰지 않고 "의상명 + 굿즈명 세트"로 제목 설정
+    el("inTitle").value = `${CATS[currentCat].label} + ${m.name} 세트`;
     document.querySelectorAll(".model-card").forEach(x => x.classList.toggle("active", x.dataset.key === m.key));
     const img = el("pvImg");
     img.onload = () => {
@@ -2698,7 +2754,7 @@ table.dm-table {
     ctx.fillStyle = "#141413"; ctx.font = "800 30px Pretendard, sans-serif";
     ctx.fillText("스타일 어썸 · 텀블벅 사전 진단 결과", 48, 56);
     ctx.fillStyle = "#5A5852"; ctx.font = "500 18px Pretendard, sans-serif";
-    ctx.fillText(`${(el("inTitle").value || "").trim()}  |  ${c.info.label}${c.isSet ? " + " + GOODS[goodsSet.key].shortLabel + " 세트" : ""}  |  ${c.info.factory}`, 48, 88);
+    ctx.fillText(`${currentProjTitle(c)}  |  ${c.info.label}${c.isSet ? " + " + GOODS[goodsSet.key].shortLabel + " 세트" : ""}  |  ${c.info.factory}`, 48, 88);
 
     // Score card
     const scoreColor = cr.score >= 78 ? "#176346" : cr.score >= 52 ? "#8A5D00" : "#B93222";
