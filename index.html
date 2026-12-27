@@ -9,9 +9,10 @@
 <!-- v55: 굿즈 세트(의상 1 + 굿즈 1) — 광고 이미지·상세페이지 제작 포함 -->
 <!-- v56: 대표 룩 갤러리에 플떡랜드 실제 제작 굿즈 6종 참조 사진 추가 (클릭 → 굿즈 세트 연결) -->
 <!-- v57: 형님 실물 굿즈 4종 추가 — KORAIL 서울역 여권케이스 · 문화재청 홀로그램 북마크 (사진) / 캐릭터 여권케이스 · 캐릭터 네임택 (플떡랜드 굿즈 영상 프레임) -->
+<!-- v58: 굿즈 세트 요약 박스에 의상·굿즈 단가 내역 2줄 표시 + 모바일 슬라이더 오터치 완화(touch-action: pan-y) -->
 <meta property="og:title" content="스타일 어썸 · 텀블벅 펀딩 스튜디오">
 <meta property="og:description" content="내 브랜드 첫 옷, 100장부터 펀딩으로 함께 만듭니다. 샘플 제작부터 펀딩, 생산까지 한눈에 점검해 보세요.">
-<meta property="og:image" content="https://ssuk625-bit.github.io/styleawesome-tumblbug-studio/og-poster.jpg?v=57">
+<meta property="og:image" content="https://ssuk625-bit.github.io/styleawesome-tumblbug-studio/og-poster.jpg?v=58">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="스타일 어썸 — 내 브랜드를 만들고, 펀딩으로 시작하다. 100장부터 제작">
@@ -22,7 +23,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="스타일 어썸 · 텀블벅 펀딩 스튜디오">
 <meta name="twitter:description" content="내 브랜드 첫 옷, 100장부터 펀딩으로 함께 만듭니다. 샘플 제작부터 펀딩, 생산까지 한눈에 점검해 보세요.">
-<meta name="twitter:image" content="https://ssuk625-bit.github.io/styleawesome-tumblbug-studio/og-poster.jpg?v=57">
+<meta name="twitter:image" content="https://ssuk625-bit.github.io/styleawesome-tumblbug-studio/og-poster.jpg?v=58">
 <style>
 :root {
   --bg: #F5F5F2;
@@ -439,6 +440,8 @@ input[type="range"] {
   background: var(--line-strong);
   outline: none;
   margin: 8px 0 4px;
+  /* v58: 세로 스크롤 제스처는 페이지 스크롤로 넘기고, 가로 드래그만 슬라이더가 받도록 오터치 완화 */
+  touch-action: pan-y;
 }
 input[type="range"]::-webkit-slider-thumb {
   -webkit-appearance: none;
@@ -1019,6 +1022,16 @@ table.dm-table {
 .gs-row .val { font-family: var(--font-mono); font-weight: 700; white-space: nowrap; }
 .gs-row.compose .val { font-family: var(--font-body); font-weight: 700; text-align: right; white-space: normal; }
 .gs-row.total { border-bottom: 1.5px solid var(--ink); font-weight: 800; }
+.gs-row.breakdown {
+  border-bottom: none;
+  padding: 4px 0 0 12px;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+.gs-row.breakdown.last { padding-bottom: 9px; }
+.gs-row.breakdown span:first-child { min-width: 0; }
+.gs-row.breakdown .val { font-weight: 600; color: var(--ink-muted); }
 .gs-row.profit { border-bottom: none; font-size: 15px; font-weight: 800; padding-top: 9px; }
 .gs-row.profit .val { color: var(--ok); }
 .gs-row.profit.minus .val { color: var(--danger); }
@@ -1223,6 +1236,8 @@ table.dm-table {
             <div class="gs-rows">
               <div class="gs-row compose"><span>세트 구성</span><span class="val" id="gsCompose">—</span></div>
               <div class="gs-row"><span>세트 원가 (수량 기준)</span><span class="val" id="gsProd">0원</span></div>
+              <div class="gs-row breakdown"><span id="gsOutfitLine">의상</span><span class="val" id="gsOutfitAmt">0원</span></div>
+              <div class="gs-row breakdown last"><span id="gsGoodsLine">굿즈</span><span class="val" id="gsGoodsAmt">0원</span></div>
               <div class="gs-row total"><span>세트 후원가 합계</span><span class="val" id="gsTotal">0원</span></div>
               <div class="gs-row profit" id="gsProfitRow"><span>세트 예상 순수익 (부가세 감안·참고용)</span><span class="val" id="gsProfit">0원</span></div>
             </div>
@@ -1919,6 +1934,11 @@ table.dm-table {
     const g = c.goods;
     const short = GOODS[goodsSet.key].shortLabel;
     el("gsCompose").textContent = `${c.info.label} ${c.qty.toLocaleString("ko-KR")}${c.info.unit} + ${short} ${g.qty.toLocaleString("ko-KR")}${g.info.unit}`;
+    // v58: 의상 금액 + 굿즈 금액 = 세트 후원가 합계가 한눈에 읽히도록 단가 내역 2줄 표시
+    el("gsOutfitLine").textContent = `${c.info.label} (${c.qty.toLocaleString("ko-KR")}${c.info.unit} × ${fmt(c.price)})`;
+    el("gsOutfitAmt").textContent = fmt(c.total - g.total);
+    el("gsGoodsLine").textContent = `${short} (${g.qty.toLocaleString("ko-KR")}${g.info.unit} × ${fmt(g.price)})`;
+    el("gsGoodsAmt").textContent = fmt(g.total);
     el("gsProd").textContent = fmt(c.prod);
     el("gsTotal").textContent = fmt(c.total);
     el("gsProfit").textContent = fmtSigned(c.profit);
