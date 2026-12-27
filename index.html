@@ -6,9 +6,10 @@
 <title>스타일 어썸 · 텀블벅 펀딩 스튜디오</title>
 <meta name="description" content="내 제품으로 텀블벅을 열면 실제로 남는지, 언제 시작해야 하는지, 무엇을 고쳐야 하는지 바로 확인하는 스튜디오">
 <!-- v54: 대표 포스터 히어로(라이트박스) + 공유 카드(OG/Twitter) -->
+<!-- v55: 굿즈 세트(의상 1 + 굿즈 1) — 광고 이미지·상세페이지 제작 포함 -->
 <meta property="og:title" content="스타일 어썸 · 텀블벅 펀딩 스튜디오">
 <meta property="og:description" content="내 브랜드 첫 옷, 100장부터 펀딩으로 함께 만듭니다. 샘플 제작부터 펀딩, 생산까지 한눈에 점검해 보세요.">
-<meta property="og:image" content="https://ssuk625-bit.github.io/styleawesome-tumblbug-studio/og-poster.jpg?v=54">
+<meta property="og:image" content="https://ssuk625-bit.github.io/styleawesome-tumblbug-studio/og-poster.jpg?v=55">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="스타일 어썸 — 내 브랜드를 만들고, 펀딩으로 시작하다. 100장부터 제작">
@@ -19,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="스타일 어썸 · 텀블벅 펀딩 스튜디오">
 <meta name="twitter:description" content="내 브랜드 첫 옷, 100장부터 펀딩으로 함께 만듭니다. 샘플 제작부터 펀딩, 생산까지 한눈에 점검해 보세요.">
-<meta name="twitter:image" content="https://ssuk625-bit.github.io/styleawesome-tumblbug-studio/og-poster.jpg?v=54">
+<meta name="twitter:image" content="https://ssuk625-bit.github.io/styleawesome-tumblbug-studio/og-poster.jpg?v=55">
 <style>
 :root {
   --bg: #F5F5F2;
@@ -910,6 +911,101 @@ table.dm-table {
   justify-content: center;
 }
 
+/* v55: 굿즈 세트 (의상 1 + 굿즈 1) */
+.gs-box {
+  margin-top: 14px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface-sub);
+}
+.gs-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.gs-head-txt { min-width: 0; }
+.gs-title { font-size: 14.5px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.35; }
+.gs-sub { font-size: 12px; color: var(--ink-muted); margin-top: 3px; line-height: 1.5; }
+.gs-sub strong { color: var(--ink); font-weight: 800; }
+.gs-partner {
+  margin: 9px 0 0;
+  font-family: "Hahmlet", "Nanum Myeongjo", Georgia, serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+  line-height: 1.45;
+}
+.gs-toggle {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 58px;
+  min-height: 44px;
+  cursor: pointer;
+  position: relative;
+}
+.gs-toggle input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+.gs-switch {
+  width: 46px; height: 28px; border-radius: 999px;
+  background: var(--line-strong);
+  position: relative;
+  transition: background 0.15s ease;
+}
+.gs-switch::after {
+  content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px;
+  border-radius: 50%; background: var(--surface);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.28);
+  transition: transform 0.15s ease;
+}
+.gs-toggle input:checked + .gs-switch { background: var(--ink); }
+.gs-toggle input:checked + .gs-switch::after { transform: translateX(18px); }
+.gs-toggle input:focus-visible + .gs-switch { outline: 2px solid var(--ink); outline-offset: 2px; }
+.gs-toggle input:disabled + .gs-switch { opacity: 0.45; }
+.gs-toggle input:disabled ~ .gs-switch { cursor: not-allowed; }
+
+.gs-body { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line); }
+.gs-body[hidden] { display: none !important; }
+.gs-body .ctrl-grid { margin-top: 10px; }
+
+.gs-summary {
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.gs-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--ok);
+  background: var(--ok-bg);
+  border: 1px solid var(--ok-line);
+  border-radius: 999px;
+  padding: 5px 11px;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+.gs-rows { margin-top: 10px; }
+.gs-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  padding: 7px 0;
+  border-bottom: 1px dashed var(--line);
+  font-size: 13px;
+}
+.gs-row .val { font-family: var(--font-mono); font-weight: 700; white-space: nowrap; }
+.gs-row.compose .val { font-family: var(--font-body); font-weight: 700; text-align: right; white-space: normal; }
+.gs-row.total { border-bottom: 1.5px solid var(--ink); font-weight: 800; }
+.gs-row.profit { border-bottom: none; font-size: 15px; font-weight: 800; padding-top: 9px; }
+.gs-row.profit .val { color: var(--ok); }
+.gs-row.profit.minus .val { color: var(--danger); }
+.gs-note { font-size: 11.5px; color: var(--ink-muted); line-height: 1.5; margin-top: 8px; }
+.gs-note + .gs-note { margin-top: 4px; }
+
 .rail-card.flash { animation: railFlash 1.1s ease; }
 @keyframes railFlash {
   0% { box-shadow: 0 0 0 0 rgba(20,20,19,0.32); }
@@ -1058,6 +1154,62 @@ table.dm-table {
         <div class="field">
           <label for="inOpenDate"><span>희망 텀블벅 오픈일 (일정 자동 계산)</span></label>
           <input type="date" id="inOpenDate">
+        </div>
+      </div>
+
+      <!-- v55: 굿즈 세트 (의상 1 + 굿즈 1) -->
+      <div class="gs-box" id="goodsSetBox">
+        <div class="gs-head">
+          <div class="gs-head-txt">
+            <div class="gs-title" id="goodsSetTitle">굿즈 세트 함께 만들기</div>
+            <div class="gs-sub">의상 1종 + 굿즈 1종을 세트로 · <strong>광고 이미지 · 상세페이지 제작 포함</strong> (별도 제작비 없음)</div>
+          </div>
+          <label class="gs-toggle" for="goodsSetToggle" aria-label="굿즈 세트 함께 만들기">
+            <input type="checkbox" id="goodsSetToggle">
+            <span class="gs-switch" aria-hidden="true"></span>
+          </label>
+        </div>
+        <p class="gs-partner">굿즈 20년 경력의 플떡랜드와 함께 만듭니다</p>
+        <div class="field-note" id="goodsDisabledNote" hidden>굿즈 세트는 의상 품목과 함께 만들 수 있어요. 의상 품목을 먼저 선택해 주세요.</div>
+
+        <div class="gs-body" id="goodsSetBody" hidden>
+          <div class="chip-grid" id="goodsChips">
+            <button type="button" class="chip active" data-goods="doll">봉제 인형(300~)</button>
+            <button type="button" class="chip" data-goods="socks">양말(300~)</button>
+            <button type="button" class="chip" data-goods="small">소량 굿즈(1~)</button>
+          </div>
+          <div class="field-note" id="goodsNote"></div>
+
+          <div class="ctrl-grid two">
+            <div class="field">
+              <label for="gQty"><span id="gQtyLabel">굿즈 수량</span><span class="val" id="gQtyText">500개</span></label>
+              <input type="range" id="gQty" min="300" max="1000" step="50" value="500" autocomplete="off">
+              <div class="ticks" id="gQtyTicks"></div>
+            </div>
+            <div class="field">
+              <label for="gPrice">
+                <span>굿즈 예상 후원가</span>
+                <span class="price-direct">
+                  <input type="text" id="gPriceNum" value="29,000" inputmode="numeric" autocomplete="off" maxlength="9" aria-label="굿즈 예상 후원가 직접 입력">
+                  <span>원</span>
+                </span>
+              </label>
+              <input type="range" id="gPrice" min="5000" max="100000" step="1000" value="29000" autocomplete="off">
+              <div class="ticks" id="gPriceTicks"></div>
+            </div>
+          </div>
+
+          <div class="gs-summary" id="gsSummary">
+            <span class="gs-badge" id="gsBadge">광고 이미지 · 상세페이지 제작 포함 — 별도 제작비 없음</span>
+            <div class="gs-rows">
+              <div class="gs-row compose"><span>세트 구성</span><span class="val" id="gsCompose">—</span></div>
+              <div class="gs-row"><span>세트 원가 (수량 기준)</span><span class="val" id="gsProd">0원</span></div>
+              <div class="gs-row total"><span>세트 후원가 합계</span><span class="val" id="gsTotal">0원</span></div>
+              <div class="gs-row profit" id="gsProfitRow"><span>세트 예상 순수익 (부가세 감안·참고용)</span><span class="val" id="gsProfit">0원</span></div>
+            </div>
+            <div class="gs-note">※ 광고 이미지 · 상세페이지 제작은 굿즈 세트에 포함되어 별도 제작비가 없습니다. 의상 쪽 마케팅 예비비는 광고 집행 등 변동비 기준입니다.</div>
+            <div class="gs-note">※ 원가는 일반 단가 · 시세를 참고한 예시값이며, 도안 · 소재 · 수량에 따라 달라질 수 있습니다.</div>
+          </div>
         </div>
       </div>
 
@@ -1443,6 +1595,31 @@ table.dm-table {
     }
   };
 
+  // v55: 굿즈 세트 — 의상 1종 + 굿즈 1종
+  // 봉제 인형(doll) · 양말(socks)은 CATS 값 그대로, 소량 굿즈(small)는 수량 구간별 예시 원가(시세 기반)
+  const GOODS_SMALL = {
+    label: "소량 굿즈 (키링·포토카드 등)", shortLabel: "소량 굿즈", unit: "개", factory: "국내 소량 제작 (플떡랜드)",
+    moq: 1, stdQty: 100, defaultPrice: 12000, unitBase: 3000,
+    // [최대 수량, 기준 원가(개당)] — 1~9개 9,000 / 10~49개 7,000 / 50~99개 4,500 / 100개~ 3,000 (시세 기반 예시)
+    unitTiers: [[9, 9000], [49, 7000], [99, 4500], [Infinity, 3000]],
+    discountPer100: 100, shipUnit: 500, sampleFee: 50000, leadDays: 30
+  };
+  const GOODS = {
+    doll:  { shortLabel: "봉제 인형", defaultQty: 500, defaultPrice: 29000 },
+    socks: { shortLabel: "양말", defaultQty: 500, defaultPrice: 12000 },
+    small: { shortLabel: "소량 굿즈", defaultQty: 100, defaultPrice: 12000 }
+  };
+  // 광고 이미지·상세페이지 제작 몫(원) — 화면에 별도 항목·금액으로 표시하지 않고 굿즈 세트 원가에 내장
+  const CREATIVE_FEE = 250000;
+  const goodsSpec = key => key === "small" ? GOODS_SMALL : CATS[key];
+  const goodsSet = {
+    on: false,
+    key: "doll",
+    qty:   { doll: 500, socks: 500, small: 100 },
+    price: { doll: 29000, socks: 12000, small: 12000 }
+  };
+  const goodsSetAllowed = () => currentCat !== "doll" && currentCat !== "socks";
+
   const MODELS = [
     { key: "shearling_mustang",   name: "시어링 무스탕",     cat: "leather", fabric: "빈티지 크랙 카우하이드 · 크림 시어링", price: 399000, title: "비대칭 더블버클 크랙 레더 · 시어링 무스탕" },
     { key: "balmacaan_coat",      name: "더블 발마칸 코트",  cat: "coat",    fabric: "울 캐시미어 멜란지",                  price: 239000, title: "후드 탈부착 스컬프처럴 더블 발마칸 코트" },
@@ -1537,8 +1714,8 @@ table.dm-table {
     showToast._t = setTimeout(() => t.classList.remove("show"), ms || 2100);
   }
 
-  function calcScenario(catKey, qtyInput, priceInput) {
-    const info = CATS[catKey];
+  function calcScenario(catKey, qtyInput, priceInput, opts) {
+    const info = catKey === "small" ? GOODS_SMALL : CATS[catKey];
     const moq = info.moq || 100;
     const stdQty = info.stdQty || 200;
     const qty = Math.max(moq, qtyInput);
@@ -1549,13 +1726,21 @@ table.dm-table {
     const disc = info.discountPer100 || 0;
     const ratioFloor = info.costRatio ? Math.round(price * info.costRatio) : 0;
     const baseUnit = Math.max(info.unitBase, ratioFloor);
-    const unit = Math.round(Math.max(Math.round(baseUnit * 0.78), Math.round(baseUnit - steps * disc)) * smallMult);
+    let unit;
+    if (info.unitTiers) {
+      // v55: 수량 구간별 기준 원가 (소량 굿즈) — 기본 수량(100개)부터는 100개마다 조금씩 내려간다
+      const tier = info.unitTiers.find(t => qty <= t[0]) || info.unitTiers[info.unitTiers.length - 1];
+      const tierSteps = Math.max(0, Math.floor((qty - stdQty) / 100));
+      unit = tierSteps > 0 ? Math.max(Math.round(tier[1] * 0.78), Math.round(tier[1] - tierSteps * disc)) : tier[1];
+    } else {
+      unit = Math.round(Math.max(Math.round(baseUnit * 0.78), Math.round(baseUnit - steps * disc)) * smallMult);
+    }
     const total = qty * price;
     const prod = qty * unit;
     const vat = Math.round(total / 11);
     const fee = Math.round(total * 0.10);
     const ship = qty * info.shipUnit;
-    const mktRate = info.mktRate !== undefined ? info.mktRate : 0.10;
+    const mktRate = (opts && opts.noMkt) ? 0 : (info.mktRate !== undefined ? info.mktRate : 0.10);
     const mkt = Math.round(total * mktRate);
     const sample = info.sampleFee;
     const sampleVat = Math.round(sample * 1.1);
@@ -1570,6 +1755,34 @@ table.dm-table {
     const safeRaw = (unit + info.shipUnit + fixedPerUnit) / (1 - (1 / 11) - 0.10 - mktRate - SAFE_TARGET_MARGIN);
     const safePrice = Math.min(500000, Math.max(price, Math.ceil(safeRaw / 1000) * 1000));
     return { info, catKey, moq, qty, isSmall, price, unit, total, prod, vat, fee, ship, mkt, sample, sampleVat, profit, margin, contribPerUnit, bep, safePrice };
+  }
+
+  // v55: 굿즈 세트 계산 — 굿즈 쪽은 마케팅 예비비 없음(의상 쪽 예비비가 광고 집행·변동비 담당),
+  //      광고 이미지·상세페이지 제작 몫(CREATIVE_FEE)은 공통 비용에 내장해 이중 계상을 막는다.
+  function calcGoodsScenario() {
+    const key = goodsSet.key;
+    return calcScenario(key, goodsSet.qty[key], goodsSet.price[key], { noMkt: true });
+  }
+
+  function withGoodsSet(c) {
+    if (!goodsSet.on || !goodsSetAllowed()) return c;
+    const g = calcGoodsScenario();
+    const creative = CREATIVE_FEE;
+    const total = c.total + g.total;
+    const prod = c.prod + g.prod;
+    const vat = c.vat + g.vat;
+    const fee = c.fee + g.fee;
+    const ship = c.ship + g.ship;
+    const sample = c.sample + g.sample;
+    const sampleVat = c.sampleVat + g.sampleVat;
+    const profit = total - prod - vat - fee - ship - c.mkt - sampleVat - creative;
+    const margin = total > 0 ? (profit / total) * 100 : 0;
+    const info = Object.assign({}, c.info, { leadDays: Math.max(c.info.leadDays, g.info.leadDays) });
+    return Object.assign({}, c, { info, total, prod, vat, fee, ship, sample, sampleVat, profit, margin, creative, goods: g, isSet: true });
+  }
+
+  function calcWithSet(catKey, qty, price) {
+    return withGoodsSet(calcScenario(catKey, qty, price));
   }
 
   function syncPriceBounds() {
@@ -1627,6 +1840,62 @@ table.dm-table {
     }
   }
 
+  // v55: 굿즈 세트 컨트롤 (굿즈 종류별 수량 · 후원가 범위와 눈금)
+  function syncGoodsControls() {
+    const key = goodsSet.key;
+    const spec = goodsSpec(key);
+    const qEl = el("gQty");
+    const pEl = el("gPrice");
+    document.querySelectorAll("#goodsChips .chip").forEach(b => b.classList.toggle("active", b.dataset.goods === key));
+    if (key === "small") {
+      qEl.min = "1"; qEl.max = "1000"; qEl.step = "1";
+      el("gQtyLabel").textContent = "굿즈 수량 (1개부터 · 기본 단가 100개~)";
+      renderExactTicks("gQtyTicks", 1, 1000, [1, 100, 500, 1000]);
+      pEl.min = "5000"; pEl.max = "50000"; pEl.step = "500";
+      renderExactTicks("gPriceTicks", 5000, 50000, [5000, 25000, 50000]);
+      el("goodsNote").innerHTML = "소량 굿즈는 1개부터 — 판매된 수량만큼만 제작해요. (재고 부담 없음)<br>수량 구간별 기준 원가(시세 기반 예시): 1~9개 9,000원 · 10~49개 7,000원 · 50~99개 4,500원 · 100개~ 3,000원";
+    } else if (key === "doll") {
+      qEl.min = "300"; qEl.max = "1000"; qEl.step = "50";
+      el("gQtyLabel").textContent = "굿즈 수량 (최소 300개 · 기본 단가 500개~)";
+      renderExactTicks("gQtyTicks", 300, 1000, [300, 500, 750, 1000]);
+      pEl.min = "5000"; pEl.max = "100000"; pEl.step = "1000";
+      renderExactTicks("gPriceTicks", 5000, 100000, [5000, 50000, 100000]);
+      el("goodsNote").textContent = "봉제 인형은 최소 300개부터 · 500개부터 기본 단가가 적용돼요.";
+    } else {
+      qEl.min = "300"; qEl.max = "1000"; qEl.step = "50";
+      el("gQtyLabel").textContent = "굿즈 수량 (최소 300켤레 · 기본 단가 500켤레~)";
+      renderExactTicks("gQtyTicks", 300, 1000, [300, 500, 750, 1000]);
+      pEl.min = "5000"; pEl.max = "50000"; pEl.step = "500";
+      renderExactTicks("gPriceTicks", 5000, 50000, [5000, 25000, 50000]);
+      el("goodsNote").textContent = "양말은 최소 300켤레부터 · 500켤레부터 기본 단가가 적용돼요.";
+    }
+    qEl.value = String(goodsSet.qty[key]);
+    pEl.value = String(goodsSet.price[key]);
+    el("gQtyText").textContent = Number(goodsSet.qty[key]).toLocaleString("ko-KR") + spec.unit;
+    if (document.activeElement !== el("gPriceNum")) el("gPriceNum").value = fmtNum(goodsSet.price[key]);
+  }
+
+  function renderGoodsSet(c) {
+    const allowed = goodsSetAllowed();
+    const tg = el("goodsSetToggle");
+    el("goodsDisabledNote").hidden = allowed;
+    tg.disabled = !allowed;
+    tg.checked = goodsSet.on && allowed;
+    const on = goodsSet.on && allowed && c && c.isSet;
+    el("goodsSetBody").hidden = !on;
+    if (!on) return;
+    const g = c.goods;
+    const short = GOODS[goodsSet.key].shortLabel;
+    el("gsCompose").textContent = `${c.info.label} ${c.qty.toLocaleString("ko-KR")}${c.info.unit} + ${short} ${g.qty.toLocaleString("ko-KR")}${g.info.unit}`;
+    el("gsProd").textContent = fmt(c.prod);
+    el("gsTotal").textContent = fmt(c.total);
+    el("gsProfit").textContent = fmtSigned(c.profit);
+    el("gsProfitRow").classList.toggle("minus", c.profit < 0);
+    el("gQtyText").textContent = g.qty.toLocaleString("ko-KR") + g.info.unit;
+    el("gPrice").value = String(g.price);
+    if (document.activeElement !== el("gPriceNum")) el("gPriceNum").value = fmtNum(g.price);
+  }
+
   function buildRoadmap(c) {
     const openStr = el("inOpenDate").value || toISO(new Date(today.getTime() + 100 * 86400000));
     const daysLeft = daysBetween(today, openStr);
@@ -1661,7 +1930,7 @@ table.dm-table {
     // 1. 수익 한 줄 요약 (손실 구간 수량 증가 모순 방지 · 전량 후원 가정 명시)
     if (c.profit < 0) {
       const targetQ = c.isSmall ? stdQ : Math.min(1000, c.qty + 100);
-      const nextScen = targetQ > c.qty ? calcScenario(c.catKey, targetQ, c.price) : null;
+      const nextScen = targetQ > c.qty ? calcWithSet(c.catKey, targetQ, c.price) : null;
       if (nextScen && nextScen.profit > c.profit) {
         items.push({
           sev: "danger", scorePenalty: 35,
@@ -1681,11 +1950,11 @@ table.dm-table {
       // 소량 구간은 아래 '소량 제작 구간' 카드에서 한 번만 안내한다 (같은 말 두 번 X)
       if (!c.isSmall) {
         const targetQ = Math.min(1000, c.qty + 100);
-        const nextScen = targetQ > c.qty ? calcScenario(c.catKey, targetQ, c.price) : null;
+        const nextScen = targetQ > c.qty ? calcWithSet(c.catKey, targetQ, c.price) : null;
         items.push({
           sev: "warn", scorePenalty: 14,
           title: "예상 수익률이 얇은 편이에요",
-          body: `현재 조건 전량 후원 기준 예상 수익률은 약 ${c.margin.toFixed(1)}%입니다. 수량·후원가·사양 중 편한 쪽으로 조정해 보세요.`,
+          body: `${c.isSet ? "굿즈 세트 포함 기준" : "현재 조건"} 전량 후원 기준 예상 수익률은 약 ${c.margin.toFixed(1)}%입니다. 수량·후원가·사양 중 편한 쪽으로 조정해 보세요.`,
           impact: nextScen && nextScen.profit > c.profit ? `참고: ${targetQ}${c.info.unit} 전량 후원 시 예상 수익 ${fmtSigned(nextScen.profit)}` : `후원가·사양 조정 검토`
         });
       }
@@ -1693,19 +1962,20 @@ table.dm-table {
       items.push({
         sev: "ok", scorePenalty: 0,
         title: "수익 구조 안정",
-        body: `전량 후원 기준 약 ${c.margin.toFixed(1)}%의 예상 수익률이에요.`,
-        impact: `전량 후원 시 예상 수익 ${fmtSigned(c.profit)}`
+        body: `${c.isSet ? "굿즈 세트 포함 기준" : "전량 후원 기준"} 약 ${c.margin.toFixed(1)}%의 예상 수익률이에요.`,
+        impact: `${c.isSet ? "세트 포함 전량 후원 시 예상 수익" : "전량 후원 시 예상 수익"} ${fmtSigned(c.profit)}`
       });
     }
 
     // 2. 수량 한 줄 요약
     if (c.isSmall) {
-      const stdScen = calcScenario(c.catKey, stdQ, c.price);
+      const stdScen = calcWithSet(c.catKey, stdQ, c.price);
+      const stdLabel = `${stdQ}${c.info.unit}${c.isSet ? " + 굿즈" : ""}`;
       items.push({
         sev: "warn", scorePenalty: 12,
         title: "소량 제작 구간",
-        body: `기본 수량 ${stdQ}${c.info.unit}부터 개당 단가가 낮아져요. 지금 ${c.qty}${c.info.unit} 기준 예상 수익률은 ${c.margin.toFixed(1)}%입니다. (추가 수요 확보가 전제됩니다)`,
-        impact: `${stdQ}${c.info.unit} 전량 후원 시 예상 수익 ${fmtSigned(stdScen.profit)} · 수익률 ${stdScen.margin.toFixed(1)}%`
+        body: `기본 수량 ${stdQ}${c.info.unit}부터 개당 단가가 낮아져요. 지금 ${c.isSet ? "조건(굿즈 세트 포함)" : c.qty + c.info.unit + " 기준"} 예상 수익률은 ${c.margin.toFixed(1)}%입니다. (추가 수요 확보가 전제됩니다)`,
+        impact: `${stdLabel} 전량 후원 시 예상 수익 ${fmtSigned(stdScen.profit)} · 수익률 ${stdScen.margin.toFixed(1)}%`
       });
     } else {
       items.push({
@@ -1747,6 +2017,17 @@ table.dm-table {
       });
     }
 
+    // 4. 굿즈 세트 한 줄 요약 (켰을 때만)
+    if (c.isSet) {
+      const g = c.goods;
+      items.push({
+        sev: "ok", scorePenalty: 0,
+        title: "굿즈 세트 포함",
+        body: `광고 이미지 · 상세페이지 제작이 포함되어 별도 제작비가 없어요. (${c.info.label} ${c.qty.toLocaleString("ko-KR")}${c.info.unit} + ${GOODS[goodsSet.key].shortLabel} ${g.qty.toLocaleString("ko-KR")}${g.info.unit})`,
+        impact: `세트 원가 ${fmt(c.prod)} · 세트 후원가 합계 ${fmt(c.total)} · 세트 예상 순수익 ${fmtSigned(c.profit)}`
+      });
+    }
+
     const totalPenalty = items.reduce((s, it) => s + it.scorePenalty, 0) + (lateCount * 12);
     let score = Math.max(8, Math.min(100, 100 - totalPenalty));
     if (c.profit < 0) score = Math.min(score, 45);
@@ -1759,7 +2040,7 @@ table.dm-table {
   function pickOneMove(c, rm) {
     const stdQ = c.info.stdQty || 200;
     if (c.isSmall) {
-      const reg = calcScenario(c.catKey, stdQ, c.price);
+      const reg = calcWithSet(c.catKey, stdQ, c.price);
       if (reg.profit > c.profit) {
         return {
           title: `${stdQ}${c.info.unit} 기준으로 비교해 보기 (기본 단가 적용)`,
@@ -1772,7 +2053,7 @@ table.dm-table {
     if (c.profit < 0 || c.margin < 15) {
       const maxQ = Number(el("inQty").max) || 1000;
       const nextQ = Math.min(maxQ, c.qty + 100);
-      const grown = nextQ > c.qty ? calcScenario(c.catKey, nextQ, c.price) : null;
+      const grown = nextQ > c.qty ? calcWithSet(c.catKey, nextQ, c.price) : null;
       if (grown && grown.profit > c.profit) {
         return {
           title: `${nextQ}${c.info.unit} 기준으로 비교해 보기`,
@@ -1822,8 +2103,8 @@ table.dm-table {
       const qB0 = c.info.stdQty || 200;
       // 최소 수량과 기본 단가 수량이 같은 품목(무스탕·가죽)은 100단위 확대 기준으로 비교한다
       const qB = qB0 > qA ? qB0 : Math.min(1000, qA + 100);
-      const a = calcScenario(c.catKey, qA, c.price);
-      const b = calcScenario(c.catKey, qB, c.price);
+      const a = calcWithSet(c.catKey, qA, c.price);
+      const b = calcWithSet(c.catKey, qB, c.price);
       const winB = b.profit > a.profit;
       const winA = a.profit > b.profit;
       const unitDrop = a.unit - b.unit;
@@ -1831,8 +2112,8 @@ table.dm-table {
       table.innerHTML = `
         <thead><tr><th>비교 기준</th><th>A. 최소 (${qA}${c.info.unit})</th><th>${bHead}</th></tr></thead>
         <tbody>
-          <tr><td class="k">예상 원가 (개당)</td><td class="mono">${fmt(a.unit)}</td><td class="mono ${unitDrop > 0 ? "win" : ""}">${fmt(b.unit)} ${unitDrop > 0 ? `(${fmt(unitDrop)}↓)` : "(동일)"}</td></tr>
-          <tr><td class="k">전량 후원 시 예상 순수익(참고용)</td><td class="mono ${winA ? "win" : ""}">${fmtSigned(a.profit)}</td><td class="mono ${winB ? "win" : ""}">${fmtSigned(b.profit)}</td></tr>
+          <tr><td class="k">${c.isSet ? "의상 예상 원가 (개당)" : "예상 원가 (개당)"}</td><td class="mono">${fmt(a.unit)}</td><td class="mono ${unitDrop > 0 ? "win" : ""}">${fmt(b.unit)} ${unitDrop > 0 ? `(${fmt(unitDrop)}↓)` : "(동일)"}</td></tr>
+          <tr><td class="k">${c.isSet ? "세트 포함 전량 후원 시 예상 순수익(참고용)" : "전량 후원 시 예상 순수익(참고용)"}</td><td class="mono ${winA ? "win" : ""}">${fmtSigned(a.profit)}</td><td class="mono ${winB ? "win" : ""}">${fmtSigned(b.profit)}</td></tr>
           <tr><td class="k">장점 · 유의점</td><td>초기 수요 부담 낮음 · ${unitDrop > 0 ? "소량 단가 적용" : "최소 수량 조건"} · 수익률 ${a.margin.toFixed(1)}%</td><td>${qB0 <= qA ? "수량 확대 가정 · " : "자금 계획 필요 · "}${unitDrop > 0 ? "단가 효율 우수" : "단가 동일"} · 수익률 ${b.margin.toFixed(1)}%</td></tr>
           <tr><td class="k">비교 포인트</td><td>${a.profit < 0 ? "현재 후원가로는 손실 구간" : `개당 원가 ${fmt(a.unit)} · 수익률 ${a.margin.toFixed(1)}%`}</td><td>${b.profit < 0 ? "현재 후원가로는 손실 구간" : `개당 원가 ${fmt(b.unit)} · 수익률 ${b.margin.toFixed(1)}%`}</td></tr>
           <tr><td class="k">장기 결과</td><td>테스트 후 2차 리오더 유리</td><td>성공 시 브랜드 첫 캐시카우 확보</td></tr>
@@ -1855,7 +2136,7 @@ table.dm-table {
       }
     } else if (currentDm === "price") {
       const a = c;
-      const b = calcScenario(c.catKey, c.qty, c.safePrice);
+      const b = calcWithSet(c.catKey, c.qty, c.safePrice);
       // 같은 가격인지, 가격을 올려야 하는지 + 실제 수익률로 문구를 정한다
       const raised = b.price > a.price;
       const marginWord = m => m >= marginTarget ? "여유 마진 확보" : m >= marginTarget * 0.5 ? "마진 여유 보통" : m >= 0 ? "여유 마진은 얇음" : "손실 구간";
@@ -1909,13 +2190,19 @@ table.dm-table {
     return [
       `[스타일 어썸 · 텀블벅 사전 진단 결과]`,
       `• 프로젝트: ${(el("inTitle").value || "").trim()} (${(el("inBrand").value || "내 브랜드").trim()})`,
-      `• 품목 / 협력 공장: ${c.info.label} / ${c.info.factory}`,
+      `• 품목 / 협력 공장: ${c.info.label}${c.isSet ? " + " + GOODS[goodsSet.key].shortLabel + " 세트" : ""} / ${c.info.factory}`,
       `• 희망 원단: ${fabric}`,
-      `• 조건: ${c.qty.toLocaleString("ko-KR")}${c.info.unit} · 후원가 ${fmt(c.price)} · 목표액 ${fmt(c.total)}`,
+      c.isSet
+        ? `• 조건: ${c.info.label} ${c.qty.toLocaleString("ko-KR")}${c.info.unit} · 후원가 ${fmt(c.price)} + ${GOODS[goodsSet.key].shortLabel} ${c.goods.qty.toLocaleString("ko-KR")}${c.goods.info.unit} · 후원가 ${fmt(c.goods.price)}`
+        : `• 조건: ${c.qty.toLocaleString("ko-KR")}${c.info.unit} · 후원가 ${fmt(c.price)} · 목표액 ${fmt(c.total)}`,
+      ...(c.isSet ? [
+        `• 세트 후원가 합계: ${fmt(c.total)} · 세트 원가: ${fmt(c.prod)} · 세트 예상 순수익: ${fmtSigned(c.profit)}`,
+        `• 광고 이미지 · 상세페이지 제작 포함 — 별도 제작비 없음`
+      ] : []),
       `• 준비 점수: ${cr.score}/100 (조정 권장 ${cr.dangerCount}건 · 확인 권장 ${cr.warnCount}건)`,
       `• 전량 후원 기준 예상 순수익(부가세 감안·참고용): ${fmtSigned(c.profit)} (수익률 ${c.margin.toFixed(1)}% · 순수익 ÷ 총후원액)`,
       `• 제작 원가 (수량 기준): -${fmt(c.prod)}`,
-      `• 플랫폼·결제·물류 등 공통 예상 비용: -${fmt(c.vat + c.fee + c.ship + c.mkt + c.sampleVat)}`,
+      `• 플랫폼·결제·물류 등 공통 예상 비용: -${fmt(c.vat + c.fee + c.ship + c.mkt + c.sampleVat + (c.creative || 0))}`,
       `• 제작 방식: ${rm.mode === "post" ? "펀딩 성공 후 생산" : "선생산 후 펀딩"}`,
       `• 오픈 예정일: ${rm.openStr} (D-${rm.daysLeft})`,
       topWeak ? `• 먼저 살펴볼 점: ${topWeak.title}` : `• 먼저 살펴볼 점: 현재 큰 조정 사항 없음`,
@@ -1927,9 +2214,10 @@ table.dm-table {
   function render() {
     const qty = Number(el("inQty").value) || CATS[currentCat].moq;
     const price = Number(el("inPrice").value) || CATS[currentCat].defaultPrice;
-    const c = calcScenario(currentCat, qty, price);
+    const c = withGoodsSet(calcScenario(currentCat, qty, price));
     const rm = buildRoadmap(c);
     const cr = runCritic(c, rm);
+    renderGoodsSet(c);
     const fabric = (el("inFabric").value || "").trim();
 
     // Sync chips
@@ -1960,10 +2248,12 @@ table.dm-table {
     el("kDays").className = "kpi-v " + (rm.daysLeft < 0 ? "danger" : "");
 
     // Preview card
-    el("pvCat").textContent = c.info.label;
+    el("pvCat").textContent = c.isSet ? `${c.info.label} + ${GOODS[goodsSet.key].shortLabel} 세트` : c.info.label;
     el("pvTitle").textContent = (el("inTitle").value || "프로젝트").trim();
     el("pvSub").textContent = `${(el("inBrand").value || "내 브랜드").trim()} × 스타일 어썸 · ${fabric || "소재 상담 예정"}`;
-    el("pvQtyMeta").textContent = `${c.qty.toLocaleString("ko-KR")}${c.info.unit} · ${fmt(c.price)}`;
+    el("pvQtyMeta").textContent = c.isSet
+      ? `${c.qty.toLocaleString("ko-KR")}${c.info.unit} + ${GOODS[goodsSet.key].shortLabel} ${c.goods.qty.toLocaleString("ko-KR")}${c.goods.info.unit}`
+      : `${c.qty.toLocaleString("ko-KR")}${c.info.unit} · ${fmt(c.price)}`;
     el("pvGoal").textContent = fmt(c.total);
     el("pvFactory").textContent = c.info.factory;
 
@@ -2055,7 +2345,7 @@ table.dm-table {
     bbMargin.parentElement.title = "수익률 = 순수익 ÷ 총후원액 (전량 후원·부가세 감안·참고용)";
 
     // Ledger (2 cost categories only — no unit cost / detail breakdown)
-    const commonCost = c.vat + c.fee + c.ship + c.mkt + c.sampleVat;
+    const commonCost = c.vat + c.fee + c.ship + c.mkt + c.sampleVat + (c.creative || 0);
     el("ledgerSummary").textContent = `순수익 ${fmtSigned(c.profit)}`;
     el("lTotal").textContent = fmt(c.total);
     el("lProd").textContent = "-" + fmt(c.prod);
@@ -2084,6 +2374,7 @@ table.dm-table {
       btn.innerHTML = `<img src="models/${m.key}.jpg" alt="${m.name}" loading="lazy"><span>${m.name}</span>`;
       btn.addEventListener("click", () => {
         currentCat = m.cat;
+        if (!goodsSetAllowed()) goodsSet.on = false;
         syncQtyBounds();
         syncPriceBounds();
         el("inFabric").value = m.fabric;
@@ -2182,7 +2473,7 @@ table.dm-table {
     ctx.fillStyle = "#141413"; ctx.font = "800 30px Pretendard, sans-serif";
     ctx.fillText("스타일 어썸 · 텀블벅 사전 진단 결과", 48, 56);
     ctx.fillStyle = "#5A5852"; ctx.font = "500 18px Pretendard, sans-serif";
-    ctx.fillText(`${(el("inTitle").value || "").trim()}  |  ${c.info.label}  |  ${c.info.factory}`, 48, 88);
+    ctx.fillText(`${(el("inTitle").value || "").trim()}  |  ${c.info.label}${c.isSet ? " + " + GOODS[goodsSet.key].shortLabel + " 세트" : ""}  |  ${c.info.factory}`, 48, 88);
 
     // Score card
     const scoreColor = cr.score >= 78 ? "#176346" : cr.score >= 52 ? "#8A5D00" : "#B93222";
@@ -2194,9 +2485,11 @@ table.dm-table {
     ctx.fillStyle = "#141413"; ctx.font = "800 24px Pretendard, sans-serif";
     ctx.fillText(cr.score >= 78 ? "결과: 바로 준비 좋아요" : cr.score >= 52 ? "결과: 조금만 다듬으면 좋아요" : "결과: 함께 맞춰 보면 좋아요", 340, 206);
     ctx.fillStyle = "#5A5852"; ctx.font = "600 19px Pretendard, sans-serif";
-    ctx.fillText(`수량 ${c.qty}${c.info.unit} · 후원가 ${fmt(c.price)} · 목표액 ${fmt(c.total)}`, 340, 240);
+    ctx.fillText(c.isSet
+      ? `세트 ${c.info.label} ${c.qty}${c.info.unit} + ${GOODS[goodsSet.key].shortLabel} ${c.goods.qty}${c.goods.info.unit} · 후원가 합계 ${fmt(c.total)}`
+      : `수량 ${c.qty}${c.info.unit} · 후원가 ${fmt(c.price)} · 목표액 ${fmt(c.total)}`, 340, 240);
     ctx.fillText(`전량 후원 기준 순수익 ${fmtSigned(c.profit)} (수익률 ${c.margin.toFixed(1)}% · 참고용)`, 340, 268);
-    ctx.fillText(`부가세 감안·참고용 · 오픈 D-${rm.daysLeft}`, 340, 298);
+    ctx.fillText(c.isSet ? `광고 이미지·상세페이지 제작 포함 · 오픈 D-${rm.daysLeft}` : `부가세 감안·참고용 · 오픈 D-${rm.daysLeft}`, 340, 298);
 
     // Image box
     ctx.fillStyle = "#FFFFFF"; ctx.fillRect(48, 324, 340, 340);
@@ -2270,6 +2563,7 @@ table.dm-table {
     btn.addEventListener("click", () => {
       const prevCat = currentCat;
       currentCat = btn.dataset.cat;
+      if (!goodsSetAllowed()) goodsSet.on = false;
       if (prevCat !== currentCat) {
         const curSrc = el("pvImg").getAttribute("src") || "";
         if (curSrc.includes("models/")) {
@@ -2287,6 +2581,47 @@ table.dm-table {
       render();
       if (prevCat !== currentCat) showToast("품목 기준 기본값으로 바뀌었어요");
     });
+  });
+
+  // v55: 굿즈 세트 이벤트
+  el("goodsSetToggle").addEventListener("change", () => {
+    goodsSet.on = el("goodsSetToggle").checked;
+    render();
+    if (goodsSet.on) showToast("굿즈 세트를 함께 계산했어요!");
+  });
+  document.querySelectorAll("#goodsChips .chip").forEach(btn => {
+    btn.addEventListener("click", () => {
+      goodsSet.key = btn.dataset.goods;
+      syncGoodsControls();
+      render();
+    });
+  });
+  el("gQty").addEventListener("input", () => {
+    goodsSet.qty[goodsSet.key] = Number(el("gQty").value);
+    render();
+  });
+  el("gPrice").addEventListener("input", () => {
+    goodsSet.price[goodsSet.key] = Number(el("gPrice").value);
+    render();
+  });
+  el("gPriceNum").addEventListener("input", () => {
+    const nEl = el("gPriceNum");
+    const digits = nEl.value.replace(/[^0-9]/g, "");
+    if (!digits) { nEl.value = ""; return; }
+    const raw = Number(digits);
+    if (!Number.isFinite(raw)) return;
+    const pEl = el("gPrice");
+    const min = Number(pEl.min) || 5000;
+    const max = Number(pEl.max) || 50000;
+    if (raw < min) { nEl.value = fmtNum(Math.min(max, raw)); return; }
+    const clamped = Math.min(max, Math.round(raw));
+    nEl.value = fmtNum(clamped);
+    goodsSet.price[goodsSet.key] = clamped;
+    pEl.value = String(clamped);
+    render();
+  });
+  el("gPriceNum").addEventListener("blur", () => {
+    el("gPriceNum").value = fmtNum(goodsSet.price[goodsSet.key]);
   });
   document.querySelectorAll(".enav-btn").forEach(btn => {
     btn.addEventListener("click", () => {
@@ -2410,6 +2745,7 @@ table.dm-table {
   initModelGallery();
   syncQtyBounds();
   syncPriceBounds();
+  syncGoodsControls();
   applyViewFilter();
   render();
 })();
