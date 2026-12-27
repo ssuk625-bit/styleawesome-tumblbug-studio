@@ -853,26 +853,19 @@ table.dm-table {
   width: auto;
   height: auto;
   max-width: 100%;
-  max-height: 440px;
+  max-height: 470px;
 }
-.hero-poster-zoom {
-  position: absolute;
-  right: 10px;
-  bottom: 10px;
-  background: rgba(20,20,19,0.68);
-  color: #fff;
+.hero-hint {
+  margin: 8px 0 0;
+  text-align: center;
   font-size: 11.5px;
-  font-weight: 700;
-  line-height: 1;
-  padding: 6px 10px;
-  border-radius: 999px;
-  letter-spacing: -0.01em;
-  pointer-events: none;
+  color: var(--ink-soft);
+  line-height: 1.4;
 }
 @media (max-width: 640px) {
   .hero-bar { padding: 12px 12px 0; }
   .hero-poster img { max-height: 330px; }
-  .hero-poster-zoom { right: 8px; bottom: 8px; }
+  .hero-hint { margin-top: 6px; }
 }
 
 /* v54: 대표 포스터 라이트박스 */
@@ -940,8 +933,8 @@ table.dm-table {
 <section class="hero-bar" aria-label="스타일 어썸 대표 포스터">
   <button type="button" class="hero-poster" id="heroPosterBtn" aria-label="대표 포스터 크게 보기">
     <img src="poster.jpg" alt="스타일 어썸 — 내 브랜드를 만들고, 펀딩으로 시작하다. 100장부터 제작, 샘플 제작 → 펀딩 → 생산" width="1080" height="1440" decoding="async">
-    <span class="hero-poster-zoom" aria-hidden="true">크게 보기</span>
   </button>
+  <p class="hero-hint">포스터를 누르면 크게 볼 수 있어요</p>
 </section>
 
 <div class="poster-lightbox" id="posterLightbox" role="dialog" aria-modal="true" aria-label="대표 포스터 크게 보기" hidden>
